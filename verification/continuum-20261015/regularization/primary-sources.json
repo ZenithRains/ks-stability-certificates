@@ -1,0 +1,14 @@
+[
+  {
+    "author": "Jean-Jacques Moreau",
+    "title": "Proximite et dualite dans un espace hilbertien",
+    "journal": "Bulletin de la Societe Mathematique de France 93 (1965), 273\u2013299",
+    "doi": "10.24033/bsmf.1625",
+    "primary_url": "https://www.numdam.org/article/BSMF_1965__93__273_0.pdf",
+    "used_sections": [
+      "7",
+      "12"
+    ],
+    "use": "Classical quadratic infimal regularization, proximal gradients, and filled maximal monotone graph resolvents. Coupled alpha-epsilon/epsilon cancellation and full KS coefficient closure are derived here."
+  }
+]
