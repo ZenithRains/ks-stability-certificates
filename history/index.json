@@ -52,6 +52,56 @@
         ],
         "analytic_review": "pending"
       }
+    },
+    {
+      "id": "01-kl-obstructions",
+      "title": "History 01: test six KL entropies against an explicit positive state",
+      "kind": "counterexample",
+      "date": "2026-10-14T04:54:57.330749Z",
+      "claim": "Six KL-type derivatives and every occupied positive diagonal Fourier quadratic contribution can simultaneously be positive.",
+      "scope": "One smooth strictly positive periodic datum, alpha=9/10 and lambda=10000; instantaneous monotonicity only.",
+      "mechanism": "Closed elementary derivative formulas enclosed by outward-rounded interval arithmetic.",
+      "prior": "Tests the candidate global Lyapunov mechanisms beyond the small-growth regime.",
+      "checks": [
+        "01-kl-obstructions"
+      ],
+      "source_files": [
+        {
+          "path": "milestones/01-kl-obstructions/source/ks_entropy_obstruction_check.py",
+          "sha256": "6b623a8ea75567dbc9fad2a6ce08590a580ce2c23aa515d5b88bc8eb739785bf",
+          "bytes": 3002
+        },
+        {
+          "path": "milestones/01-kl-obstructions/source/ks_entropy_obstruction_certificate.txt",
+          "sha256": "7f744c6de5998c7fe9a81d7e6a62882ef1bb6ac8c050558046a65c5777fad2bc",
+          "bytes": 1816
+        }
+      ],
+      "pde_review_status": "pending",
+      "historical_time_basis": "preserved artifact creation timestamp",
+      "reconstruction_date": "2026-10-15",
+      "predecessor": "00-literature-small-growth",
+      "branch": "history/01-kl-obstructions",
+      "pull_request": null,
+      "verification": {
+        "replayed": [
+          {
+            "id": "01-kl-obstructions",
+            "command": [
+              "python3",
+              "ks_entropy_obstruction_check.py"
+            ],
+            "scope": "interval enclosure",
+            "exit_code": 0,
+            "seconds": 0.041,
+            "script_sha256": "6b623a8ea75567dbc9fad2a6ce08590a580ce2c23aa515d5b88bc8eb739785bf",
+            "log_path": "01-kl-obstructions.log",
+            "log_sha256": "7f744c6de5998c7fe9a81d7e6a62882ef1bb6ac8c050558046a65c5777fad2bc",
+            "pde_review_status": "pending"
+          }
+        ],
+        "analytic_review": "pending"
+      }
     }
   ]
 }
