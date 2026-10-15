@@ -35,7 +35,7 @@ The strongest certified ranges are:
 | Dimension | Endpoint $\alpha$ | Proof mechanism |
 | --- | --- | --- |
 | 1 | 91/100 = 0.91 | [Positive potential](theory/positive-potential-091.md) |
-| 2–3 | 83/100 = 0.83 | [Radial Bessel calibration](theory/radial-calibration-20261015.md) |
+| 2–3 | 21/25 = 0.84 | [Radial Bessel calibration](theory/radial-calibration-20261015.md) |
 | 4 | 409/500 = 0.818 | [Radial Bessel calibration](theory/radial-calibration-20261015.md) |
 | Every dimension | 1563/2000 = 0.7815 | [Dimension-uniform joint entropy](theory/alpha-search-20261015.md) |
 
@@ -66,18 +66,18 @@ This gives $\mu\ge1000\chi/901$ in dimension one. The [0.901 refinement](theory/
 
 ### Radial Bessel calibration tracks
 
-The [radial proof and fixed witnesses](theory/radial-calibration-20261015.md) improve the signal comparison using kernel-matched point-evaluation calibrations. They apply to the same general-data class for every positive growth rate.
+The [0.84 refinement](theory/radial-refinement-084.md) and [radial proof](theory/radial-calibration-20261015.md) improve the signal comparison using kernel-matched point-evaluation calibrations. They apply to the same general-data class for every positive growth rate.
 
 | Track | Exact endpoint | Decimal | Arithmetic | PDE review |
 | --- | --- | --- | --- | --- |
-| Dimensions 1–3, radial calibration | 83/100 | 0.83 | algebra-certified | pending |
+| Dimensions 1–3, radial calibration | 21/25 | 0.84 | algebra-certified | pending |
 | Dimensions 1–4, radial calibration | 409/500 | 0.818 | algebra-certified | pending |
 
 The [radial contract](docs/contract-radial.md) fixes the new rules; the [AI review](docs/reviews/radial-calibration-20261015.md) checks the radial reduction, center boundaries and exact integral bounds.
 
 ### Verification progress
 
-As of 2026-10-15, the six selected certificates pass 66 continuous-domain inequalities over 1329 subdivision rectangles, and all 46 tests pass; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
+As of 2026-10-15, the six selected certificates pass 66 continuous-domain inequalities over 1305 subdivision rectangles, and all 46 tests pass; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
 
 `algebra-certified` records acceptance of the finite arithmetic conditions in the corresponding contract. Reviews of the PDE derivation, solution regularity, localization and large-time limits have their own records; see [verification](docs/verification.md) and the [review rubric](docs/review-rubric.md).
 

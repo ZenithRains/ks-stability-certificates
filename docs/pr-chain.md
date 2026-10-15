@@ -72,3 +72,7 @@ provides the project introduction and contribution entry points.
 | [#22](https://github.com/ZenithRains/ks-stability-certificates/pull/22) | Separate one-dimensional kernel-square contract and verifier |
 | [#23](https://github.com/ZenithRains/ks-stability-certificates/pull/23) | One-dimensional fixed witness at 0.9 |
 | [#24](https://github.com/ZenithRains/ks-stability-certificates/pull/24) | Exact function-class ceilings for the original comparison rectangles |
+
+## Further kernel and density-floor research
+
+[PR #32](https://github.com/ZenithRains/ks-stability-certificates/pull/32) refines the established three-dimensional radial calibration and joint entropy to `21/25=0.84`. The degree-sixteen rational calibration uses the existing contract, and all 199 exact cover leaves pass a separate Fraction reconstruction.
