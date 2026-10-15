@@ -35,7 +35,7 @@ $$
 | 维数 | $\alpha$ 端点 | 证明机制 |
 | --- | --- | --- |
 | 一维 | 73/80 = 0.9125 | [密度下界反馈与分段凸熵](theory/piecewise-floor-09125.md) |
-| 二至三维 | 169/200 = 0.845 | [径向 Bessel 校准](theory/radial-calibration-20261015.md) |
+| 二至三维 | 169/200 = 0.845 | [径向 Bessel 校准](theory/radial-refinement-0845.md) |
 | 四至五维 | 33/40 = 0.825 | [奇数维 Bessel 校准](theory/odd-calibrations-20261015.md) |
 | 六至七维 | 81/100 = 0.81 | [奇数维 Bessel 校准](theory/odd-calibrations-20261015.md) |
 | 八至九维 | 403/500 = 0.806 | [奇数维 Bessel 校准](theory/odd-calibrations-20261015.md) |
@@ -72,7 +72,7 @@ $$
 
 ### 径向 Bessel 校准轨道
 
-[0.84 精化记录](theory/radial-refinement-084.md)与[径向证明](theory/radial-calibration-20261015.md)通过匹配核权重点值泛函的校准增强信号比较，适用于相同的一般初值类和任意正增长率。
+[0.845 改进](theory/radial-refinement-0845.md)、[0.84 精化记录](theory/radial-refinement-084.md)与[径向证明](theory/radial-calibration-20261015.md)通过匹配核权重点值泛函的校准增强信号比较，适用于相同的一般初值类和任意正增长率。
 
 | 轨道 | 精确端点 | 小数 | 算术状态 | PDE 审查 |
 | --- | --- | --- | --- | --- |
@@ -188,3 +188,5 @@ PR #1–#15 已按顺序合入 `main`。每个阶段保留当时的结论与假�
 原始手稿署名为 Ruiyi Zhang，研究与整理有实质性 AI 参与。[ATTRIBUTION.md](ATTRIBUTION.md) 记录署名、AI 协作与重构来源；[NOTICE.md](NOTICE.md) 记录代码和数学文本的许可状态。
 
 使用 [CITATION.cff](CITATION.cff) 引用本项目，当前引用版本为 [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)。引用具体结果时附上对应研究阶段或提交 SHA；文献结果引用原始论文。[项目信息](docs/project-information.md) 汇总简介、主题标签、署名与版本信息。
+
+[密度下界与分段熵文献评估](docs/floor-piecewise-literature.md)明确障碍对偶、Hilbert 空间及多项式熵工具的原始来源。[静态密度下界反馈边界](theory/density-floor-capacity-barrier.md)证明该机制约为 0.95315084229844 的精确阈值。
