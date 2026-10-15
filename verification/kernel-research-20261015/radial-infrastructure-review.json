@@ -1,0 +1,32 @@
+{
+  "reviewer": "Codex AI subagent; shared source repository, separately derived analytic identities and separate Fraction replay",
+  "status": "radial infrastructure code and AI analytic review completed",
+  "external_PDE_review": "pending",
+  "checks": {
+    "closed_bounded_schema": "passed",
+    "dimension_calibration_kind_binding": "passed",
+    "origin_singularity_cancellation": "passed",
+    "d3_exact_factorial_moments": "passed",
+    "d4_kernel_subsolution_identity_and_positive_SOS": "passed",
+    "d4_outward_cell_quadrature_and_infinite_tail": "passed",
+    "strict_requested_capacity_and_rectangle_margins": "passed",
+    "eleven_reconstructed_entropy_checks": "passed",
+    "full_generated_cover_and_source_hashes": "passed",
+    "trusted_base_workflow_and_retained_certificate_comparisons": "passed",
+    "unit_tests": {
+      "passed": 11,
+      "failed": 0
+    }
+  },
+  "files_SHA256": {
+    "checker_radial/__init__.py": "4027a837ca1c7365a85b28241a3fe1e7a70778a0e6c8e084e14f3ca4090ee1b3",
+    "checker_radial/__main__.py": "571f75a9e7f6784062b944536518d9a02769bee43a0b9ab017680af6c43c994e",
+    "checker_radial/core.py": "eca8d4f50921742f9d4a0ca91a6d16a61dab48f670924cab998bedfa8b0fd8f5",
+    "checker_radial/inputs.py": "df5ec6f66fedfded0fa16be790c5f2fd45d88d174499868a1810624250a8a4e1",
+    "checker_radial/signal.py": "34975ff2f36ff9d07bf765a827f4886206509e0a8b846292bdbc552fb170e684",
+    "docs/contract-radial.md": "7fe46b12504ee8aaa68d41c2e92606843a3769eb2a32989c7934ae838054f93b",
+    "tests/test_radial_checker.py": "40273c5a05dfb7d76804b87607478ee2d016782aace738ebdb75fb9949d9491c",
+    ".github/workflows/verify-radial.yml": "26b19a7e7d064c254cc8b34b867c51c78ba13b3842e9a234c6c3044c76235ba4"
+  },
+  "workflow_scope": "Initial infrastructure uses separate code and analytic review; established subsequent workflow compares frozen interfaces and invokes the trusted base checker on candidate data."
+}
