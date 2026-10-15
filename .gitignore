@@ -1,11 +1,8 @@
 __pycache__/
 *.py[cod]
 .venv/
-verification/local-report.json
 *.aux
-*.log
-*.out
-*.toc
 *.fls
 *.fdb_latexmk
-.DS_Store
+*.out
+*.synctex.gz

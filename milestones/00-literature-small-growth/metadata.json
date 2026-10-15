@@ -1,0 +1,50 @@
+{
+  "id": "00-literature-small-growth",
+  "title": "History 00: known small-growth stability under mu > chi",
+  "kind": "literature-baseline",
+  "date": "2026-04-03",
+  "claim": "alpha^2*lambda < 16; hence lambda <= 16 and 0 < alpha < 1",
+  "scope": "Existing bounded smooth Neumann-domain theorem; whole-space localization is a separately labelled conditional derivation.",
+  "mechanism": "Reverse logarithmic entropy and the sharp L2 resolvent-gradient constant 1/2.",
+  "prior": "Literature starting point requested by the project owner.",
+  "checks": [
+    "00-baseline"
+  ],
+  "source_files": [
+    {
+      "path": "milestones/00-literature-small-growth/proof.md",
+      "sha256": "9a7090e858244fdcb1e8c9b88ac0f9197024e6587702e8068f25ae2a8dfe3c80",
+      "bytes": 4290
+    },
+    {
+      "path": "milestones/00-literature-small-growth/verify.py",
+      "sha256": "6c57ca9e1463e717795ecc3d1e93fb9bcbcdb6b9c823411186b47d4646bbfb0d",
+      "bytes": 533
+    }
+  ],
+  "pde_review_status": "pending",
+  "historical_time_basis": "primary-source version date",
+  "reconstruction_date": "2026-10-15",
+  "predecessor": null,
+  "branch": "bootstrap/baseline-certificates",
+  "pull_request": null,
+  "verification": {
+    "replayed": [
+      {
+        "id": "00-baseline",
+        "command": [
+          "python3",
+          "verify.py"
+        ],
+        "scope": "exact multiplier and weighted scalar square algebra; conditional PDE bridge stated separately",
+        "exit_code": 0,
+        "seconds": 0.27,
+        "script_sha256": "6c57ca9e1463e717795ecc3d1e93fb9bcbcdb6b9c823411186b47d4646bbfb0d",
+        "log_path": "00-baseline.log",
+        "log_sha256": "6c3c1198f807de23d855655670cd46411d824719aabe8844309a494f7e8e7b1a",
+        "pde_review_status": "pending"
+      }
+    ],
+    "analytic_review": "pending"
+  }
+}
