@@ -1,0 +1,40 @@
+{
+  "research_date": "2026-10-15",
+  "scope": "fixed-alpha fixed-box one-dimensional positive-potential coefficient optimization",
+  "status": "conditional-continuum-theorems-no-new-fixed-endpoint",
+  "primal_normalization": "integral(k)+integral(m)+c=1; k=h_second_derivative>=0; m=Gprime-c*alpha*r>=0",
+  "proved_results": [
+    "explicit kernels and universal finite nonnegative-measure weak dual",
+    "attained optimum in completed split-domain BV relaxation",
+    "strong equality of values for completed BV and its nonnegative-measure dual; dual attainment not asserted",
+    "finite physical-point exact-LP upper hierarchy converges to BV optimum",
+    "anchor atoms vanish for alpha>1/2",
+    "positive BV optimizers have no outer-endpoint atoms",
+    "L_infinity-capped regular primal optimizer exists",
+    "fixed one-sided B/Lipschitz cap has computable two-sided convergent finite-LP hierarchy"
+  ],
+  "strict_limitations": [
+    "P_reg<=P_ac<=P_BV; equality with the completed BV relaxation is not proved",
+    "no uncapped regular optimizer existence claim",
+    "no new general-data alpha endpoint",
+    "local singular-curvature example demonstrates missing regularity, not a relaxation gap"
+  ],
+  "independent_ai_review": "verification/continuum-20261015/reviews/continuum-independent-review.json",
+  "external_review": "pending",
+  "exact_checks": {
+    "kernel_cases": 20,
+    "chart_quadratic_cases": 72,
+    "center_interpolant_mass_cases": 12,
+    "replay": "python3 verification/continuum-20261015/continuum/verify_continuum_identities.py",
+    "archive": "verification/continuum-20261015/continuum/exact-continuum-identities.json"
+  },
+  "files": {
+    "theory/continuum-entropy-optimization.md": "f83bf3de898ea9261efcc463530ffadc55e18759568cbdbd0d97ebd6585a147c",
+    "verification/continuum-20261015/continuum/verify_continuum_identities.py": "9649e8e21c73d868f613d40227979fb887ecda1166e70768b63ee9b9f1c6bc87",
+    "verification/continuum-20261015/continuum/exact-continuum-identities.json": "962aaa9d33014d6bbf710717d2b2559fd4392f8072d89081b61c1d7d0fdec1f1",
+    "verification/continuum-20261015/continuum/primary-sources.json": "813d086ca52a27df4b2901ae7e65c1e61890f14abd8ae9a7efe06b84b011e904",
+    "verification/continuum-20261015/reviews/continuum-independent-review.json": "918153cead453849abbf256768bdccc9286ff0a37e0c5cfc62589abb1dd259a3"
+  },
+  "path_base": "repository-root",
+  "theory": "theory/continuum-entropy-optimization.md"
+}

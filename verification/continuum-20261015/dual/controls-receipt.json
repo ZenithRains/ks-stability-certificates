@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "valid_exact_fixture": "2",
+  "rejected_controls": [
+    "zero equilibrium denominator",
+    "incorrect total mass",
+    "negative weight",
+    "state outside rectangle",
+    "insufficient continuous upper",
+    "invalid parameter box",
+    "empty support",
+    "proposal length mismatch"
+  ],
+  "count": 8
+}

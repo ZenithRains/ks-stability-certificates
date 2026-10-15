@@ -1,0 +1,26 @@
+[
+  {
+    "author": "Alexander Shapiro",
+    "title": "Semi-infinite programming, duality, discretization and optimality conditions",
+    "journal": "Optimization 58 (2009), 133\u2013161",
+    "doi": "10.1080/02331930902730070",
+    "primary_url": "https://optimization-online.org/wp-content/uploads/2008/07/2028.pdf",
+    "used_sections": [
+      "2",
+      "3"
+    ],
+    "use": "Measure-dual/function-space framework and limits of finite-variable SIP results; no automatic application of strong-duality statements to all curvature functions."
+  },
+  {
+    "author": "Maurice Sion",
+    "title": "On general minimax theorems",
+    "journal": "Pacific Journal of Mathematics 8 (1958), 171\u2013176",
+    "doi": "10.2140/pjm.1958.8.171",
+    "primary_url": "https://msp.org/pjm/1958/8-1/pjm-v8-n1-p14-s.pdf",
+    "used_results": [
+      "Theorem 3.4",
+      "Theorem 4.2"
+    ],
+    "use": "Compact convex minimax background; the note gives direct finite-cover/separation proofs for its games."
+  }
+]
