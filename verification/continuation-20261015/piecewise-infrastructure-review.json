@@ -1,0 +1,35 @@
+{
+  "reviewer": "Codex AI subagent; shared mathematical sources and tools, separate Fraction polynomial/floor/cover reconstruction and analytic/source review",
+  "status": "piecewise one-dimensional infrastructure code and AI analytic review completed",
+  "external_PDE_review": "pending",
+  "checks": {
+    "closed_bounded_data_schema": "passed",
+    "integrated_h_and_hprime_and_G_continuity": "passed",
+    "mean_one_sided_curvature_normalization": "passed",
+    "non_circular_positive_floor_chain": "passed",
+    "independent_floor_I_C_N_and_stage_replay": "passed",
+    "complete_segment_product_and_closed_equilibrium_triangles": "passed",
+    "piecewise_C1_1_and_Lipschitz_chain_rules": "passed",
+    "weighted_positive_nonlocal_energy_and_errors": "passed",
+    "smaller_alpha_floor_and_c_G_scaling": "passed",
+    "archive_regeneration_and_source_binding": "passed",
+    "trusted_base_CI_and_preserved_certificates": "passed",
+    "unit_tests": {
+      "passed": 10,
+      "failed": 0
+    }
+  },
+  "files_SHA256": {
+    "checker_piecewise_1d/__init__.py": "a3495201a2b6a4e1fe4c7bfde694cb293df559ca0d3c91dadc440cac54df0d97",
+    "checker_piecewise_1d/__main__.py": "a47c5ac04161b4c8605c9d0b11b3f73af66df77aa94e52c4ca952a80ccb95a02",
+    "checker_piecewise_1d/core.py": "3390bf2a0975f8621c40880c7752d4b589e68c89b9f79e770b600fb3570863ee",
+    "checker_piecewise_1d/floor.py": "cd27cfb585d7ba98b7a278502863b1a8cfaef18a1de0c3e3024d972056fd2558",
+    "checker_piecewise_1d/inputs.py": "78ae90924a70500b7ac1e66b924f3aefbefa8121ebb08a115dcb888251bbe0f7",
+    "checker_piecewise_1d/recipe.py": "3a66ee01cf9e8380481546d7e3827df471308f102df97d60e3ee7325b295d337",
+    "docs/contract-piecewise-1d.md": "bd6a8912bd8863cdebae00cd5b6d3b511d4dff46c95e8fb449b49ca44e8151df",
+    "tests/test_piecewise_1d.py": "a20d70f72a3b0873e2de658d71e3abeb99d2ace0439d43840e05ac86b89ecd33",
+    ".github/workflows/verify-piecewise-1d.yml": "7fe220697805ed36c6e94905db91db32da1655ce1f40117746399075190d87af"
+  },
+  "independent_floor_review": "floor-helper-review.json",
+  "independent_entropy_review": "piecewise-09125-review.json"
+}
