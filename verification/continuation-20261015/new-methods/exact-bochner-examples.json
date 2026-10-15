@@ -1,0 +1,75 @@
+{
+  "status": "exact-calculus-examples-passed",
+  "results": [
+    {
+      "dimension": 2,
+      "F_power_coefficients": [
+        "-1/2",
+        "1"
+      ],
+      "positive_density_floor": "9/16",
+      "signal_interval": [
+        "13/16",
+        "19/16"
+      ],
+      "bochner_left": "61/8192",
+      "bochner_right": "61/8192",
+      "anchored_elliptic_identity": "passed",
+      "eta": "2/3",
+      "retained_trace_remainder": "31/24576"
+    },
+    {
+      "dimension": 2,
+      "F_power_coefficients": [
+        "2",
+        "0",
+        "-1/4"
+      ],
+      "positive_density_floor": "9/16",
+      "signal_interval": [
+        "13/16",
+        "19/16"
+      ],
+      "bochner_left": "197991/8388608",
+      "bochner_right": "197991/8388608",
+      "anchored_elliptic_identity": "passed",
+      "eta": "2/3",
+      "retained_trace_remainder": "19237/4194304"
+    },
+    {
+      "dimension": 3,
+      "F_power_coefficients": [
+        "-1/2",
+        "1"
+      ],
+      "positive_density_floor": "17/32",
+      "signal_interval": [
+        "51/64",
+        "77/64"
+      ],
+      "bochner_left": "31/4096",
+      "bochner_right": "31/4096",
+      "anchored_elliptic_identity": "passed",
+      "eta": "5/9",
+      "retained_trace_remainder": "11/6144"
+    },
+    {
+      "dimension": 3,
+      "F_power_coefficients": [
+        "2",
+        "0",
+        "-1/4"
+      ],
+      "positive_density_floor": "17/32",
+      "signal_interval": [
+        "51/64",
+        "77/64"
+      ],
+      "bochner_left": "6450207/268435456",
+      "bochner_right": "6450207/268435456",
+      "anchored_elliptic_identity": "passed",
+      "eta": "5/9",
+      "retained_trace_remainder": "4963553/805306368"
+    }
+  ]
+}

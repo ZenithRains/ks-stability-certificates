@@ -130,6 +130,10 @@ python tools/check_history.py
 
 [文献与方法审查](docs/literature-and-methods.md)逐一定义既有结果的模型与定理范围；[正势能文献审查](docs/positive-potential-literature.md)保留逆椭圆能量方法的既有归属，并说明本项目发展的模型专属组合。
 
+[密度下界与分段熵文献评估](docs/floor-piecewise-literature.md)明确障碍对偶、Hilbert 空间及多项式熵工具的原始来源。[静态密度下界反馈边界](theory/density-floor-capacity-barrier.md)证明该机制约为 0.95315084229844 的精确阈值。
+
+[维数相关正势能判据](theory/dimension-dependent-potential-criterion.md)给出带显式 Bochner 迹损失的进一步充分条件。其全空间证明允许熵曲率非负，并形成明确的系数搜索问题。当前已接受端点列于上表。
+
 ## 历史来源与研究顺序
 
 研究起点是文献中的 $\alpha^2\lambda<16$ 小增长率稳定性判据。在该判据的定义域与假设下，$0<\lambda\le16$ 时 $\mu>\chi$ 满足参数条件。第一阶段[明确标注文献来源和定义域](milestones/00-literature-small-growth/proof.md)：引用的有界 Neumann 域定理与另行记录的全空间条件推导各有自己的假设。
@@ -188,5 +192,3 @@ PR #1–#15 已按顺序合入 `main`。每个阶段保留当时的结论与假�
 原始手稿署名为 Ruiyi Zhang，研究与整理有实质性 AI 参与。[ATTRIBUTION.md](ATTRIBUTION.md) 记录署名、AI 协作与重构来源；[NOTICE.md](NOTICE.md) 记录代码和数学文本的许可状态。
 
 使用 [CITATION.cff](CITATION.cff) 引用本项目，当前引用版本为 [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)。引用具体结果时附上对应研究阶段或提交 SHA；文献结果引用原始论文。[项目信息](docs/project-information.md) 汇总简介、主题标签、署名与版本信息。
-
-[密度下界与分段熵文献评估](docs/floor-piecewise-literature.md)明确障碍对偶、Hilbert 空间及多项式熵工具的原始来源。[静态密度下界反馈边界](theory/density-floor-capacity-barrier.md)证明该机制约为 0.95315084229844 的精确阈值。

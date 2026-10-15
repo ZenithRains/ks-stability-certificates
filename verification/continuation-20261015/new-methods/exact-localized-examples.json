@@ -1,0 +1,65 @@
+{
+  "status": "exact-localized-and-shift-identities-passed",
+  "localized": [
+    {
+      "dimension": 2,
+      "weighted_bochner": [
+        {
+          "F_power_coefficients": [
+            "-1/2",
+            "1"
+          ],
+          "weighted_left": "20513/33554432",
+          "weighted_main": "30803/50331648",
+          "weighted_flux": "-67/100663296"
+        },
+        {
+          "F_power_coefficients": [
+            "2",
+            "0",
+            "-1/4"
+          ],
+          "weighted_left": "573275/268435456",
+          "weighted_main": "1719557/805306368",
+          "weighted_flux": "67/201326592"
+        }
+      ],
+      "potential_diffusion_left": "-5/4096",
+      "potential_diffusion_right": "-5/4096"
+    },
+    {
+      "dimension": 3,
+      "weighted_bochner": [
+        {
+          "F_power_coefficients": [
+            "-1/2",
+            "1"
+          ],
+          "weighted_left": "1809745/2717908992",
+          "weighted_main": "905905/1358954496",
+          "weighted_flux": "-2065/2717908992"
+        },
+        {
+          "F_power_coefficients": [
+            "2",
+            "0",
+            "-1/4"
+          ],
+          "weighted_left": "50560363/21743271936",
+          "weighted_main": "16850701/7247757312",
+          "weighted_flux": "2065/5435817984"
+        }
+      ],
+      "potential_diffusion_left": "-49/36864",
+      "potential_diffusion_right": "-49/36864"
+    }
+  ],
+  "floor_shift": {
+    "alpha": "17/20",
+    "floor": "2/5",
+    "epsilon": "1/8",
+    "wavenumber": 2,
+    "full_shift_identity": "passed",
+    "actual_cross_minus_2mz_at_zero": "-17/2500"
+  }
+}
