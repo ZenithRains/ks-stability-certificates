@@ -1,0 +1,71 @@
+{
+  "id": "08-fourier",
+  "title": "History 08: certify Fourier obstructions and second-harmonic feedback",
+  "kind": "counterexample-and-identity",
+  "date": "2026-10-14T15:48:48.479452Z",
+  "claim": "One positive state defeats every fixed positive diagonal Fourier quadratic energy; its generated second harmonic has a negative feedback contribution.",
+  "scope": "Positive periodic data; exact initial derivatives only. No general-data convergence theorem follows.",
+  "mechanism": "Exact Fourier convolution and the phase correlation Re(a_k^2 conjugate(a_2k)).",
+  "prior": "Parallel Fourier investigation after the 0.78 result; records a failure mechanism and the dynamical term that survives.",
+  "checks": [
+    "08-fourier"
+  ],
+  "package": "ks_fourier_research_20261014",
+  "original_archive": {
+    "name": "ks_fourier_research_20261014.zip",
+    "sha256": "e56b887c477d5329c9eeaa9bb7d2a30b152e73aaa1d02155d36be813d7e77791",
+    "bytes": 8324
+  },
+  "source_files": [
+    {
+      "path": "milestones/08-fourier/source/key_results.json",
+      "sha256": "430adf052848999634bb3ed1b3b2630b660336f42d68f5270a165f8cf07b0547",
+      "bytes": 969
+    },
+    {
+      "path": "milestones/08-fourier/source/key_results.py",
+      "sha256": "01042debf4a23668dbbf9d0d9f66194064a2ddc6656273df4f3a21c22169c999",
+      "bytes": 3032
+    },
+    {
+      "path": "milestones/08-fourier/source/research_note.md",
+      "sha256": "62443ec0ec3993c876ce662fc9e0c2c1c4046e86dc5ec2e5c87b68ae07dfae85",
+      "bytes": 6829
+    },
+    {
+      "path": "milestones/08-fourier/source/simulate_feedback.py",
+      "sha256": "fbd16a98ee0e0af71616b8ebe0cf1a788e1c7e8fc4db29a1088ab9bb71f40ab4",
+      "bytes": 1506
+    },
+    {
+      "path": "milestones/08-fourier/source/simulation_results.json",
+      "sha256": "6f8e0d75cad23dadc41b5e53693337cb2511dd80e1da0ebc6434df09ef9b9b94",
+      "bytes": 10050
+    }
+  ],
+  "pde_review_status": "pending",
+  "historical_time_basis": "preserved artifact creation timestamp",
+  "reconstruction_date": "2026-10-15",
+  "predecessor": "07-joint-078",
+  "branch": "history/08-fourier",
+  "pull_request": null,
+  "verification": {
+    "replayed": [
+      {
+        "id": "08-fourier",
+        "command": [
+          "python3",
+          "key_results.py"
+        ],
+        "scope": "exact rational Fourier identities",
+        "exit_code": 0,
+        "seconds": 0.024,
+        "script_sha256": "01042debf4a23668dbbf9d0d9f66194064a2ddc6656273df4f3a21c22169c999",
+        "log_path": "08-fourier.log",
+        "log_sha256": "430adf052848999634bb3ed1b3b2630b660336f42d68f5270a165f8cf07b0547",
+        "pde_review_status": "pending"
+      }
+    ],
+    "analytic_review": "pending"
+  }
+}
