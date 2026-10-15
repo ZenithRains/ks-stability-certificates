@@ -34,7 +34,7 @@ The strongest certified ranges are:
 
 | Dimension | Endpoint $\alpha$ | Proof mechanism |
 | --- | --- | --- |
-| 1 | 73/80 = 0.9125 | [Density-floor feedback and piecewise entropy](theory/piecewise-floor-09125.md) |
+| 1 | 4563/5000 = 0.9126 | [Density-floor feedback and piecewise entropy](theory/piecewise-floor-09126.md) |
 | 2–3 | 169/200 = 0.845 | [Radial Bessel calibration](theory/radial-refinement-0845.md) |
 | 4–5 | 33/40 = 0.825 | [Odd-dimensional Bessel calibration](theory/odd-calibrations-20261015.md) |
 | 6–7 | 81/100 = 0.81 | [Odd-dimensional Bessel calibration](theory/odd-calibrations-20261015.md) |
@@ -54,7 +54,7 @@ These endpoints correspond to $\mu\ge2000\chi/1563$ and $\mu\ge500\chi/403$, res
 
 ### One-dimensional density-floor and piecewise-entropy track
 
-The [density-floor refinement](theory/piecewise-floor-09125.md) reaches $\alpha\le73/80$, equivalently $\mu\ge80\chi/73$. Positive half-line tests strengthen the signal square using an established density floor. Seven strict feedback stages yield a sharper eventual rectangle. A $C^{1,1}$ piecewise convex entropy and a continuous signal multiplier close the positive-potential dissipation on every segment product. The [piecewise contract](docs/contract-piecewise-1d.md) fixes the exact recipe. All 303 conditions pass over 846 complete Bernstein leaves, with a separate Fraction reconstruction of the floor chain, entropy primitives and cover.
+The [density-floor refinement](theory/piecewise-floor-09126.md) reaches $\alpha\le4563/5000=0.9126$, equivalently $\mu\ge5000\chi/4563$. Positive half-line tests strengthen the signal square using an established density floor. Seven strict feedback stages yield a sharper eventual rectangle. A $C^{1,1}$ piecewise convex entropy and a continuous signal multiplier close the positive-potential dissipation on every segment product. The [piecewise contract](docs/contract-piecewise-1d.md) fixes the exact recipe. All 303 conditions pass over 609 complete Bernstein leaves, with a separate Fraction reconstruction of the floor chain, entropy primitives and cover. The earlier [73/80 witness](theory/piecewise-floor-09125.md) remains independently reproducible.
 
 ### Continuous entropy optimization
 
@@ -62,7 +62,7 @@ The [continuous optimization framework](theory/continuum-entropy-optimization.md
 
 The [global obstacles](theory/continuum-global-obstacles.md) give an explicit negative-power lower bound for every feasible entropy and an adjoint constraint on each lower signal fiber. The [contact analysis](theory/continuum-contact-equations.md) derives both envelopes, monotone selection conditions, the active-branch ODE, genuine local Puiseux contact branches and exact linear-tail conditions. Global contact assembly determines the next analytic construction.
 
-The [exact continuous-function bounds](theory/continuum-margin-bounds.md) give `0.0000595277 <= P_reg <= 0.000346185406203` on the established `alpha=0.9125` rectangle. On the selected `alpha=0.915` rectangle, an [exact 180-state zero certificate](theory/positive-potential-0915-obstruction.md) proves that the regular, absolutely continuous and completed BV optima all equal zero. The obstruction extends to larger coefficients on every rectangle containing its listed support. Complete rational covers and independent kernel scans establish these bounds. The coefficient record remains `73/80`; optimization over admissible rectangles determines the broader method limit.
+The [exact continuous-function bounds](theory/continuum-margin-bounds.md) give `0.0000595277 <= P_reg <= 0.000346185406203` on the established `alpha=0.9125` rectangle. On the selected `alpha=0.915` rectangle, an [exact 180-state zero certificate](theory/positive-potential-0915-obstruction.md) proves that the regular, absolutely continuous and completed BV optima all equal zero. The obstruction extends to larger coefficients on every rectangle containing its listed support. Complete rational covers and independent kernel scans establish these bounds. The coefficient record is now `4563/5000`; optimization over admissible rectangles determines the broader method limit.
 
 ### One-dimensional positive-potential track
 
