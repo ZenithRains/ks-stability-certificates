@@ -1,10 +1,10 @@
-# Publication and licensing
+# Licensing and attribution
 
-No license is granted by this file. The project owners have not yet selected
-licenses for code or mathematical text. Preserve existing attribution and seek
-the owners' decision before attaching a license or publicly releasing
-unpublished joint work.
+| Material | License status |
+| --- | --- |
+| Code | Owner selection pending |
+| Mathematical text | Owner selection pending |
 
-Imported manuscripts and research files retain their existing author metadata.
-Repository membership, git commits, and AI assistance do not automatically
-determine paper authorship.
+Project owners select the licenses for code and mathematical text.
+[ATTRIBUTION.md](ATTRIBUTION.md) records manuscript authorship, AI assistance
+and source provenance. [CITATION.cff](CITATION.cff) provides the repository citation.

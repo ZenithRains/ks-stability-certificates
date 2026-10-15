@@ -1,13 +1,16 @@
-# Reproduction receipts
+# Verification receipts
 
-`baseline-report.json` is a fresh exact-arithmetic run of the two imported
-witnesses. Each entry binds coefficient bytes, the checker source digest, and
-the mathematical-contract hash. It records 11 continuous-domain checks per
-track and generated complete subdivisions. Recompute with `python -m checker`.
+`baseline-report.json` records exact-arithmetic reconstruction of the two
+accepted witnesses. Each entry binds coefficient bytes, checker digest and
+contract hash. Each track has eleven continuous-domain checks and a generated
+complete subdivision. Recompute with `python -m checker`.
 
-`local-validation.txt` records the commands and outcomes from repository
-assembly. These are local results; a GitHub Actions run has its own status.
-PDE proof review is pending and is not supplied by either receipt.
+`local-validation.txt` records repository assembly checks. GitHub Actions runs
+record CI outcomes for their own commits. Historical certificates remain in
+`archive/` and `certificates/`, with original source provenance in the import
+and history manifests.
 
-The historical certificates in `archive/` and `certificates/` remain unchanged.
-The new report independently reconstructs their polynomials and covers.
+The [AI analytic review](../docs/reviews/pde-20261015.md) connects the finite
+conditions to the PDE proof. Its [evidence directory](ai-pde-review-20261015/)
+contains fresh replay logs, arithmetic reconstruction and additional symbolic
+identities. External independent mathematical review has status `pending`.

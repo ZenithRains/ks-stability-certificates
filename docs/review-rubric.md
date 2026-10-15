@@ -1,31 +1,30 @@
 # Review rubric
 
-Review the claim that the pull request actually makes. Report the first broken
-link in the argument, with an equation, input, or reproducible example.
+Review the stated claim and record its scope, proof chain and evidence.
+Identify each finding with an equation, input or reproducible example.
 
-| Check | Evidence to inspect |
+| Check | Evidence |
 | --- | --- |
-| Scope | Exact rational bound; dimension; all other parameters; initial-data class; added assumptions. Compare only within the same scope. |
-| Analytic reduction | Each finite inequality is connected to a stated PDE estimate. Check signs, normalization, boundary or localization errors, strict margins, and limiting arguments. |
-| Certificate | Fixed rational data, valid domains, complete subdivisions, and all contract conditions. No replacement of continuous-domain checks by samples. |
-| Reproduction | The main branch's checker accepts the candidate data from a clean checkout. No optimizer state or uncommitted input is required. |
-| Failure search | Test the weakest margin and limiting cases. Explain any counterexample, proof gap, or hypothesis that prevents the claimed conclusion. |
+| Scope | Exact rational endpoint, dimension, other parameters, initial-data class and added assumptions. Compare results within the same scope. |
+| Analytic reduction | The PDE estimate corresponding to each finite inequality, including signs, normalization, localization errors, strict margins and limits. |
+| Certificate | Fixed rational data, valid domains, complete subdivisions and every contract condition. Acceptance uses continuous-domain checks. |
+| Reproduction | The base branch's checker accepts the candidate data from a clean checkout using committed inputs. |
+| Failure search | The weakest margin, limiting cases, counterexamples and hypotheses relevant to the claim. |
 
-## Record two statuses
+## Verification and review records
 
-**Machine check:** `not run`, `pass`, or `fail`, together with the checker version,
-candidate version, command, and outcome. This status covers only the conditions
-implemented by that checker.
+**Machine check:** `not run`, `pass` or `fail`. Include checker and candidate
+versions, command, outcome and implemented conditions.
 
-**PDE review:** `pending`, `gap found`, or `reviewed`, together with the reviewed
-claim, reviewer, and review record. State whether the reviewer is a person or an
-AI agent, and identify any shared tooling or assumptions material to the review.
-An AI review alone must not be labeled independent mathematical review.
+**PDE review:** `pending`, `gap found` or `reviewed`. Include the claim,
+reviewer, reviewer type (person or AI agent), record and material shared tools
+or assumptions. Label an AI audit as an AI audit. Independent mathematical
+review requires documented reviewer independence.
 
-A merged file or passing CI does not automatically change PDE review status.
-If a gap is found, state which claims are affected before recording a new best
-bound. A repaired argument must be reviewed against the same stated scope.
+Assign the PDE-review state from its explicit analytic review record. For a gap,
+identify affected claims before updating the selected bound. Review a repaired
+argument against the same stated scope.
 
-Infrastructure reviews additionally explain changed acceptance rules and rerun
-existing certificates. A candidate cannot be accepted by weakening its checker
-inside the same coefficient pull request.
+Infrastructure reviews describe changed acceptance rules and rerun retained
+certificates. Coefficient candidates use the existing frozen checker;
+acceptance-rule changes receive a separate infrastructure review.

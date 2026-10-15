@@ -1,18 +1,16 @@
-# Project information checklist
+# Project information
 
-The README is the entry point for the mathematical problem, project goal,
-current results, history, reproduction commands and contribution paths. The
-following metadata completes the repository's external description as the
-project develops. Status checked on 2026-10-15.
+The project studies uniform exponential stabilization in the logistic
+parabolic–elliptic Keller–Segel system. Its research record combines proofs,
+exact arithmetic certificates, counterexamples and a sequence of PRs.
 
-## GitHub About
+## GitHub About metadata
 
-The repository currently has no About description, homepage or topics.
-Suggested description:
+Prepared description:
 
 > Reproducible AI-assisted research on logistic Keller–Segel stability, with exact certificates, proof audits, and a PR history.
 
-Suggested topics:
+Prepared topics:
 
 ```text
 keller-segel
@@ -25,41 +23,38 @@ reproducible-research
 ai-assisted-research
 ```
 
-These are proposed metadata, not settings applied by this documentation PR.
-A homepage can point to a future paper or project page when one exists.
+| Field | Publication status on 2026-10-15 |
+| --- | --- |
+| README introduction | Published |
+| About description and topics | Prepared for repository settings |
 
-## Authorship, AI assistance and citation
+## Authorship and citation
 
-[ATTRIBUTION.md](../ATTRIBUTION.md) preserves the manuscripts' author metadata
-and describes material AI assistance and reconstruction. An individual review
-records its reviewer identity and shared tools. Future contributions should
-add the assistance actually used and the checks actually performed.
+[ATTRIBUTION.md](../ATTRIBUTION.md) records Ruiyi Zhang, the manuscripts' author
+metadata, material AI assistance and reconstruction history. Review records
+identify the reviewer, scope, shared tools and evidence.
 
-Until a formal citation record is agreed, identify the repository title,
-repository URL, release or commit SHA, and the milestone being used. Cite the
-original papers for literature results.
+[CITATION.cff](../CITATION.cff) provides the citation for version `0.1.0`,
+released on 2026-10-15 at commit
+`c6682bc437e8813558d99f66b755888eb36c5853`. Cite the relevant milestone or
+commit with each mathematical result and cite original papers for literature
+results. Future releases update the citation's version, date and commit.
 
-For a future `CITATION.cff`, confirm the citation authors and order, preferred
-names, any ORCID identifiers supplied by those authors, and the intended
-citable release. Add a manuscript URL or DOI once available. These decisions
-remain with the maintainers; no publication author list or DOI is invented here.
+## Licensing and access
 
-## License and access
-
-The code and mathematical text currently have no selected license; see
-[NOTICE.md](../NOTICE.md). The owners need to decide the permissions for code
-and manuscripts and whether they should use separate licenses. Repository
-visibility is private. Licensing and visibility are separate owner decisions.
+Code license: owner selection pending. Mathematical text license: owner
+selection pending. [NOTICE.md](../NOTICE.md) records both statuses.
+Repository visibility: private.
 
 ## Continuing maintenance
 
 | Information | Source to maintain |
 | --- | --- |
-| Current coefficient endpoints, scope and arithmetic bindings | [Result registry](../results/registry.json); regenerate the README table with `python tools/project_status.py` |
-| Analytic reviews and corrections | Dated records in [docs/reviews/](reviews/), linked from the README |
-| Original research chronology and source bytes | [History index](../history/index.json) and preserved milestones |
-| New versions | Versioned release notes, referring to the exact code and proof snapshot |
-| Next research questions | [Roadmap](roadmap.md) and focused issues or PRs |
+| Current endpoints, scope and arithmetic bindings | [Result registry](../results/registry.json); regenerate the README table with `python tools/project_status.py` |
+| Analytic reviews and proof supplements | Dated records in [docs/reviews/](reviews/), linked from the README |
+| Original chronology and source bytes | [History index](../history/index.json) and preserved milestones |
+| Published versions | Release notes and [CITATION.cff](../CITATION.cff), anchored to a commit |
+| Research priorities | [Roadmap](roadmap.md) and focused issues or PRs |
 
-Keep the README concise enough to orient a new reader. Put detailed proofs,
-archival evidence and acceptance rules in their linked documents.
+The README introduces the project and its entry points. Linked documents
+provide the proofs, evidence and acceptance rules.

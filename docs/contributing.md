@@ -1,21 +1,21 @@
 # Contributing
 
-Contributions may improve a coefficient, repair a proof, rule out a candidate, or
-introduce a new mechanism. A useful pull request need not increase a coefficient.
+Contributions improve coefficients, simplify or repair proofs, establish
+counterexamples, extend initial-data classes and introduce new mechanisms.
+Each contribution states a mathematical claim and provides inspectable evidence.
 
-Start with the [mathematical contract](contract.md). Compare results only when
-their dimension, parameter range, initial-data class, and assumptions agree.
-Keep all-dimension and dimension-at-most-four bounds on separate tracks. Results
-for slow variation, short periods, or other restricted data classes belong in
-their own statements.
+Start with the [mathematical contract](contract.md). Compare results with the
+same dimension, parameter range, initial-data class and assumptions. Maintain
+the all-dimension and dimension-at-most-four tracks. State the additional
+hypotheses for slow variation, short periods and other data conditions.
 
 ## Coefficient pull requests
 
-Include the exact rational coefficient, the changed certificate data, and the
-proof explaining why the certificate conditions imply the stated theorem. The
-current data sets are `certificates/all-d-0781/` and
+Include the exact rational endpoint, candidate certificate data and the
+analytic argument connecting the checked conditions to the PDE conclusion.
+The current data sets are `certificates/all-d-0781/` and
 `certificates/d-le-4-0805/`; each contains `coefficients.json` and
-`subdivision.json`. Describe any changed hypothesis explicitly.
+`subdivision.json`. Identify every changed hypothesis.
 
 Run from the repository root:
 
@@ -23,29 +23,30 @@ Run from the repository root:
 python -m checker
 ```
 
-Record the command and outcome. Sampling and optimization can find candidates;
-acceptance requires the exact checks specified by the contract. A coefficient
-pull request must not change `checker/`, `docs/contract.md`, or the CI workflow.
-Propose those changes in a separate infrastructure pull request. CI evaluates
-candidate data using the main branch's checker.
+Record the command, candidate and checker versions, and outcome. Search and
+sampling propose witnesses; exact continuous-domain checks accept them.
+Coefficient PRs contain certificate data and the corresponding proof.
+Changes to `checker/`, `docs/contract.md` and CI form a separate infrastructure
+PR. CI evaluates candidate data with the base branch's frozen checker.
 
-## Proof changes and counterexamples
+## Proofs and counterexamples
 
-For a proof change, state the affected lemma or equation, its replacement, and
-the effect on existing claims. For a counterexample, state the claim it defeats
-and give the construction, hypotheses, and a reproducible calculation or proof.
-Separate a proved counterexample from numerical evidence for one.
+For a proof repair, identify the lemma or equation, give the replacement and
+state its effect on existing claims. For a counterexample, state the refuted
+claim, hypotheses, construction and reproducible sign calculation or proof.
+Label numerical exploration and proved statements by their evidence type.
 
-Keep mathematical statements and meaningful failure mechanisms. Do not commit
-private conversations, optimizer checkpoints, credentials, or bulk search logs.
+Commit mathematical statements, reproducible code, fixed witnesses and
+meaningful failure mechanisms. Keep working conversations, credentials,
+optimizer checkpoints and bulk search logs in the private working environment.
 
 ## Review and attribution
 
-Use the [review rubric](review-rubric.md) and the pull request template. Record
-machine verification and PDE proof review separately; a passing checker does
-not establish the analytic reduction. Review of a newly written checker and
-agreement among AI agents do not constitute independent mathematical review.
+Use the [review rubric](review-rubric.md) and PR template. Record machine
+verification and analytic review with their respective scopes and evidence.
+Label AI audits with the AI reviewer and shared tools. Document reviewer
+independence when assigning independent mathematical review.
 
-Describe material AI assistance and the checks actually performed. Preserve
-existing authorship and attribution. Changes to authorship, licensing, or
-publication status require an explicit decision by the project owners.
+Record material AI assistance and the checks performed. Preserve source
+attribution. Project owners determine authorship, licensing and publication
+decisions. Repository citation metadata is in [CITATION.cff](../CITATION.cff).

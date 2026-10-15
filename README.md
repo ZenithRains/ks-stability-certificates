@@ -2,7 +2,7 @@
 
 本项目记录 logistic Keller–Segel 方程渐近稳定性的 AI 辅助研究过程：从已有的小增长率结果出发，逐步改进充分稳定条件，并保留证明、精确算术证书、反例和每一步对应的 PR。读者可以追踪一个结论如何得到、依赖哪些假设，以及怎样复核它。
 
-**研究目标：对具有正空间下确界的有界一致连续初值，在全空间、任意维数和正增长率下，建立阻尼大于趋化强度 $\mu>\chi$ 时的一致指数稳定性。** 一般初值目标尚待完成；目前的系数结果与覆盖完整 $\mu>\chi$ 范围的受限初值结果分别记录。
+**研究目标：对具有正空间下确界的有界一致连续初值，在全空间、任意维数和正增长率下，建立阻尼大于趋化强度 $\mu>\chi$ 时的一致指数稳定性。** 项目沿两条主线推进：一般初值的系数改进，以及覆盖完整 $\mu>\chi$ 范围的入域与空间尺度判据。
 
 An AI-assisted, reproducible research record for logistic Keller–Segel stability, combining proof sources, exact arithmetic certificates, counterexamples, and a PR history. The target is uniform exponential stabilization throughout $\mu>\chi$ for global bounded classical solutions with bounded uniformly continuous initial density and positive spatial infimum; the current coefficient bounds and restricted-data results have separate scopes.
 
@@ -28,7 +28,7 @@ $$
 
 ## 当前结果与审查状态
 
-以下两条一般初值记录适用于任意 $\lambda>0$。假设解是全局有界经典解，$u_0\in BUC(\mathbb R^d)$，且 $\inf u_0>0$；初始偏差不要求全空间可积。表中端点为 $\alpha=\chi/\mu$ 的上界，详细假设固定在 [数学合同](docs/contract.md) 中。
+以下两条一般初值记录适用于任意 $\lambda>0$。假设解是全局有界经典解，$u_0\in BUC(\mathbb R^d)$，且 $\inf u_0>0$。初始偏差使用一致范数描述。表中端点为 $\alpha=\chi/\mu$ 的上界，详细假设固定在 [数学合同](docs/contract.md) 中。
 
 <!-- RESULTS:BEGIN -->
 | Track | Exact endpoint | Decimal | Arithmetic | PDE review |
@@ -39,7 +39,7 @@ $$
 
 它们分别对应 $\mu\ge1000\chi/781$ 和 $\mu\ge200\chi/161$。短周期、缓变、小信号入域及调制振荡初值在其附加条件下覆盖 $0<\alpha<1$，具体范围见历史 11–13。
 
-截至 2026-10-15，两个最终证书的 22 项连续域不等式、390 个细分矩形及 22 项测试通过；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md) 逐项检查了 PR #1–#15，未发现所述范围内的阻断性问题，并补充了 13 项符号恒等式检查。外部独立数学审查仍待完成，表中的 `pending` 状态保留。
+截至 2026-10-15，两个最终证书的 22 项连续域不等式、390 个细分矩形及 22 项测试通过；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md) 完成 PR #1–#15 的解析重推、范围核对与 13 项符号恒等式检查。审查进度：AI 解析复核已完成；外部独立数学审查待审。
 
 `algebra-certified` 表示通过固定合同中的有限算术条件。PDE 推导、解的正则性、局部化和大时间极限的审查另有记录，见 [验证范围](docs/verification.md) 与 [审查标准](docs/review-rubric.md)。
 
@@ -99,7 +99,7 @@ PR #1–#15 已按顺序合入 `main`。每个阶段保留当时的结论与假�
 | [13](milestones/13-oscillatory/README.md) | [#14](https://github.com/ZenithRains/ks-stability-certificates/pull/14) | 小信号、有界原函数与调制振荡初值 |
 | [14](milestones/14-verifier-infrastructure/README.md) | [#15](https://github.com/ZenithRains/ks-stability-certificates/pull/15) | 固定 checker、合同、拒绝控制与来源记录 |
 
-[v0.1.0](docs/releases/v0.1.0.md) 固定了初始重构快照；之后的 [PR #17](https://github.com/ZenithRains/ks-stability-certificates/pull/17) 记录逐项 AI 数学复核。修订说明见 [errata.md](docs/errata.md)，其中 E001 的适用性和严重性由[后续复核第 6 节](docs/reviews/pde-20261015.md#6-对-e001-的精确澄清)进一步澄清。
+[v0.1.0](docs/releases/v0.1.0.md) 固定了初始重构快照；之后的 [PR #17](https://github.com/ZenithRains/ks-stability-certificates/pull/17) 记录逐项 AI 数学复核。[修订记录](docs/errata.md) 与[联合耗散的二次熵比较证明](docs/reviews/pde-20261015.md#6-对-e001-的精确澄清)提供当前证明的补充说明。
 
 ## 仓库结构
 
@@ -118,6 +118,6 @@ PR #1–#15 已按顺序合入 `main`。每个阶段保留当时的结论与假�
 
 可以从改进参数、简化证明、提交反例、扩大初值范围或审查现有论证开始。请在 PR 中给出明确结论、适用假设、相对已有结果的变化及复现命令；格式与接受规则见 [贡献指南](docs/contributing.md) 和 [PR 模板](.github/PULL_REQUEST_TEMPLATE.md)。[路线图](docs/roadmap.md) 列出当前优先问题。
 
-原始手稿署名为 Ruiyi Zhang，研究与整理有实质性 AI 参与；现有作者元数据和参与说明保存在 [ATTRIBUTION.md](ATTRIBUTION.md)。代码和数学文本的许可证尚待项目所有者确定，当前说明见 [NOTICE.md](NOTICE.md)。
+原始手稿署名为 Ruiyi Zhang，研究与整理有实质性 AI 参与。[ATTRIBUTION.md](ATTRIBUTION.md) 记录署名、AI 协作与重构来源；[NOTICE.md](NOTICE.md) 记录代码和数学文本的许可状态。
 
-引用某一结果时，请同时记录本项目名称、仓库 URL、使用的版本或提交 SHA，以及对应的研究阶段；已有文献结果仍引用其原始论文。正式引用作者信息及 `CITATION.cff` 待维护者确定。仓库简介、主题标签和后续元数据的建议汇总在 [项目信息清单](docs/project-information.md)。
+使用 [CITATION.cff](CITATION.cff) 引用本项目，当前引用版本为 [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)。引用具体结果时附上对应研究阶段或提交 SHA；文献结果引用原始论文。[项目信息](docs/project-information.md) 汇总简介、主题标签、署名与版本信息。

@@ -1,0 +1,23 @@
+cff-version: "1.2.0"
+message: "Cite this project using the metadata in this file."
+type: software
+title: "Keller–Segel stability certificates"
+authors:
+  - family-names: Zhang
+    given-names: Ruiyi
+version: "0.1.0"
+date-released: "2026-10-15"
+commit: "c6682bc437e8813558d99f66b755888eb36c5853"
+repository-code: "https://github.com/ZenithRains/ks-stability-certificates"
+url: "https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0"
+abstract: >-
+  AI-assisted research on logistic Keller–Segel stability, with proof sources,
+  exact arithmetic certificates, counterexamples and a PR research history.
+keywords:
+  - Keller–Segel
+  - chemotaxis
+  - partial differential equations
+  - asymptotic stability
+  - exact arithmetic
+  - reproducible research
+  - AI-assisted research

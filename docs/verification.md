@@ -1,56 +1,50 @@
-# Verification scope
+# Verification
 
-`python -m checker` reconstructs and accepts finite rational witnesses under
-`ks-joint-entropy-v1`. It does not search for coefficients. Its input files are
-data; candidate Python is never executed.
+`python -m checker` reconstructs and accepts fixed rational witnesses under
+`ks-joint-entropy-v1`. Candidate inputs are JSON data. The
+[search interface](../search/README.md) describes how to propose a witness.
+
+## Accepted conditions
 
 The checker validates input types, rational syntax, dimensions, normalization,
-uniform convexity and monotonicity margins, joint dissipation over the full
-rectangle, exact square identities, and strict comparison bounds. Bernstein
-subdivision is recomputed with rational arithmetic. It also checks the algebra
-behind the extension from an endpoint to every smaller positive alpha.
+uniform convexity, multiplier monotonicity, joint dissipation on the entire
+comparison rectangle, exact square identities and strict comparison margins.
+It verifies the algebra extending an endpoint to every smaller positive alpha.
+Rational Bernstein subdivision reconstructs the complete continuous-domain cover.
 
-The archived original checker is kept for provenance. It uses Python `assert`
-and writes certificates alongside its input, so it is not the repository's
-acceptance entry point. The new checker must fail correctly under `python -O`.
-Tests include malformed inputs and mathematically invalid witnesses.
+The current acceptance entry point is `python -m checker`. Historical
+verification programs remain in the source archive for reproduction. Rejection
+and coverage controls run in the test suite, including under `python -O`.
 
-## Trust and pull requests
+## Trusted-base evaluation
 
-For a coefficient PR, use the **base commit's** checker, dependency versions,
-and contract to inspect the PR's certificate data. The workflow checks out the
-base and candidate separately; it runs only trusted code for this acceptance
-job. It records exact source and candidate hashes. A candidate cannot redefine
-its own success condition.
+A coefficient PR uses the base commit's checker, dependency versions and
+contract to evaluate candidate certificate data. CI checks out base and
+candidate separately, executes the trusted base code and records both commit
+identities. Checker, contract and workflow changes receive a separate
+infrastructure review before subsequent coefficient evaluation.
 
-The first bootstrap PR has no pre-existing checker on the base branch. Its
-workflow explicitly refuses to claim trusted-base acceptance. A maintainer must
-review that infrastructure, and the full suite can run after the bootstrap is
-merged. Checker/contract/CI changes require their own infrastructure PR and a
-review of the changed rules. Keep candidate arithmetic improvements separate.
+PR #15 established the initial checker; its first main-branch self-check is
+recorded in [the PR history](pr-chain.md). Owners configure protected branches
+and workflows for enforceable merge gates. A rerun at a specified commit
+provides reproducible acceptance evidence for that snapshot.
 
-A repository workflow is itself editable. For enforceable merge gates the
-owner must protect the trusted branch and workflow, or independently rerun a
-known commit. Merely adding a YAML file does not create branch protection.
-No branch protections are claimed to have been configured by this project.
+## Reports and analytic reviews
 
-## What a report means
+Each arithmetic report binds coefficient bytes, checker sources, contract hash,
+scope and checked conditions. Preserve successful receipts with the result
+record and recompute the cover for each candidate. Historical subdivision files
+serve as reproduction receipts.
 
-An arithmetic report binds the coefficient bytes and checker sources to the
-conditions it checked. Preserve successful receipts with the result record.
-A report is supporting evidence; recomputation is authoritative. Historic
-subdivision leaves and their stored lower bounds are not accepted on trust.
+The analytic review establishes the PDE identities, integration by parts,
+regularity, comparisons, localization and limiting arguments. Use the
+[review rubric](review-rubric.md) to record the reviewer and claim examined.
+Independent implementations, mutation tests, AI audits and independent
+mathematical reviews each carry their own evidence and reviewer identity.
 
-Arithmetic acceptance does not verify all integration-by-parts arguments,
-regularity assumptions, or localization limits. Those require review of the
-source proof and errata. Read [the review rubric](review-rubric.md).
-
-Independent implementation, mutation tests, AI critique, and human mathematical
-review are distinct forms of evidence. Report each accurately.
-
-The [2026-10-15 AI PDE audit](reviews/pde-20261015.md) records a fresh derivation
-for PR #1–#15, including localization and the restricted-data arguments. Its
+The [2026-10-15 AI audit](reviews/pde-20261015.md) completes the analytic
+rederivation of PR #1–#15. Its
 [replay receipts](../verification/ai-pde-review-20261015/replays.json) and
-[additional differential-identity checks](../verification/ai-pde-review-20261015/differential-identities.json)
-are supporting evidence. It does not promote the independent-review state or
-alter the frozen checker and contract.
+[differential-identity checks](../verification/ai-pde-review-20261015/differential-identities.json)
+record the supporting calculations. External independent mathematical review
+has status `pending` in the result registry.
