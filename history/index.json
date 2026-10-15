@@ -102,6 +102,56 @@
         ],
         "analytic_review": "pending"
       }
+    },
+    {
+      "id": "02-signal-square",
+      "title": "History 02: discover the signal square and dimension-sensitive comparison",
+      "kind": "analytic-identity",
+      "date": "2026-10-14T06:09:22.737040Z",
+      "claim": "Exact signal square with kappa_eta=(1-alpha*eta+sqrt((1+alpha*eta)^2-alpha^2))/2.",
+      "scope": "All dimensions with eta=0; eta=1/4 for d<=4. Scalar root decimals are diagnostics at this stage.",
+      "mechanism": "Keep the elliptic relation inside a positive resolvent square; retain the Hessian trace contribution.",
+      "prior": "Adds the comparison mechanism used by subsequent coefficient improvements.",
+      "checks": [
+        "02-signal-square"
+      ],
+      "source_files": [
+        {
+          "path": "milestones/02-signal-square/source/ks_signal_square_check.py",
+          "sha256": "61d5621f1f168d54ad844b24e621504ae247e5b713f94c7c0488567e8e9ead77",
+          "bytes": 3653
+        },
+        {
+          "path": "milestones/02-signal-square/source/ks_signal_square_check.txt",
+          "sha256": "295a805703336a0923daa982ba5c8fe0617b5f9c886c8da0f530af3b81b164ce",
+          "bytes": 1343
+        }
+      ],
+      "pde_review_status": "pending",
+      "historical_time_basis": "preserved artifact creation timestamp",
+      "reconstruction_date": "2026-10-15",
+      "predecessor": "01-kl-obstructions",
+      "branch": "history/02-signal-square",
+      "pull_request": null,
+      "verification": {
+        "replayed": [
+          {
+            "id": "02-signal-square",
+            "command": [
+              "python3",
+              "ks_signal_square_check.py"
+            ],
+            "scope": "symbolic identities; numerical root diagnostics",
+            "exit_code": 0,
+            "seconds": 0.631,
+            "script_sha256": "61d5621f1f168d54ad844b24e621504ae247e5b713f94c7c0488567e8e9ead77",
+            "log_path": "02-signal-square.log",
+            "log_sha256": "295a805703336a0923daa982ba5c8fe0617b5f9c886c8da0f530af3b81b164ce",
+            "pde_review_status": "pending"
+          }
+        ],
+        "analytic_review": "pending"
+      }
     }
   ]
 }
