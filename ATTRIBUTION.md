@@ -1,15 +1,22 @@
-# Attribution and reconstruction
+# Attribution and research provenance
 
-The preserved manuscripts identify Ruiyi Zhang as author. Their metadata is
-retained without settling future publication authorship. The research was
-AI-assisted; original audit records describe the work claimed in each run.
+The archived manuscripts name Ruiyi Zhang as author. The repository citation
+records Ruiyi Zhang and the published research snapshot in [CITATION.cff](CITATION.cff).
+Research and repository preparation include material AI assistance. Each
+original audit records the calculations and checks performed in that research run.
 
-This chronology was reconstructed by Codex on 2026-10-15 from original research
-packages and recovered conversation timestamps. This reconstruction did not
-use language-model subagents. The check scripts were rerun in disposable
-copies; their logs distinguish exact arithmetic from numerical diagnostics.
-These are not independent human PDE reviews.
+Codex reconstructed the chronology on 2026-10-15 from preserved research
+packages and recovered timestamps. The archive contains proof sources, compiled
+PDFs, coefficient witnesses, counterexamples, verification programs and source
+hashes. Git commits record the actual reconstruction dates.
 
-The initial bulk-upload commit is retained in Git history. Its infrastructure
-is reintroduced as a separate final PR after the historical research steps.
-No private conversation transcripts are included.
+Historical check scripts were rerun in disposable copies. Their receipts
+identify exact arithmetic and numerical diagnostics. The
+[2026-10-15 AI analytic review](docs/reviews/pde-20261015.md) records the reviewer,
+proof scope, shared tools and rederived arguments. External independent
+mathematical review has status `pending`.
+
+The initial bulk-upload commit remains in the repository ancestry. The
+numbered milestone PRs preserve the research sequence and original source bytes.
+Later contributions record their authors, material AI assistance and validation
+alongside their mathematical statements.

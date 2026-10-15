@@ -1,16 +1,17 @@
 # Counterexamples
 
-`nonlocal-entropy-growth/` preserves a proof and exact moment calculation for
-the initial growth of a proposed nonlocal entropy and its mass-normalized
-version on long periodic domains. It rules out a proposed Lyapunov property;
-it does not disprove stabilization of the PDE.
+`nonlocal-entropy-growth/` contains the proof and exact moment calculation for
+initial growth of a nonlocal entropy and its mass-normalized version on long
+periodic domains. The refuted claim is instantaneous Lyapunov monotonicity on
+the full class of smooth positive states.
 
-Reproduce its rational moments with:
+Reproduce the rational moments with:
 
 ```sh
 python counterexamples/nonlocal-entropy-growth/verify_shape_moments.py
 ```
 
-For a new contribution, name the precise claim being refuted, state all
-hypotheses, give the construction and proof, and distinguish numerical evidence
-from an analytic counterexample.
+Each new counterexample states the precise refuted claim, hypotheses,
+construction and reproducible calculation or proof. Label numerical
+exploration and analytic conclusions by their evidence type. Other
+counterexamples remain with their corresponding historical milestones.

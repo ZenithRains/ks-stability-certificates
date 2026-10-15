@@ -23,25 +23,26 @@ available. The ordering policy is in [history/README.md](../history/README.md).
 | 13 | [PR #14](https://github.com/ZenithRains/ks-stability-certificates/pull/14) | enter from a small signal and admit large fine oscillations |
 | 14 | [PR #15](https://github.com/ZenithRains/ks-stability-certificates/pull/15) | freeze the checker after reconstructing the research history |
 
-The Fourier branch is interleaved by preserved artifact time; a total dialogue
-message order between parallel conversations is not claimed. The core coefficient
+The Fourier branch is interleaved by preserved artifact time. The core coefficient
 thread is alpha_* near 0.7199969 -> 0.75 -> 0.753 -> 0.78 -> 0.781. The separate
 d<=4 track is 0.80 -> 0.805. Later alpha<1 results have scale or entry hypotheses.
 
 The original bulk-upload commit 10bbe3b7a06a94237e08dab4961daef0679485e7 is
 retained in ancestry. PR #1's current diff contains the literature starting point.
-No research progress has been given an artificial historical Git author date.
+Git author dates record the actual reconstruction and merge times.
 
 ## Verification status
 
 The 16 historical replay checks and 22 tests passed locally. The consolidated
 checker certifies 22 continuous-domain inequalities on 390 subrectangles for
 the two strongest coefficient witnesses. All 112 original source hashes match.
-These arithmetic and provenance checks leave independent PDE review pending.
+The [AI analytic review](reviews/pde-20261015.md) completes the per-PR
+rederivation. External independent mathematical review has status `pending`.
 
-PR #15 established the initial consolidated checker. Its pre-merge trusted-base
-run stopped because the base did not yet contain checker/. After the owner-authorized
-merge, the [first main-branch self-check](https://github.com/ZenithRains/ks-stability-certificates/actions/runs/38696438151)
-passed at commit `98afcca15b2700bdbf246c75986ef2a64877a963`. This checks the implementation and
-witnesses; independent PDE review remains pending. Future coefficient PRs use
-the checker frozen in their base commit.
+PR #15 established the initial consolidated checker. The
+[first main-branch self-check](https://github.com/ZenithRains/ks-stability-certificates/actions/runs/38696438151)
+passed at commit `98afcca15b2700bdbf246c75986ef2a64877a963` and verified the
+implementation and witnesses. Coefficient PRs use the checker frozen in their
+base commit. [PR #17](https://github.com/ZenithRains/ks-stability-certificates/pull/17)
+records the AI analytic review; [PR #18](https://github.com/ZenithRains/ks-stability-certificates/pull/18)
+provides the project introduction and contribution entry points.
