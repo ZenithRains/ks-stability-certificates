@@ -1,0 +1,14 @@
+PASS convex_low: degree=(14,0), leaves=5, depth=3, seconds=0.0
+PASS convex_high: degree=(10,0), leaves=18, depth=10, seconds=0.0
+PASS G_increasing: degree=(12,0), leaves=13, depth=6, seconds=0.0
+PASS P_low_low_triangle0: degree=(15,14), leaves=8, depth=4, seconds=0.0
+PASS P_low_low_triangle1: degree=(15,17), leaves=4, depth=2, seconds=0.0
+PASS P_low_high_triangle0: degree=(15,14), leaves=14, depth=7, seconds=0.1
+PASS P_low_high_triangle1: degree=(15,17), leaves=3, depth=2, seconds=0.0
+PASS P_high_low_triangle0: degree=(12,14), leaves=2, depth=1, seconds=0.0
+PASS P_high_low_triangle1: degree=(12,13), leaves=28, depth=9, seconds=0.1
+PASS P_high_high_triangle0: degree=(12,14), leaves=3, depth=2, seconds=0.0
+PASS P_high_high_triangle1: degree=(12,13), leaves=17, depth=7, seconds=0.1
+PASS exact trace-decomposition coefficient identity
+PASS exact comparison bounds for dimensions 1 through 4
+ALL JOINT POLYNOMIAL CERTIFICATES PASSED

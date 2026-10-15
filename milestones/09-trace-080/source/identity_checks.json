@@ -1,0 +1,68 @@
+{
+  "trace_tests": [
+    {
+      "dimension": 1,
+      "grid": [
+        24
+      ],
+      "native_vs_Q": 3.6111264334219346e-16,
+      "Q_vs_trace": 3.6111264334219346e-16
+    },
+    {
+      "dimension": 2,
+      "grid": [
+        24,
+        24
+      ],
+      "native_vs_Q": 8.876826808794307e-16,
+      "Q_vs_trace": 7.101461447035443e-16
+    },
+    {
+      "dimension": 3,
+      "grid": [
+        16,
+        16,
+        16
+      ],
+      "native_vs_Q": 8.736964742751352e-16,
+      "Q_vs_trace": 5.242178845650811e-16
+    },
+    {
+      "dimension": 4,
+      "grid": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "native_vs_Q": 1.030531603512865e-15,
+      "Q_vs_trace": 6.870210690085765e-16
+    }
+  ],
+  "weighted_entropy_tests": [
+    {
+      "dimension": 1,
+      "center": 0.7,
+      "density_identity": 1.3877787807814457e-17,
+      "elliptic_identity": 1.8973538018496328e-19
+    },
+    {
+      "dimension": 1,
+      "center": 1.1,
+      "density_identity": 0.0,
+      "elliptic_identity": 1.951563910473908e-18
+    },
+    {
+      "dimension": 2,
+      "center": 0.7,
+      "density_identity": 1.3877787807814457e-17,
+      "elliptic_identity": 1.3552527156068805e-18
+    },
+    {
+      "dimension": 2,
+      "center": 1.1,
+      "density_identity": 2.0816681711721685e-17,
+      "elliptic_identity": 1.1275702593849246e-17
+    }
+  ]
+}

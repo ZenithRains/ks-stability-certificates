@@ -1,0 +1,112 @@
+{
+  "id": "09-trace-080",
+  "title": "History 09: retain the Hessian trace and reach alpha <= 0.80 in d <= 4",
+  "kind": "dimension-track-improvement",
+  "date": "2026-10-14T15:51:09.562058Z",
+  "claim": "alpha <= 4/5, equivalently mu >= 5*chi/4, for 1<=d<=4.",
+  "scope": "Dimensions 1 through 4, every lambda>0; same general-data class. All-dimensional 0.78 remains unchanged.",
+  "mechanism": "Use |D^2 v|^2 >= (Delta v)^2/4 in the signal square; tighten the rectangle with density-floor feedback.",
+  "prior": "Starts the separate low-dimension track. Its 0.80 endpoint cannot be compared as an all-dimension replacement.",
+  "checks": [
+    "09-trace-080"
+  ],
+  "package": "ks_dim4_080_proof_and_certificates",
+  "inner": "ks_dim4_080",
+  "original_archive": {
+    "name": "ks_dim4_080_proof_and_certificates.zip",
+    "sha256": "661b7468ec5ceace55482d08ff832380aa5f5b8ce5a1fd76d632fd20d1f9a066",
+    "bytes": 369605
+  },
+  "source_files": [
+    {
+      "path": "milestones/09-trace-080/source/README.md",
+      "sha256": "0fc2c02389a67b1ddd9b5e9032a5264c3c708b2d448d1804a5f76b65db55822a",
+      "bytes": 1813
+    },
+    {
+      "path": "milestones/09-trace-080/source/certificate_log.txt",
+      "sha256": "0747f541a262eb74c288118bda3f05b103654a4884c664ba57a9f5ffd3f763f1",
+      "bytes": 939
+    },
+    {
+      "path": "milestones/09-trace-080/source/certify_joint.py",
+      "sha256": "931e9bb6c6d97b8f139de3c05accf5f314358e9e49ad870abf6fbaa81540d5c8",
+      "bytes": 5582
+    },
+    {
+      "path": "milestones/09-trace-080/source/check_identities.py",
+      "sha256": "31abc1084b1e399e56dc7046afacc1a1c7d89b7e8a3b08c64f1c08c972786219",
+      "bytes": 5481
+    },
+    {
+      "path": "milestones/09-trace-080/source/identity_checks.json",
+      "sha256": "9c53c9c4804aaa364572986b50ba7603b1ec2030b5c9b319c8752a0ed5acbbfc",
+      "bytes": 1366
+    },
+    {
+      "path": "milestones/09-trace-080/source/identity_log.txt",
+      "sha256": "75dd22f415bc695ea28c0f828763df85266608d886cee53f855bfb3f080af045",
+      "bytes": 1503
+    },
+    {
+      "path": "milestones/09-trace-080/source/joint_certificate.json",
+      "sha256": "bd81c4f02c35028f207b0e5a5cd3ffc5f9ae6ea5c76b4f8a7eab6fc3f30ba907",
+      "bytes": 30335
+    },
+    {
+      "path": "milestones/09-trace-080/source/joint_coefficients.json",
+      "sha256": "7f3e8d72e20715e8d682021a88c5a9ae4155615be1677a1f4a30a41ce5b814da",
+      "bytes": 850
+    },
+    {
+      "path": "milestones/09-trace-080/source/nonlocal_entropy_notes.md",
+      "sha256": "ff8112a501f9721fa4b822483732913d72f77f7075f6384b0f78e18ea4bff960",
+      "bytes": 2239
+    },
+    {
+      "path": "milestones/09-trace-080/source/research_audit.md",
+      "sha256": "6db881e1719fb9610696857cb219e12655c45016b3f6b9bf7b28eb767529bbce",
+      "bytes": 4316
+    },
+    {
+      "path": "milestones/09-trace-080/source/sha256.json",
+      "sha256": "564d9980e9cfcd68bb797688fc1606d385bef9cfb6fddcf4ca7134113b21458f",
+      "bytes": 1145
+    },
+    {
+      "path": "milestones/09-trace-080/source/trace_multiplier_stabilization.pdf",
+      "sha256": "7b98b3322b2dc60d8372b506df61beaffb17dda1387fb26d4a7c26ce02e17976",
+      "bytes": 353760
+    },
+    {
+      "path": "milestones/09-trace-080/source/trace_multiplier_stabilization.tex",
+      "sha256": "8b0dcc6e747d2343716aacf297d3ffcd513084ef92a389445dce1e28ffb4bb5b",
+      "bytes": 15746
+    }
+  ],
+  "pde_review_status": "pending",
+  "historical_time_basis": "preserved artifact creation timestamp",
+  "reconstruction_date": "2026-10-15",
+  "predecessor": "08-fourier",
+  "branch": "history/09-trace-080",
+  "pull_request": null,
+  "verification": {
+    "replayed": [
+      {
+        "id": "09-trace-080",
+        "command": [
+          "python3",
+          "certify_joint.py"
+        ],
+        "scope": "exact continuous-domain Bernstein inequalities",
+        "exit_code": 0,
+        "seconds": 1.311,
+        "script_sha256": "931e9bb6c6d97b8f139de3c05accf5f314358e9e49ad870abf6fbaa81540d5c8",
+        "log_path": "09-trace-080.log",
+        "log_sha256": "8db9580308c42d9f7d5d1e37d86090bc73f62e2b6b9e97e20d6798165ef7b96e",
+        "pde_review_status": "pending"
+      }
+    ],
+    "analytic_review": "pending"
+  }
+}

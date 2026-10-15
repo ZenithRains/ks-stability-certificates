@@ -1,0 +1,14 @@
+{
+  "README.md": "0fc2c02389a67b1ddd9b5e9032a5264c3c708b2d448d1804a5f76b65db55822a",
+  "trace_multiplier_stabilization.tex": "8b0dcc6e747d2343716aacf297d3ffcd513084ef92a389445dce1e28ffb4bb5b",
+  "trace_multiplier_stabilization.pdf": "7b98b3322b2dc60d8372b506df61beaffb17dda1387fb26d4a7c26ce02e17976",
+  "joint_coefficients.json": "7f3e8d72e20715e8d682021a88c5a9ae4155615be1677a1f4a30a41ce5b814da",
+  "certify_joint.py": "931e9bb6c6d97b8f139de3c05accf5f314358e9e49ad870abf6fbaa81540d5c8",
+  "joint_certificate.json": "bd81c4f02c35028f207b0e5a5cd3ffc5f9ae6ea5c76b4f8a7eab6fc3f30ba907",
+  "certificate_log.txt": "0747f541a262eb74c288118bda3f05b103654a4884c664ba57a9f5ffd3f763f1",
+  "check_identities.py": "31abc1084b1e399e56dc7046afacc1a1c7d89b7e8a3b08c64f1c08c972786219",
+  "identity_checks.json": "9c53c9c4804aaa364572986b50ba7603b1ec2030b5c9b319c8752a0ed5acbbfc",
+  "identity_log.txt": "75dd22f415bc695ea28c0f828763df85266608d886cee53f855bfb3f080af045",
+  "research_audit.md": "6db881e1719fb9610696857cb219e12655c45016b3f6b9bf7b28eb767529bbce",
+  "nonlocal_entropy_notes.md": "ff8112a501f9721fa4b822483732913d72f77f7075f6384b0f78e18ea4bff960"
+}
