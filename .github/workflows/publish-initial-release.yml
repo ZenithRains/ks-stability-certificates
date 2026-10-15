@@ -1,0 +1,75 @@
+name: Publish initial research snapshot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-initial-release.yml'
+      - 'docs/releases/v0.1.0.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-v0.1.0
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify the release commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install pinned checker dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ks-release-venv"
+          "$RUNNER_TEMP/ks-release-venv/bin/python" -m pip install -r requirements.txt
+      - name: Rebuild witnesses and check provenance
+        run: |
+          "$RUNNER_TEMP/ks-release-venv/bin/python" -m checker --output "$RUNNER_TEMP/release-arithmetic.json"
+          "$RUNNER_TEMP/ks-release-venv/bin/python" -m unittest discover -s tests -v
+          "$RUNNER_TEMP/ks-release-venv/bin/python" tools/project_status.py --check --fresh-report "$RUNNER_TEMP/release-arithmetic.json"
+          "$RUNNER_TEMP/ks-release-venv/bin/python" tools/check_import.py
+          "$RUNNER_TEMP/ks-release-venv/bin/python" tools/check_history.py
+
+  publish:
+    name: Publish v0.1.0
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Publish the fixed release without overwriting an existing version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ks_release_created=false
+          if gh release view v0.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'v0.1.0 already exists; its tag and assets will be preserved.'
+          else
+            gh release create v0.1.0 --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title 'v0.1.0: Reconstructed research history' \
+              --notes-file docs/releases/v0.1.0.md --latest
+            ks_release_created=true
+          fi
+          ks_tag_commit=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.1.0" --jq '.object.sha')
+          if [ "$ks_release_created" = true ] && [ "$ks_tag_commit" != "$GITHUB_SHA" ]; then
+            echo 'Release tag does not match the verified source commit.' >&2
+            exit 1
+          fi
+          gh release view v0.1.0 --repo "$GITHUB_REPOSITORY" \
+            --json tagName,url,isDraft,isPrerelease,targetCommitish,publishedAt
+          echo "Release tag commit: $ks_tag_commit" >> "$GITHUB_STEP_SUMMARY"
+          echo "Verified source commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

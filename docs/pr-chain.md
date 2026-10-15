@@ -1,9 +1,9 @@
 # Pull request history
 
-Read and review these PRs from top to bottom. Each targets the branch immediately
-before it. All are drafts; none has been merged. After merging a predecessor,
-retarget the next PR to main as needed. The ordering and evidence policy is in
-[history/README.md](../history/README.md).
+PR #1–#15 were merged into `main` in order on 2026-10-15 with merge commits.
+They were initially stacked on the preceding historical branch; each was then
+retargeted to `main` before merging. The original per-step sources and PRs remain
+available. The ordering policy is in [history/README.md](../history/README.md).
 
 | Step | Pull request | Research increment |
 | --- | --- | --- |
@@ -39,7 +39,9 @@ checker certifies 22 continuous-domain inequalities on 390 subrectangles for
 the two strongest coefficient witnesses. All 112 original source hashes match.
 These arithmetic and provenance checks leave independent PDE review pending.
 
-The final infrastructure PR introduces the first consolidated frozen checker
-to its base. A trusted-base CI job cannot certify this initial trusted core
-because its base branch does not yet contain checker/. That initialization
-review is explicit; a bootstrap self-check is not labelled independent acceptance.
+PR #15 established the initial consolidated checker. Its pre-merge trusted-base
+run stopped because the base did not yet contain checker/. After the owner-authorized
+merge, the [first main-branch self-check](https://github.com/ZenithRains/ks-stability-certificates/actions/runs/38696438151)
+passed at commit `98afcca15b2700bdbf246c75986ef2a64877a963`. This checks the implementation and
+witnesses; independent PDE review remains pending. Future coefficient PRs use
+the checker frozen in their base commit.
