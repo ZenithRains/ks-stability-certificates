@@ -83,7 +83,7 @@ $$
 
 [2026-10-15 系数搜索](docs/reviews/alpha-search-20261015.md)与[一维审查](docs/reviews/one-dimensional-090-20261015.md)记录新的精确见证，以及采用独立 Fraction 实现对完整覆盖的重建。
 
-对于原比较矩形与点态联合熵机制，[精确有限函数证书](counterexamples/joint-entropy-ceilings/README.md)排除了任意维数下 $\alpha\ge79/100$、四维及以下 $\alpha\ge81/100$ 的端点，结论覆盖任意凸密度熵与信号乘子。一维核平方提供了更强的比较机制。
+对于原比较矩形与点态联合熵机制，[精确有限函数证书](counterexamples/joint-entropy-ceilings/README.md)排除了任意维数下 $\alpha\ge79/100$、四维及以下 $\alpha\ge81/100$ 的端点，结论覆盖任意凸密度熵与信号乘子。[一维局部熵方法边界](counterexamples/one-dimensional-joint-entropy-ceiling/README.md)进一步排除了核平方比较矩形下任意凸密度熵与任意信号乘子在 `0.91` 及以上的端点。正势能判据通过新增非局部耗散项达到 `0.91`。[维数一致最优性证明](theory/dimension-uniform-signal-sharpness.md)确定精确信号常数及其标量比较边界 `4/5`。
 
 ## 快速复现
 
@@ -117,6 +117,8 @@ python tools/check_history.py
 | 从头追踪发现过程与失败机制 | 下方历史表、[完整 PR 顺序](docs/pr-chain.md) |
 | 检查一个固定候选是否通过 | [验证说明](docs/verification.md)、[证书目录](certificates/) |
 | 提出改进、修补证明或提交反例 | [贡献指南](CONTRIBUTING.md)、[下一步研究](docs/roadmap.md) |
+
+[文献与方法审查](docs/literature-and-methods.md)逐一定义既有结果的模型与定理范围；[正势能文献审查](docs/positive-potential-literature.md)保留逆椭圆能量方法的既有归属，并说明本项目发展的模型专属组合。
 
 ## 历史来源与研究顺序
 

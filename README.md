@@ -83,7 +83,7 @@ As of 2026-10-15, the six selected certificates pass 66 continuous-domain inequa
 
 The [2026-10-15 coefficient search](docs/reviews/alpha-search-20261015.md) and [one-dimensional review](docs/reviews/one-dimensional-090-20261015.md) record the new exact witnesses and independent Fraction reconstruction of their complete covers.
 
-For the original comparison-rectangle and pointwise joint-entropy mechanism, [exact finite-function certificates](counterexamples/joint-entropy-ceilings/README.md) exclude endpoints $\alpha\ge79/100$ in all dimensions and $\alpha\ge81/100$ in dimensions at most four, across arbitrary convex density entropies and signal multipliers. The one-dimensional kernel square provides a stronger comparison mechanism.
+For the original comparison-rectangle and pointwise joint-entropy mechanism, [exact finite-function certificates](counterexamples/joint-entropy-ceilings/README.md) exclude endpoints $\alpha\ge79/100$ in all dimensions and $\alpha\ge81/100$ in dimensions at most four, across arbitrary convex density entropies and signal multipliers. The [one-dimensional local-entropy ceiling](counterexamples/one-dimensional-joint-entropy-ceiling/README.md) excludes every endpoint at or above `0.91` for the kernel-square rectangle with arbitrary convex density entropy and arbitrary signal multiplier. The positive-potential criterion reaches `0.91` through its additional nonlocal dissipation term. The [dimension-uniform sharpness proof](theory/dimension-uniform-signal-sharpness.md) determines the exact signal constant and its scalar-comparison boundary `4/5`.
 
 ## Quick reproduction
 
@@ -117,6 +117,8 @@ The default checker reconstructs all four retained general-data certificates. Th
 | Trace the discoveries and failure mechanisms from the beginning | History table below, [complete PR sequence](docs/pr-chain.md) |
 | Check acceptance of a fixed candidate | [Verification guide](docs/verification.md), [certificates](certificates/) |
 | Improve a result, repair a proof or contribute a counterexample | [Contribution guide](CONTRIBUTING.md), [research priorities](docs/roadmap.md) |
+
+The [literature and method review](docs/literature-and-methods.md) identifies the exact model and theorem scope of prior results. The [positive-potential review](docs/positive-potential-literature.md) attributes established inverse-elliptic energy methods and states the model-specific combination developed here.
 
 ## Sources and research sequence
 

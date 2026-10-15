@@ -1,0 +1,25 @@
+{
+  "reviewer": "Codex AI subagent, shared sources; separate keyed-variable Fraction replay",
+  "status": "exact dual and comparison-scope review passed",
+  "alpha": "91/100",
+  "coefficient_SHA256": "0bdedaaa5a25234a3adfcb34077f1da387056142fbec4bf0cfa4b5ffcd152673",
+  "square_gaps": {
+    "Pbar_squared_gap": "9729/40000000000",
+    "Sbar_comparison_gap": "7319/625000000",
+    "Kbar_comparison_gap": "326401/5000000000"
+  },
+  "forced_rectangle_gaps": {
+    "a_inner_minus_largest_capacity": "1141/86130000",
+    "smallest_signal_capacity_minus_V_inner": "199/95700000",
+    "smallest_density_capacity_minus_M_inner": "568/48448125"
+  },
+  "dual_terms": 72,
+  "constraint_types": {
+    "joint": 41,
+    "convex_up": 31
+  },
+  "dual_cancellation": "0",
+  "b_dot_y": "-1",
+  "scope": "Every convex C1 density entropy and arbitrary anchored G under the ks-joint-entropy-1d-v1 comparison recipe, all alpha >=91/100 and <1",
+  "external_PDE_review": "pending"
+}

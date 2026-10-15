@@ -24,7 +24,7 @@ mathematical review has status `pending`.
 | --- | --- | --- |
 | 1 | Review the analytic proof and checker interpretation independently | A commit-anchored review identifying the reviewer, assumptions, equations checked, shared tools and findings. |
 | 2 | Advance the radial Bessel calibration and use positive density floors | A stronger signal comparison using the established positive density floor. |
-| 3 | Advance the one-dimensional endpoint or close the full `alpha < 1` range | A coercive estimate or finite-time contraction controlling density–signal correlations or the nonlinear frequency-transfer remainder. |
+| 3 | Advance the one-dimensional endpoint or close the full `alpha < 1` range | A density-floor constrained signal bound, a stronger positive-potential entropy, or finite-time contraction that controls density–signal correlations. |
 | 4 | Sharpen entry thresholds and spatial-scale criteria | A proved improvement to a signal threshold, gradient threshold or period condition, with its initial-data class specified. |
 
 Certificate contributions supply data against the frozen base. New mechanisms
@@ -36,8 +36,8 @@ exclude endpoints at or above `0.79` on the frozen all-dimension line and `0.81`
 on the frozen dimension-at-most-four line, for arbitrary convex density entropy
 and arbitrary signal multiplier. Further gains beyond these values use a
 stronger comparison rectangle or additional spatial/gradient information in
-dissipation. The [one-dimensional result](../theory/one-dimensional-090.md)
-provides a concrete kernel-compatible comparison mechanism.
+dissipation. The [positive-potential result](../theory/positive-potential-091.md)
+uses the additional cubic reaction dissipation to reach 0.91 in dimension one. The [dimension-uniform sharpness proof](../theory/dimension-uniform-signal-sharpness.md) fixes the exact constant of a purely uniform pointwise signal bound; further all-dimensional progress uses trajectory information or a stronger dissipation mechanism.
 
 ## Start a contribution
 
