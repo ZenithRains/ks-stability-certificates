@@ -62,7 +62,7 @@ The [continuous optimization framework](theory/continuum-entropy-optimization.md
 
 The [global obstacles](theory/continuum-global-obstacles.md) give an explicit negative-power lower bound for every feasible entropy and an adjoint constraint on each lower signal fiber. The [contact analysis](theory/continuum-contact-equations.md) derives both envelopes, monotone selection conditions, the active-branch ODE, genuine local Puiseux contact branches and exact linear-tail conditions. Global contact assembly determines the next analytic construction.
 
-The [exact continuous-function bounds](theory/continuum-margin-bounds.md) give `0.0000595277 <= P_reg <= 0.000346185406203` on the established `alpha=0.9125` rectangle. On the selected `alpha=0.915` rectangle, the normalized upper is `2.4635e-11`. Complete rational covers and independent kernel scans establish these bounds. The coefficient record remains `73/80`; optimization over admissible rectangles determines the broader method limit.
+The [exact continuous-function bounds](theory/continuum-margin-bounds.md) give `0.0000595277 <= P_reg <= 0.000346185406203` on the established `alpha=0.9125` rectangle. On the selected `alpha=0.915` rectangle, an [exact 180-state zero certificate](theory/positive-potential-0915-obstruction.md) proves that the regular, absolutely continuous and completed BV optima all equal zero. The obstruction extends to larger coefficients on every rectangle containing its listed support. Complete rational covers and independent kernel scans establish these bounds. The coefficient record remains `73/80`; optimization over admissible rectangles determines the broader method limit.
 
 ### One-dimensional positive-potential track
 
