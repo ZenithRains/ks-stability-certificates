@@ -6,7 +6,7 @@ This project records AI-assisted research on asymptotic stability for the logist
 
 **Research goal: establish uniform exponential stabilization whenever $\mu>\chi$ for global bounded classical solutions on the whole space, in every dimension and for every positive growth rate, with bounded uniformly continuous initial density and positive spatial infimum.** The project advances two tracks: coefficient improvements for general data, and entry and spatial-scale criteria for restricted data that cover the full $\mu>\chi$ range.
 
-[Current proof](theory/refined_stabilization.tex) · [PR-by-PR mathematical audit](docs/reviews/pde-20261015.md) · [Research history](docs/pr-chain.md) · [Contribute](CONTRIBUTING.md) · [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)
+[Current bounds and proof](theory/alpha-search-20261015.md) · [PR-by-PR mathematical audit](docs/reviews/pde-20261015.md) · [Research history](docs/pr-chain.md) · [Contribute](CONTRIBUTING.md) · [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)
 
 ## Research problem
 
@@ -33,15 +33,17 @@ The two general-data records below apply to every $\lambda>0$. They assume a glo
 <!-- RESULTS:BEGIN -->
 | Track | Exact endpoint | Decimal | Arithmetic | PDE review |
 | --- | --- | --- | --- | --- |
-| All dimensions | 781/1000 | 0.781 | algebra-certified | pending |
-| Dimensions 1–4 | 161/200 | 0.805 | algebra-certified | pending |
+| All dimensions | 1563/2000 | 0.7815 | algebra-certified | pending |
+| Dimensions 1–4 | 403/500 | 0.806 | algebra-certified | pending |
 <!-- RESULTS:END -->
 
-These endpoints correspond to $\mu\ge1000\chi/781$ and $\mu\ge200\chi/161$, respectively. Short-period, slowly varying, small-signal entry and modulated oscillatory data cover $0<\alpha<1$ under their additional hypotheses; see milestones 11–13 for the precise scope.
+These endpoints correspond to $\mu\ge2000\chi/1563$ and $\mu\ge500\chi/403$, respectively. Short-period, slowly varying, small-signal entry and modulated oscillatory data cover $0<\alpha<1$ under their additional hypotheses; see milestones 11–13 for the precise scope.
 
-As of 2026-10-15, the two final certificates pass 22 continuous-domain inequalities over 390 subdivision rectangles, and all 22 tests pass; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
+As of 2026-10-15, the two selected certificates pass 22 continuous-domain inequalities over 392 subdivision rectangles, and all 22 tests pass; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
 
 `algebra-certified` records acceptance of the finite arithmetic conditions in the frozen contract. Reviews of the PDE derivation, solution regularity, localization and large-time limits have their own records; see [verification](docs/verification.md) and the [review rubric](docs/review-rubric.md).
+
+The [2026-10-15 coefficient search](docs/reviews/alpha-search-20261015.md) records the new exact witnesses and an independent Fraction reconstruction of their complete covers.
 
 ## Quick reproduction
 
@@ -61,13 +63,13 @@ python tools/check_import.py
 python tools/check_history.py
 ```
 
-The default checker reconstructs both final certificates and prints `ALGEBRA CERTIFIED` with the checked scope. Dependency versions are pinned in [requirements.txt](requirements.txt). The [historical verification record](verification/history/summary.json) lists each earlier stage's own programs; the final checker covers the joint-entropy certificates from milestone 10. The interface between search and acceptance is described in [search/README.md](search/README.md).
+The default checker reconstructs all four retained certificates and prints `ALGEBRA CERTIFIED` with the checked scope. Dependency versions are pinned in [requirements.txt](requirements.txt). The [historical verification record](verification/history/summary.json) lists each earlier stage's own programs; the final checker covers the joint-entropy certificates from milestone 10. The interface between search and acceptance is described in [search/README.md](search/README.md).
 
 ## Reading guide
 
 | Reader goal | Starting point |
 | --- | --- |
-| Understand the strongest current results and proof mechanisms | [Main proof TeX](theory/refined_stabilization.tex), [PDF](theory/refined_stabilization.pdf), [analytic audit](docs/reviews/pde-20261015.md) |
+| Understand the strongest current results and proof mechanisms | [Current proof supplement](theory/alpha-search-20261015.md), [main proof TeX](theory/refined_stabilization.tex), [PDF](theory/refined_stabilization.pdf), [analytic audit](docs/reviews/pde-20261015.md) |
 | Identify applicable parameters, dimensions and initial data | [Model](docs/model.md), [mathematical contract](docs/contract.md), statements in each milestone |
 | Trace the discoveries and failure mechanisms from the beginning | History table below, [complete PR sequence](docs/pr-chain.md) |
 | Check acceptance of a fixed candidate | [Verification guide](docs/verification.md), [certificates](certificates/) |

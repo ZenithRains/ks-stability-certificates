@@ -2,8 +2,8 @@
   "schema_version": 1,
   "contract_id": "ks-joint-entropy-v1",
   "selected": {
-    "all": "all-d-0781",
-    "4": "d-le-4-0805"
+    "all": "all-d-07815",
+    "4": "d-le-4-0806"
   },
   "results": [
     {
@@ -37,6 +37,38 @@
       "pde_review_record": "docs/import-audit.md",
       "receipt_path": "verification/baseline-report.json",
       "origin": "imported baseline, 2026-10-15"
+    },
+    {
+      "id": "all-d-07815",
+      "track": "all",
+      "alpha_max": "1563/2000",
+      "coefficient_path": "certificates/all-d-07815/coefficients.json",
+      "coefficients_sha256": "8f1efb903a122b0b4f30e60542c8367b7289bb78581035be77553eb24356362a",
+      "contract_id": "ks-joint-entropy-v1",
+      "lambda_range": "lambda > 0",
+      "initial_data": "BUC(R^d), positive spatial infimum",
+      "solution_class": "global bounded classical solution",
+      "arithmetic_status": "algebra-certified",
+      "pde_review_status": "pending",
+      "pde_review_record": "docs/reviews/alpha-search-20261015.md",
+      "receipt_path": "verification/alpha-search-20261015/arithmetic.json",
+      "origin": "integrated-derivative Legendre search, 2026-10-15"
+    },
+    {
+      "id": "d-le-4-0806",
+      "track": "4",
+      "alpha_max": "403/500",
+      "coefficient_path": "certificates/d-le-4-0806/coefficients.json",
+      "coefficients_sha256": "0757bb090be12721a920a4f3b669311655309a9e5a059bbf2913f1a9109b8110",
+      "contract_id": "ks-joint-entropy-v1",
+      "lambda_range": "lambda > 0",
+      "initial_data": "BUC(R^d), positive spatial infimum",
+      "solution_class": "global bounded classical solution",
+      "arithmetic_status": "algebra-certified",
+      "pde_review_status": "pending",
+      "pde_review_record": "docs/reviews/alpha-search-20261015.md",
+      "receipt_path": "verification/alpha-search-20261015/arithmetic.json",
+      "origin": "integrated-derivative Legendre search, 2026-10-15"
     }
   ],
   "contract_sha256": "99b120d42741d31f91c0f95611f131d696cf096e83df448a4df29589cea421db"

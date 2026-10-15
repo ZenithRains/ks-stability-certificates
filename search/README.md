@@ -13,3 +13,22 @@ frozen checker against it.
 Record the proposed improvement and search provenance in its PR. Preserve
 accepted witnesses. Label search outcomes by their evidence: numerical
 candidate, exact accepted witness, or proved obstruction to a specified class.
+
+## Integrated derivative search
+
+[`derivative_legendre.py`](derivative_legendre.py) represents $h''$ and $G'$ in
+Legendre bases, integrates their normalized primitives, and solves a sequence
+of finite LPs. Real critical points, dense triangle grids and local minimizers
+supply additional constraints. The driver exports fixed integer coefficients
+for the frozen checker. Search uses NumPy and SciPy; `--help` lists the endpoint,
+dimension track, degree, margin, rectangle and export options.
+
+For example:
+
+```sh
+python search/derivative_legendre.py --track all --alpha 1563/2000 --degree 26 --target 1/1000 --G-repair 1/1000 --output search/candidate
+python -m checker search/candidate
+```
+
+The [15 October search record](../docs/reviews/alpha-search-20261015.md) gives
+the accepted coefficients and exact receipts.
