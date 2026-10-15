@@ -1,0 +1,4 @@
+PASS periodic crosscheck: d=1, seed=12, max_relative_identity_error=3.416e-07, scalar_margin=8.569e-13
+PASS periodic crosscheck: d=1, seed=42, max_relative_identity_error=4.658e-08, scalar_margin=4.851e-12
+PASS periodic crosscheck: d=2, seed=5, max_relative_identity_error=5.970e-06, scalar_margin=1.076e-13
+PASS periodic crosscheck: d=2, seed=23, max_relative_identity_error=1.202e-06, scalar_margin=1.707e-13
