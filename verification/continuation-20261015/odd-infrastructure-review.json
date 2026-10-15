@@ -1,0 +1,32 @@
+{
+  "reviewer": "Codex AI subagent; shared mathematical sources, independently derived odd-kernel normalization and separate keyed-polynomial Fraction calibration replay",
+  "status": "odd-dimensional infrastructure code and AI analytic review completed",
+  "external_PDE_review": "pending",
+  "checks": {
+    "strict_bounded_schema_and_dimension_table": "passed",
+    "kernel_recurrence_mass_and_elliptic_ODE": "passed",
+    "positive_gradient_polynomial": "passed",
+    "polynomial_division_all_poles": "passed",
+    "normalized_point_evaluation_boundary": "passed",
+    "exact_c_over_P0_squared_norm_and_factorial_moments": "passed",
+    "strict_capacity_and_rectangle_comparisons": "passed",
+    "fixed_C2_entropy_and_eleven_complete_covers": "passed",
+    "own_shared_and_contract_hash_binding": "passed",
+    "trusted_base_workflow_and_retained_coefficients": "passed",
+    "unit_tests": {
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "files_SHA256": {
+    "checker_odd/__init__.py": "1bbf83d7000b862c239f1a2443408d0f17d52ad8d6e66b3f085f3ee8b6517df7",
+    "checker_odd/__main__.py": "a9fa748a9eacf887a8abf335d21980dbc06a1c834c67da152c83b24093328cc7",
+    "checker_odd/core.py": "489df1f48066b58bc6e18e700dd6746d6040c7c008e136bec64780b4cd56c78d",
+    "checker_odd/inputs.py": "5a12eb351b416a9b3b236f3e7bb111699d7d6343a20509cc77f40286baa4d8ca",
+    "checker_odd/signal.py": "a05f47305d262cf38d7eeeb1d08a18e63677fb5686e966c039dc9a3e3f3f623b",
+    "docs/contract-odd.md": "d8643f78e064107a76846dc828e2aa29e93259bd5c6883aa2fa8065d4496b8d3",
+    "tests/test_checker_odd.py": "58b46c52992b7cb74d4b23266d50052553797aa64f134f2915b1a3159f5bb11e",
+    ".github/workflows/verify-odd.yml": "3c4a04e4c865624f59a094d1b5e20fb6020e4a022f37b63f146ebf09dbf02b8d"
+  },
+  "fixed_calibrations_review": "odd-calibrations-review.json"
+}
