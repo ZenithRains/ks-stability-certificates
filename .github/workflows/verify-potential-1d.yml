@@ -1,0 +1,75 @@
+name: One-dimensional positive-potential certificates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  potential-one-dimensional-checker:
+    name: Verify using the base positive-potential checker
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out trusted base
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: trusted
+          persist-credentials: false
+      - name: Check out candidate data
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: candidate
+          persist-credentials: false
+      - name: Require an established positive-potential checker
+        run: |
+          if [ ! -f trusted/checker_potential_1d/__main__.py ]; then
+            echo '::error::The positive-potential infrastructure receives its initial code and analytic review.'
+            exit 1
+          fi
+      - name: Check the frozen positive-potential interface
+        run: |
+          diff -ru trusted/checker_potential_1d candidate/checker_potential_1d
+          cmp trusted/docs/contract-potential-1d.md candidate/docs/contract-potential-1d.md
+          cmp trusted/.github/workflows/verify-potential-1d.yml candidate/.github/workflows/verify-potential-1d.yml
+          cmp trusted/tests/test_potential_1d.py candidate/tests/test_potential_1d.py
+          cmp trusted/requirements.txt candidate/requirements.txt
+          for name in __init__.py inputs.py bernstein.py; do
+            cmp "trusted/checker/$name" "candidate/checker/$name"
+          done
+          shopt -s nullglob
+          for file in trusted/certificates-potential-1d/*/*.json; do
+            relative="${file#trusted/}"
+            cmp "$file" "candidate/$relative"
+          done
+      - name: Install trusted dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ks-potential-1d-venv"
+          "$RUNNER_TEMP/ks-potential-1d-venv/bin/python" -m pip install -r trusted/requirements.txt
+      - name: Verify positive-potential candidate data
+        working-directory: trusted
+        run: |
+          shopt -s nullglob
+          certificates=(../candidate/certificates-potential-1d/*/)
+          if [ "${#certificates[@]}" -gt 0 ]; then
+            "$RUNNER_TEMP/ks-potential-1d-venv/bin/python" -m checker_potential_1d "${certificates[@]}" --output "$RUNNER_TEMP/positive-potential-arithmetic.json"
+          else
+            echo 'The positive-potential verifier is established; the candidate contains zero positive-potential coefficient records.'
+          fi
+      - name: Run trusted positive-potential controls
+        working-directory: trusted
+        run: '"$RUNNER_TEMP/ks-potential-1d-venv/bin/python" -m unittest discover -s tests -p test_potential_1d.py -v'
+      - name: Record commit identities
+        env:
+          TRUSTED_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          echo "Positive-potential contract: ks-joint-entropy-potential-1d-v1" >> "$GITHUB_STEP_SUMMARY"
+          echo "Trusted checker: $TRUSTED_SHA" >> "$GITHUB_STEP_SUMMARY"
+          echo "Candidate data: $CANDIDATE_SHA" >> "$GITHUB_STEP_SUMMARY"
