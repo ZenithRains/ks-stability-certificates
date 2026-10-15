@@ -1,0 +1,25 @@
+{
+  "reviewer": "Codex AI subagent; shared source, separate analytic derivation and code audit",
+  "status": "AI analytic/code review passed",
+  "external_pde_review": "pending",
+  "contract_id": "ks-joint-entropy-1d-v1",
+  "checker_sha256": "3ad3ec640064c97c245d09e4408fb21646b7b83c0d52e1abc03b3738429596a0",
+  "reviewed_files_sha256": {
+    "checker_1d/__init__.py": "db70405f7e76d4c5cba7bf7088c80de10ab8007e33b6d7ec945d227ca20d2a6e",
+    "checker_1d/__main__.py": "a380d026eb0d5c951b6d580d145383abbebd4039245c9cacde940577c86d9b48",
+    "checker_1d/core.py": "f13425c499ff50b5309b3b889be36bd6a7c58bc8b090bfb1f9b7a709b09e8be7",
+    "checker_1d/inputs.py": "f4e9258ff2e7b12802842c65c1dbadd7f0d427199badcd00043e61cb41d7ac4a",
+    "docs/contract-1d.md": "4a215e531b7cb994db2a84efd5c2a1622a3b7f89233fa9ce570739daac4a3ec1",
+    ".github/workflows/verify-1d.yml": "cdf009baef63e5fcf778b57adf54d0bb3e9ba657f51540d1f6f4c081a7aa07da",
+    "tests/test_checker_1d.py": "8b8e87342ac8651f90abf9d3d00091387876f1c770ad8f4bf601aa40b8de86ef"
+  },
+  "workflow_trust_boundary": [
+    "base/head checkouts bind exact commits and persist no credentials",
+    "bootstrap guard rejects a base without the established module",
+    "own code, contract, workflow and retained JSON compared before importing code",
+    "candidate directories supplied only as JSON inputs to the base module",
+    "controls and dependencies use trusted-base files",
+    "legacy policy protects the shared checker and workflow directory"
+  ],
+  "blocking_findings": []
+}
