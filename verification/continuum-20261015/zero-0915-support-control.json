@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "control": "return the corrected density support to the old rectangle endpoint while retaining zero upper",
+  "expected_rejection": "a continuous curvature kernel exceeds the claimed upper bound",
+  "original_artifact_sha256": "3ecab362bf6193bd37e7949e04ff1815bd884621072c31d98027b2a9c1ed91ee",
+  "alpha": "183/200",
+  "a": "5187367273/10000000000",
+  "V": "5223537581/5000000000",
+  "corrected_density": "44092622677/85000000000",
+  "shift": "1713/170000000000",
+  "old_density_kernel_start": "8885960138649/20000000000000000000000"
+}

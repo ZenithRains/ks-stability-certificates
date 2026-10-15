@@ -1,0 +1,84 @@
+{
+  "reviewer": "Codex AI subagent; direct midpoint active-set Fraction scan independent of root event sweep",
+  "status": "independent exact zero-margin dual and scope review passed",
+  "artifact_SHA256": "3ecab362bf6193bd37e7949e04ff1815bd884621072c31d98027b2a9c1ed91ee",
+  "alpha": "183/200",
+  "rectangle": {
+    "a": "5187367273/10000000000",
+    "V": "5223537581/5000000000",
+    "M": "30903287963/5000000000"
+  },
+  "terms": 180,
+  "dual_W_mass": "1",
+  "all_states_have_positive_W": true,
+  "all_affine_and_step_one_sided_limits_checked": true,
+  "density_intervals": 167,
+  "signal_intervals": 24,
+  "potential_kernel_checked": true,
+  "largest_kernel": [
+    "c",
+    null
+  ],
+  "largest_kernel_decimal_diagnostic": 0.0,
+  "delta_upper": "0",
+  "delta_upper_decimal_diagnostic": 0.0,
+  "strict_positive_margin_excluded": true,
+  "rounding_gap_nonnegative": true,
+  "rounding_gap_less_than_1e_minus_15": true,
+  "normalization": "integral curvature + integral modified multiplier derivative + c = 1",
+  "scope": "Universal upper bound for this fixed rectangle; no alpha-endpoint or PDE-instability claim",
+  "external_PDE_review": "pending",
+  "published_artifact_path": "counterexamples/positive-potential-0915/dual.json",
+  "physical_weight_equivalence_to_author_QQ_certificate": "all 180 weights independently equal D_weight/W",
+  "completed_BV_scope": "Both one-sided cumulative kernel endpoints are checked; the bound also applies to all completed BV trace choices.",
+  "fixed_rectangle_values": {
+    "P_reg": "0",
+    "P_ac": "0",
+    "P_BV": "0"
+  },
+  "zero_lower_justification": "Regular boundary-layer sequence and completed outer-endpoint multiplier atom from the reviewed continuous framework.",
+  "same_support_alpha_extension": "For alpha1>=183/200, alpha1<1, theta=(183/200)/alpha1: h retained, G0=theta G1,c0=theta c1 give J0=theta J1+(1-theta)R, R>=0 and m0=theta m1+theta c1(alpha1-alpha0)r>=0.",
+  "all_comparison_rectangle_ceiling_claim": false,
+  "PDE_instability_claim": false,
+  "minimal_common_support_rectangle": {
+    "a": "44092622677/85000000000",
+    "V": "5223537581/5000000000",
+    "M": "185903287963/160000000000"
+  },
+  "negative_control": {
+    "status": "independent rejection passed",
+    "change": "return only the minimum density state to the old a, keeping D_weights and claimed zero upper",
+    "old_unweighted_density_kernel_start": "8885960138649/20000000000000000000000",
+    "weighted_density_kernel_start_is_strictly_positive": true,
+    "independent_validator_rejected": true,
+    "root_control_fields_independently_matched": true
+  },
+  "primitive_integer_ray_equivalence": "All 180 positive integer weights are exactly proportional to the normalized physical weights.",
+  "source_bindings_SHA256": {
+    "canonical_independent_kernel_dual.py": "4f0301573383a4fd52251095923fe230425ff83d8e06c40d6c69870a8e7a62c7",
+    "counterexamples/positive-potential-0915/dual.json": "3ecab362bf6193bd37e7949e04ff1815bd884621072c31d98027b2a9c1ed91ee",
+    "root_second_implementation_receipt": "9113061142179e4bddc04bd907be8f92b0b30579af897569e96d84ef0a8d991e",
+    "root_negative_control": "1dd5106f30b68f262249192ad610b51c21abc473a961240e2719262c2502aa7f",
+    "author_normalized_QQ_certificate": "272273f59f87e0e9245535378011cf413490dc72de8e3a13a6d3819b1de923af",
+    "author_primitive_integer_certificate": "f4ac10107928349b66a3611ab4f72af707a147d53a2e2e0ee7d7b7b595e4b0c6",
+    "independent_complete_one_sided_cells": "50026a42e443ae9f11136280997c44fac365f6c6722d648c93a52aa2887fb477",
+    "independent_proof_and_scope_note": "efeb6a8ed0462506ea42e037d67247885f298a62e7afa0f0e217406d0da59002"
+  },
+  "publication_note_review": {
+    "status": "proof, fixed-support scope, alpha descent and reproduction commands independently passed",
+    "local_links_resolved": 9,
+    "complete_BV_value_claim": "zero upper plus boundary-atom zero lower; no general regularization theorem needed",
+    "comparison_rectangle_scope": "explicitly restricted to rectangles containing the exact support and equilibrium",
+    "current_general_data_endpoint_statement": "73/80 at this proof review; no endpoint is introduced by the obstruction",
+    "external_independent_PDE_review": "pending"
+  },
+  "canonical_artifacts_SHA256": {
+    "theory/positive-potential-0915-obstruction.md": "c59daffa56772f755f2d7df42cb3f128112c852650572d83c23ed2e39d039c65",
+    "counterexamples/positive-potential-0915/README.md": "ef19001a6fbbc14231464ea1291f9e9bc8b34cd1c799344082edc4afa041c87e",
+    "counterexamples/positive-potential-0915/dual.json": "3ecab362bf6193bd37e7949e04ff1815bd884621072c31d98027b2a9c1ed91ee",
+    "verification/continuum-20261015/zero-0915-receipt.json": "9113061142179e4bddc04bd907be8f92b0b30579af897569e96d84ef0a8d991e",
+    "verification/continuum-20261015/zero-0915-support-control.json": "1dd5106f30b68f262249192ad610b51c21abc473a961240e2719262c2502aa7f",
+    "verification/continuum-20261015/dual/replay_mass_dual.py": "f5c35bd5fc58ff6d3229a4c495d67f0a5e89628218fdaf4b1a3359d68756264f",
+    "verification/continuum-20261015/reviews/independent_kernel_dual.py": "4f0301573383a4fd52251095923fe230425ff83d8e06c40d6c69870a8e7a62c7"
+  }
+}
