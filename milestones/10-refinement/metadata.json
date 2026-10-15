@@ -1,0 +1,152 @@
+{
+  "id": "10-refinement",
+  "title": "History 10: refine the joint certificates to 0.781 and 0.805",
+  "kind": "coefficient-improvement",
+  "date": "2026-10-15T03:41:13.927751Z",
+  "claim": "alpha <= 781/1000 for every d; alpha <= 161/200 for 1<=d<=4.",
+  "scope": "Every lambda>0; bounded classical BUC positive-infimum class; dimension tracks kept separate.",
+  "mechanism": "Tighter comparison rectangles and new fixed rational h,G witnesses; also record a counterexample to mass-normalized nonlocal-entropy monotonicity.",
+  "prior": "Raises the all-dimension record 0.78 -> 0.781 and the d<=4 record 0.80 -> 0.805.",
+  "checks": [
+    "10-refinement",
+    "10-nonlocal-counterexample"
+  ],
+  "package": "ks_refined_stability_and_entropy_test",
+  "inner": "ks_refinement_0781_0805",
+  "original_archive": {
+    "name": "ks_refined_stability_and_entropy_test.zip",
+    "sha256": "e3e9e758239e8a2e7a15c39c79a2cb2993f9a29c81313201a5b952ea71a19bae",
+    "bytes": 639727
+  },
+  "source_files": [
+    {
+      "path": "milestones/10-refinement/source/README.md",
+      "sha256": "aafa7f47647dfc95f5711094076dea4cc7a0b0ab0741666f533f99046b9786b6",
+      "bytes": 2130
+    },
+    {
+      "path": "milestones/10-refinement/source/all_dimensions_certificate.json",
+      "sha256": "fd7c96f2c2d822bc1de5cb80964b0dd45c257e48c7362c409f5c02b4af9c8e02",
+      "bytes": 80397
+    },
+    {
+      "path": "milestones/10-refinement/source/all_dimensions_coefficients.json",
+      "sha256": "52b3b2db95df0dc0f3d403bedcd3db80540fd3cad0a85ce4cf749d09e771690a",
+      "bytes": 1367
+    },
+    {
+      "path": "milestones/10-refinement/source/bernstein.py",
+      "sha256": "4d2c4aa3da470b6c8ab1deb13f7ecd82930b77e0db9b1fe09a024e481bdf6a35",
+      "bytes": 2761
+    },
+    {
+      "path": "milestones/10-refinement/source/check_growth_numerically.py",
+      "sha256": "482c581fea0306ad4cf8ee0e671ababf8b2ef76dcb56550a65508de8282ebc90",
+      "bytes": 990
+    },
+    {
+      "path": "milestones/10-refinement/source/dimensions_at_most_four_certificate.json",
+      "sha256": "20f6929ff75a07705c25b216ad1e595b24ad500733876f35c3e552ef3eaf498a",
+      "bytes": 51323
+    },
+    {
+      "path": "milestones/10-refinement/source/dimensions_at_most_four_coefficients.json",
+      "sha256": "557e0b5f40ea3ec1c597e5415e283bbc6d9fe4f2daf87f76319d34ca96242b64",
+      "bytes": 1193
+    },
+    {
+      "path": "milestones/10-refinement/source/normalized_nonlocal_entropy_growth.pdf",
+      "sha256": "48487ccf90fd8200779b32781c80f434d4dd6c1df79c862e4731a01f8a984c17",
+      "bytes": 261775
+    },
+    {
+      "path": "milestones/10-refinement/source/normalized_nonlocal_entropy_growth.tex",
+      "sha256": "30bfc0b3fdb91961548023b971a547e3290f68196c38204a7ffd9f843e812b9a",
+      "bytes": 7457
+    },
+    {
+      "path": "milestones/10-refinement/source/refined_stabilization.pdf",
+      "sha256": "61c65bc8b0764e4d21deaabefa8bac8b3052de1e56defedb47560e11c04f9e6a",
+      "bytes": 336636
+    },
+    {
+      "path": "milestones/10-refinement/source/refined_stabilization.tex",
+      "sha256": "28b208efd7db746034c19b4263ee227e0494707d51e5dca39c603684e0179884",
+      "bytes": 17108
+    },
+    {
+      "path": "milestones/10-refinement/source/research_audit.md",
+      "sha256": "5d3e977a3f3d49c58c0e332de2c949c0dd2552c06049b8587bdd0a251f650406",
+      "bytes": 3781
+    },
+    {
+      "path": "milestones/10-refinement/source/sha256.json",
+      "sha256": "7471941eeae0bdd82af319a26dc18df18be24cbffc8d4b9e063c304ed0b5ee3d",
+      "bytes": 1690
+    },
+    {
+      "path": "milestones/10-refinement/source/shape_diagnostics.txt",
+      "sha256": "bbd4c20941fa07176839da74705b2174461c54fb8e7ad1af64866915c0c92ddc",
+      "bytes": 391
+    },
+    {
+      "path": "milestones/10-refinement/source/shape_verification.txt",
+      "sha256": "6ab82cef6bb73ce3c3444e0fe33481c15fe2fda2e31cb0f74630ef318e118c6a",
+      "bytes": 264
+    },
+    {
+      "path": "milestones/10-refinement/source/verification.txt",
+      "sha256": "79c74a728db1b0b6aefa685440dba64a916309de1055c95d48d728967fa73f6b",
+      "bytes": 2067
+    },
+    {
+      "path": "milestones/10-refinement/source/verify_all.py",
+      "sha256": "9b0345fd2bfe317256a9253f388747d320a3a1c41c3a8333b271d0ebef1831f4",
+      "bytes": 3307
+    },
+    {
+      "path": "milestones/10-refinement/source/verify_shape_moments.py",
+      "sha256": "a93304d07b3e71bbd2b13863a4c102b9d4bdfd4ffe4088c00bbf8d690ecef695",
+      "bytes": 1026
+    }
+  ],
+  "pde_review_status": "pending",
+  "historical_time_basis": "preserved artifact creation timestamp",
+  "reconstruction_date": "2026-10-15",
+  "predecessor": "09-trace-080",
+  "branch": "history/10-refinement",
+  "pull_request": null,
+  "verification": {
+    "replayed": [
+      {
+        "id": "10-nonlocal-counterexample",
+        "command": [
+          "python3",
+          "verify_shape_moments.py"
+        ],
+        "scope": "exact rational moments",
+        "exit_code": 0,
+        "seconds": 0.361,
+        "script_sha256": "a93304d07b3e71bbd2b13863a4c102b9d4bdfd4ffe4088c00bbf8d690ecef695",
+        "log_path": "10-nonlocal-counterexample.log",
+        "log_sha256": "6ab82cef6bb73ce3c3444e0fe33481c15fe2fda2e31cb0f74630ef318e118c6a",
+        "pde_review_status": "pending"
+      },
+      {
+        "id": "10-refinement",
+        "command": [
+          "python3",
+          "verify_all.py"
+        ],
+        "scope": "exact continuous-domain Bernstein inequalities",
+        "exit_code": 0,
+        "seconds": 5.705,
+        "script_sha256": "9b0345fd2bfe317256a9253f388747d320a3a1c41c3a8333b271d0ebef1831f4",
+        "log_path": "10-refinement.log",
+        "log_sha256": "ab59d850ef2e28433ae79deffdfc28c340214a45de959269c1966d999bf47d6b",
+        "pde_review_status": "pending"
+      }
+    ],
+    "analytic_review": "pending"
+  }
+}

@@ -1,0 +1,31 @@
+PASS convex_low: degree=(22,0), leaves=5, depth=3, seconds=0.0
+PASS convex_high: degree=(14,0), leaves=39, depth=13, seconds=0.0
+PASS G_increasing: degree=(16,0), leaves=30, depth=13, seconds=0.0
+PASS P_low_low_triangle0: degree=(23,18), leaves=31, depth=7, seconds=0.7
+PASS P_low_low_triangle1: degree=(23,25), leaves=7, depth=4, seconds=0.2
+PASS P_low_high_triangle0: degree=(23,18), leaves=32, depth=13, seconds=0.8
+PASS P_low_high_triangle1: degree=(23,25), leaves=3, depth=2, seconds=0.1
+PASS P_high_low_triangle0: degree=(16,18), leaves=4, depth=2, seconds=0.0
+PASS P_high_low_triangle1: degree=(16,17), leaves=42, depth=11, seconds=0.5
+PASS P_high_high_triangle0: degree=(16,18), leaves=4, depth=2, seconds=0.0
+PASS P_high_high_triangle1: degree=(16,17), leaves=30, depth=11, seconds=0.3
+PASS exact square identity and eventual comparison bounds: all_dimensions
+  square-root margin: 2621969696036471/92452397957089000000
+  upper-density margin: 22717/2190000
+ACCEPTED all_dimensions pieces 227 max_depth 13
+PASS convex_low: degree=(18,0), leaves=5, depth=3, seconds=0.0
+PASS convex_high: degree=(12,0), leaves=30, depth=12, seconds=0.0
+PASS G_increasing: degree=(14,0), leaves=22, depth=11, seconds=0.0
+PASS P_low_low_triangle0: degree=(19,16), leaves=25, depth=7, seconds=0.3
+PASS P_low_low_triangle1: degree=(19,21), leaves=4, depth=2, seconds=0.0
+PASS P_low_high_triangle0: degree=(19,16), leaves=20, depth=9, seconds=0.2
+PASS P_low_high_triangle1: degree=(19,21), leaves=3, depth=2, seconds=0.0
+PASS P_high_low_triangle0: degree=(14,16), leaves=3, depth=2, seconds=0.0
+PASS P_high_low_triangle1: degree=(14,15), leaves=24, depth=9, seconds=0.2
+PASS P_high_high_triangle0: degree=(14,16), leaves=4, depth=2, seconds=0.0
+PASS P_high_high_triangle1: degree=(14,15), leaves=23, depth=11, seconds=0.2
+PASS exact square identity and eventual comparison bounds: dimensions_at_most_four
+  square-root margin: 724649348591/1451960541160000
+  upper-density margin: 583/39000
+ACCEPTED dimensions_at_most_four pieces 163 max_depth 12
+ALL ACCEPTED IN EXACT ARITHMETIC
