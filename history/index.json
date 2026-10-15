@@ -964,6 +964,72 @@
         ],
         "analytic_review": "pending"
       }
+    },
+    {
+      "id": "11-frequency-step2",
+      "title": "History 11: prove short-period contraction and disprove density-signal cone invariance",
+      "kind": "restricted-data-and-counterexample",
+      "date": "2026-10-15T04:40:55.762813Z",
+      "claim": "Short-period stabilization throughout alpha<1 under 1-alpha-alpha*theta>0; theta_ell=1-sech(ell/4) in one dimension.",
+      "scope": "Strictly positive periodic initial data. The explicit period bound is one-dimensional; the abstract contraction criterion is dimension-independent.",
+      "mechanism": "Oscillation contraction for the periodic Bessel kernel; an exact dyadic counterexample rejects U>=aBU cone invariance.",
+      "prior": "Expands the complete alpha<1 data classes; the general-data endpoints remain 0.781 and 0.805.",
+      "checks": [
+        "11-frequency-step2"
+      ],
+      "package": "ks_frequency_step2",
+      "original_archive": {
+        "name": "ks_frequency_step2.zip",
+        "sha256": "089aa84d280e60c263275a847a35cf992b2278359cd2bf1c3f807b1d777b423a",
+        "bytes": 7221
+      },
+      "source_files": [
+        {
+          "path": "milestones/11-frequency-step2/source/README.md",
+          "sha256": "0d0ae60760f3b8fea1c9a0749f21f4f3ef891276105b7803648a6d3daf5a6180",
+          "bytes": 664
+        },
+        {
+          "path": "milestones/11-frequency-step2/source/cone_certificate.json",
+          "sha256": "560766c815cde2fdd3f4af9265d9553b35a1aa9f91d27a91394d2015d37b5ed3",
+          "bytes": 701
+        },
+        {
+          "path": "milestones/11-frequency-step2/source/research_note.md",
+          "sha256": "3c9e7bcba7e226dbf85a4bf99145221d0c85c9a663c0270f7839f4bd2fa15b7e",
+          "bytes": 9952
+        },
+        {
+          "path": "milestones/11-frequency-step2/source/verify_cone.py",
+          "sha256": "80633f0e1f699efea0f8a0abd8056d55e003b4f4fcdff6e44c87354969899aed",
+          "bytes": 3036
+        }
+      ],
+      "pde_review_status": "pending",
+      "historical_time_basis": "preserved artifact creation timestamp",
+      "reconstruction_date": "2026-10-15",
+      "predecessor": "10-refinement",
+      "branch": "history/11-frequency-step2",
+      "pull_request": null,
+      "verification": {
+        "replayed": [
+          {
+            "id": "11-frequency-step2",
+            "command": [
+              "python3",
+              "verify_cone.py"
+            ],
+            "scope": "exact dyadic cone counterexample",
+            "exit_code": 0,
+            "seconds": 0.049,
+            "script_sha256": "80633f0e1f699efea0f8a0abd8056d55e003b4f4fcdff6e44c87354969899aed",
+            "log_path": "11-frequency-step2.log",
+            "log_sha256": "9260b3e18d255865236b3c12853f0f61d7aa69f452e78d90d9fdf94aaf26df02",
+            "pde_review_status": "pending"
+          }
+        ],
+        "analytic_review": "pending"
+      }
     }
   ]
 }
