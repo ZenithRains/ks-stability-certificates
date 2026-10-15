@@ -50,3 +50,5 @@ provides the project introduction and contribution entry points.
 ## Kernel research continuation
 
 [PR #25](https://github.com/ZenithRains/ks-stability-certificates/pull/25) refines the one-dimensional endpoint from `9/10` to `4501/5000` under the established one-dimensional contract. The new coefficient record preserves the earlier witness and supplies a fresh exact cover and a separate standard-library `Fraction` replay.
+
+[PR #26](https://github.com/ZenithRains/ks-stability-certificates/pull/26) establishes the separately reviewed radial Bessel calibration contract, exact moment/integral verifier and trusted-base workflow. [PR #27](https://github.com/ZenithRains/ks-stability-certificates/pull/27) adds fixed witnesses at `83/100` for dimensions at most three and `409/500` for dimensions at most four. The research paths ran in parallel; these PR numbers record the actual review and integration order.

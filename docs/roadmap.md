@@ -4,7 +4,7 @@ The target is uniform exponential stabilization for global bounded classical
 solutions with bounded uniformly continuous whole-space initial density and
 positive spatial infimum, throughout `0 < alpha = chi/mu < 1` and `lambda > 0`.
 Current general-data certificates reach `1563/2000` in all dimensions,
-`403/500` in dimensions one through four, and `4501/5000` in dimension one using
+`83/100` in dimensions one through three, `409/500` in dimensions one through four, and `4501/5000` in dimension one using
 the kernel-compatible signal square. Short-period, slow-variation and
 oscillatory-perturbation results provide additional stabilization criteria
 throughout `alpha < 1` under their stated data conditions.
@@ -23,7 +23,7 @@ mathematical review has status `pending`.
 | Priority | Research task | Deliverable |
 | --- | --- | --- |
 | 1 | Review the analytic proof and checker interpretation independently | A commit-anchored review identifying the reviewer, assumptions, equations checked, shared tools and findings. |
-| 2 | Extend the one-dimensional kernel-compatible square to higher dimensions | A stronger signal comparison retaining the compatibility of resolvent and derivative terms. |
+| 2 | Advance the radial Bessel calibration and use positive density floors | A stronger signal comparison retaining the compatibility of resolvent and derivative terms. |
 | 3 | Advance the one-dimensional endpoint or close the full `alpha < 1` range | A coercive estimate or finite-time contraction controlling density–signal correlations or the nonlinear frequency-transfer remainder. |
 | 4 | Sharpen entry thresholds and spatial-scale criteria | A proved improvement to a signal threshold, gradient threshold or period condition, with its initial-data class specified. |
 

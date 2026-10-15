@@ -49,9 +49,20 @@ $$
 
 这给出一维条件 $\mu\ge5000\chi/4501$。[0.9002 精化记录](theory/kernel-research-20261015.md)保留原有 0.9 证书，并沿用相同的接受规则。接受规则固定在[一维合同](docs/contract-1d.md)中。
 
+### 径向 Bessel 校准轨道
+
+[径向证明与固定见证](theory/radial-calibration-20261015.md)通过匹配核权重点值泛函的校准增强信号比较，适用于相同的一般初值类和任意正增长率。
+
+| 轨道 | 精确端点 | 小数 | 算术状态 | PDE 审查 |
+| --- | --- | --- | --- | --- |
+| 一至三维，径向校准 | 83/100 | 0.83 | algebra-certified | pending |
+| 一至四维，径向校准 | 409/500 | 0.818 | algebra-certified | pending |
+
+[径向合同](docs/contract-radial.md)固定新规则；[AI 审查](docs/reviews/radial-calibration-20261015.md)核验径向分解、中心边界与精确积分界。
+
 ### 验证进度
 
-截至 2026-10-15，三条当前选定证书的 33 项连续域不等式、517 个细分矩形及 27 项测试通过；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md) 完成 PR #1–#15 的解析重推、范围核对与 13 项符号恒等式检查。审查进度：AI 解析复核已完成；外部独立数学审查待审。
+截至 2026-10-15，五条当前选定证书的 55 项连续域不等式、981 个细分矩形及 38 项测试通过；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md) 完成 PR #1–#15 的解析重推、范围核对与 13 项符号恒等式检查。审查进度：AI 解析复核已完成；外部独立数学审查待审。
 
 `algebra-certified` 表示通过对应合同中的有限算术条件。PDE 推导、解的正则性、局部化和大时间极限的审查另有记录，见 [验证范围](docs/verification.md) 与 [审查标准](docs/review-rubric.md)。
 
@@ -72,13 +83,14 @@ python -m pip install -r requirements.txt
 
 python -m checker --output verification/fresh-report.json
 python -m checker_1d --output verification/fresh-1d-report.json
+python -m checker_radial --output verification/fresh-radial-report.json
 python -m unittest discover -s tests -v
 python tools/project_status.py --check --fresh-report verification/fresh-report.json
 python tools/check_import.py
 python tools/check_history.py
 ```
 
-默认 checker 重建原两条维数轨道保留的全部四个证书；独立的 `checker_1d` 重建一维核平方见证。两者均输出 `ALGEBRA CERTIFIED` 及检查范围。依赖版本固定在 [requirements.txt](requirements.txt)。[历史核验记录](verification/history/summary.json) 列出较早各阶段自己的程序；最终 checker 覆盖历史 10 的联合熵证书。搜索过程与接受条件的接口见 [search/README.md](search/README.md)。
+默认 checker 重建原两条维数轨道保留的全部四个证书；独立的 `checker_1d` 重建保留的一维核平方见证，`checker_radial` 重建两组径向见证。各验证器均输出 `ALGEBRA CERTIFIED` 及检查范围。依赖版本固定在 [requirements.txt](requirements.txt)。[历史核验记录](verification/history/summary.json) 列出较早各阶段自己的程序；最终 checker 覆盖历史 10 的联合熵证书。搜索过程与接受条件的接口见 [search/README.md](search/README.md)。
 
 ## 如何阅读
 
@@ -125,6 +137,8 @@ PR #1–#15 已按顺序合入 `main`。每个阶段保留当时的结论与假�
 | [theory/](theory/) | 当前两条系数记录的证明与 PDF |
 | [certificates/](certificates/) | 固定有理数见证与细分回执 |
 | [checker/](checker/) | 原两条维数轨道的精确算术接受程序 |
+| [checker_radial/](checker_radial/) | 径向 Bessel 校准与联合熵验证器 |
+| [certificates-radial/](certificates-radial/) | 三维与四维固定径向见证 |
 | [checker_1d/](checker_1d/) | 一维核平方验证器 |
 | [certificates-1d/](certificates-1d/) | 固定的一维核平方见证与覆盖 |
 | [milestones/](milestones/) | 各研究阶段的声明、原始材料与校验哈希 |

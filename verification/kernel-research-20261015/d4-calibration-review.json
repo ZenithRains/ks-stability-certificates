@@ -1,0 +1,15 @@
+{
+  "artifact": "d4-0818-calibration-exact.json",
+  "artifact_SHA256": "82b1c4907a0d9ebdd748f2661d9af29b159fd00d651c2d920934ad82a874556d",
+  "reviewer": "Codex AI subagent; separate Fraction cell and polynomial-tail implementation",
+  "status": "exact outward integral replay passed",
+  "alpha": "409/500",
+  "dimension_bound": "4",
+  "cells": 131072,
+  "integral_upper": "148128633152263224977783/40000000000000000000000",
+  "target": "100/27",
+  "strict_integral_margin": "526904888892925599859/1080000000000000000000000",
+  "K": "861/1000",
+  "K_minus_alpha": "43/1000",
+  "external_PDE_review": "pending"
+}

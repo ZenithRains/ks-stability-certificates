@@ -49,9 +49,20 @@ The [one-dimensional proof](theory/one-dimensional-090.md) uses the exact Bessel
 
 This gives $\mu\ge5000\chi/4501$ in dimension one. The [0.9002 refinement](theory/kernel-research-20261015.md) preserves the earlier 0.9 witness and uses the same acceptance rules. Its acceptance rules are fixed in the [one-dimensional contract](docs/contract-1d.md).
 
+### Radial Bessel calibration tracks
+
+The [radial proof and fixed witnesses](theory/radial-calibration-20261015.md) improve the signal comparison using kernel-matched point-evaluation calibrations. They apply to the same general-data class for every positive growth rate.
+
+| Track | Exact endpoint | Decimal | Arithmetic | PDE review |
+| --- | --- | --- | --- | --- |
+| Dimensions 1–3, radial calibration | 83/100 | 0.83 | algebra-certified | pending |
+| Dimensions 1–4, radial calibration | 409/500 | 0.818 | algebra-certified | pending |
+
+The [radial contract](docs/contract-radial.md) fixes the new rules; the [AI review](docs/reviews/radial-calibration-20261015.md) checks the radial reduction, center boundaries and exact integral bounds.
+
 ### Verification progress
 
-As of 2026-10-15, the three selected certificates pass 33 continuous-domain inequalities over 517 subdivision rectangles, and all 27 tests pass; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
+As of 2026-10-15, the five selected certificates pass 55 continuous-domain inequalities over 981 subdivision rectangles, and all 38 tests pass; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
 
 `algebra-certified` records acceptance of the finite arithmetic conditions in the corresponding contract. Reviews of the PDE derivation, solution regularity, localization and large-time limits have their own records; see [verification](docs/verification.md) and the [review rubric](docs/review-rubric.md).
 
@@ -72,13 +83,14 @@ python -m pip install -r requirements.txt
 
 python -m checker --output verification/fresh-report.json
 python -m checker_1d --output verification/fresh-1d-report.json
+python -m checker_radial --output verification/fresh-radial-report.json
 python -m unittest discover -s tests -v
 python tools/project_status.py --check --fresh-report verification/fresh-report.json
 python tools/check_import.py
 python tools/check_history.py
 ```
 
-The default checker reconstructs all four retained general-data certificates. The separate `checker_1d` reconstructs the one-dimensional kernel-square witness. Each prints `ALGEBRA CERTIFIED` with the checked scope. Dependency versions are pinned in [requirements.txt](requirements.txt). The [historical verification record](verification/history/summary.json) lists each earlier stage's own programs; the final checker covers the joint-entropy certificates from milestone 10. The interface between search and acceptance is described in [search/README.md](search/README.md).
+The default checker reconstructs all four retained general-data certificates. The separate `checker_1d` reconstructs the retained one-dimensional kernel-square witnesses, and `checker_radial` reconstructs the two radial witnesses. Each prints `ALGEBRA CERTIFIED` with the checked scope. Dependency versions are pinned in [requirements.txt](requirements.txt). The [historical verification record](verification/history/summary.json) lists each earlier stage's own programs; the final checker covers the joint-entropy certificates from milestone 10. The interface between search and acceptance is described in [search/README.md](search/README.md).
 
 ## Reading guide
 
@@ -125,6 +137,8 @@ PRs #1–#15 have been merged into `main` in order. Each milestone preserves its
 | [theory/](theory/) | Proofs and PDF for the two current coefficient records |
 | [certificates/](certificates/) | Fixed rational witnesses and subdivision receipts |
 | [checker/](checker/) | Exact arithmetic acceptance program for the original two dimension tracks |
+| [checker_radial/](checker_radial/) | Radial Bessel calibration and joint-entropy verifier |
+| [certificates-radial/](certificates-radial/) | Fixed dimension-three and dimension-four radial witnesses |
 | [checker_1d/](checker_1d/) | One-dimensional kernel-square verifier |
 | [certificates-1d/](certificates-1d/) | Fixed one-dimensional kernel-square witness and cover |
 | [milestones/](milestones/) | Statements, original materials and source hashes for each research stage |
