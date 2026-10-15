@@ -1,0 +1,23 @@
+{
+  "reviewer": "Codex AI subagent; separate Fraction mass integrations in Bernstein and Legendre coordinates",
+  "status": "exact global normalization equivalence passed",
+  "source_SHA256": "8aca5000ea940d04cb380990a5ed257176c6b863d43003c0f73e68baaa73ae9d",
+  "canonical_coefficients_SHA256": "bdb8997b7edd3969e3d922368d1da233eb155e9ed7f255153fa89ae2830ae496",
+  "source_N": "1",
+  "canonical_N": "5000000000000016006290791/156094776349675000000000",
+  "homogeneous_scale": "5000000000000016006290791/156094776349675000000000",
+  "normalized_delta": "135117/2500000000",
+  "canonical_delta": "675585000000002162721992807547/390236940874187500000000000000000",
+  "normalized_delta_decimal_diagnostic": 5.40468e-05,
+  "endpoint_change": false,
+  "independent_Bernstein_to_shifted_Legendre_identity": "all physical local power coefficients equal after homogeneous scaling",
+  "converted_polynomial_rows": 33,
+  "mean_one_sided_curvature_normalization": "2",
+  "canonical_artifacts_SHA256": {
+    "research/continuum-20261015/primal/one-d-09125-p4-mass1.json": "8aca5000ea940d04cb380990a5ed257176c6b863d43003c0f73e68baaa73ae9d",
+    "verification/continuum-20261015/primal-p4-mass1-exact.json": "3db4733c6077d0d47cfbae6e86a7d77cb24d5fd32592bd63e77c0e73a12358bc",
+    "certificates-piecewise-1d/one-d-09125-mass/coefficients.json": "bdb8997b7edd3969e3d922368d1da233eb155e9ed7f255153fa89ae2830ae496",
+    "verification/continuum-20261015/primal-p4-arithmetic.json": "a339555d4aba681160457a01f6cf8d07d7fa6a350b96ba69e9e91081901355de"
+  },
+  "scope": "Exact homogeneous equivalence of global-mass-one and accepted mean-curvature-normalized witnesses; no new alpha endpoint"
+}

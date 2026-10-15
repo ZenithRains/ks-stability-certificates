@@ -1,0 +1,95 @@
+{
+  "scope": "Fixed one-dimensional positive-potential entropy witnesses on the exact alpha73/80 floor rectangle; continuum optimal value is not determined",
+  "global_normalization": "N=integral_a^M hsecond(s) ds + integral_a^V [Gprime(r)-c*alpha*r] dr+c =1",
+  "full_joint": "J(s,r)>=delta*((s-1)^2+(r-1)^2), whole [a,M]x[a,V] including all rho0 directional limits",
+  "regularity": "h is C1,1 and uniformly convex; G is Lipschitz and continuous; positive polynomial curvatures fix all integration constants from h(1)=hprime(1)=G(1)=0",
+  "records": [
+    {
+      "name": "p1-mesh2",
+      "alpha": "73/80",
+      "degree": 1,
+      "refinement_factor": 2,
+      "h_segments": 38,
+      "signal_segments": 28,
+      "global_mass": "1",
+      "exact_lower_margin": "152029/10000000000",
+      "numerical_sampled_LP_upper_estimate": 1.7885853393850828e-05,
+      "upper_estimate_scope": "Only the named finite nonnegative Bernstein curvature cone with sampled joint constraints; numerical LP, not a continuum upper certificate",
+      "h_control_bound": 19.827034103743056,
+      "m_control_bound": 0.44992185653430766,
+      "joint_checks": 1068,
+      "complete_cover_leaves": 3599,
+      "maximum_depth": 18,
+      "fixed_data_sha256": "b09b57c6c22dca1478fd9107de68efe79850834e8cba4438d3317e9802b82b5a",
+      "receipt_path": "../../../verification/continuum-20261015/primal-p1-mesh2-exact.json"
+    },
+    {
+      "name": "p1-mesh4",
+      "alpha": "73/80",
+      "degree": 1,
+      "refinement_factor": 4,
+      "h_segments": 76,
+      "signal_segments": 56,
+      "global_mass": "1",
+      "exact_lower_margin": "595277/10000000000",
+      "numerical_sampled_LP_upper_estimate": 7.440973170184153e-05,
+      "upper_estimate_scope": "Only the named finite nonnegative Bernstein curvature cone with sampled joint constraints; numerical LP, not a continuum upper certificate",
+      "h_control_bound": 25.203183264598984,
+      "m_control_bound": 0.4532199355995983,
+      "joint_checks": 4260,
+      "complete_cover_leaves": 5923,
+      "maximum_depth": 12,
+      "fixed_data_sha256": "466e0dc1bbb36300c9e7bb1e9fef996b5cb8f303eb2800b0e90f7853fcf3ae9b",
+      "receipt_path": "../../../verification/continuum-20261015/primal-p1-mesh4-exact.json"
+    },
+    {
+      "name": "p4-mass1",
+      "alpha": "73/80",
+      "degree": 4,
+      "refinement_factor": 1,
+      "h_segments": 19,
+      "signal_segments": 14,
+      "global_mass": "1",
+      "exact_lower_margin": "135117/2500000000",
+      "numerical_sampled_LP_upper_estimate": 6.358458210256955e-05,
+      "upper_estimate_scope": "Only the named finite nonnegative Bernstein curvature cone with sampled joint constraints; numerical LP, not a continuum upper certificate",
+      "h_control_bound": 25.16191799342844,
+      "m_control_bound": 0.45665729317316855,
+      "joint_checks": 270,
+      "complete_cover_leaves": 1395,
+      "maximum_depth": 15,
+      "fixed_data_sha256": "8aca5000ea940d04cb380990a5ed257176c6b863d43003c0f73e68baaa73ae9d",
+      "receipt_path": "../../../verification/continuum-20261015/primal-p4-mass1-exact.json"
+    }
+  ],
+  "coarse_mesh_observation": "Degree1 original mesh produced no positive certified lower; sampled LP objective was numerically zero",
+  "nearby_boxes": [
+    {
+      "alpha": "913/1000",
+      "a": "106810687/200000000",
+      "V": "5222000823/5000000000",
+      "M": "58897610887/10000000000",
+      "status": "Degree4 fixed finite cone sampled optimum numerically zero; no continuous infeasibility or endpoint obstruction asserted"
+    },
+    {
+      "alpha": "457/500",
+      "a": "5264838527/10000000000",
+      "V": "2611385087/2500000000",
+      "M": "12064971151/2000000000",
+      "status": "Degree4 fixed finite cone sampled optimum numerically zero; no continuous infeasibility or endpoint obstruction asserted"
+    },
+    {
+      "alpha": "183/200",
+      "a": "5187367273/10000000000",
+      "V": "5223537581/5000000000",
+      "M": "30903287963/5000000000",
+      "status": "Degree4 fixed finite cone sampled optimum numerically zero; no continuous infeasibility or endpoint obstruction asserted"
+    }
+  ],
+  "stability": "The degree1 mesh2-to-mesh4 lower margin changes substantially. Finite refinements do not establish convergence, an optimal function, or a necessary curvature jump.",
+  "sampling_safety": "Exact counterexamples remained after numerical objective stabilization. Complete rational covers, rather than sampling or optimization convergence, accept the fixed lower bounds.",
+  "source_hashes": {
+    "exact_primal.py": "167b55150e9eec414acc516b60c1cfdb846db7445dd5ec1d8736d0c6c45abd85",
+    "fraction_primitives": "f2a13103feb4d7a0c37467218e2f76c1e16619ceef7bbce25e92d4c088e728b9"
+  }
+}

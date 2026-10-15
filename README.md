@@ -62,6 +62,8 @@ The [continuous optimization framework](theory/continuum-entropy-optimization.md
 
 The [global obstacles](theory/continuum-global-obstacles.md) give an explicit negative-power lower bound for every feasible entropy and an adjoint constraint on each lower signal fiber. The [contact analysis](theory/continuum-contact-equations.md) derives both envelopes, monotone selection conditions, the active-branch ODE, genuine local Puiseux contact branches and exact linear-tail conditions. Global contact assembly determines the next analytic construction.
 
+The [exact continuous-function bounds](theory/continuum-margin-bounds.md) give `0.0000595277 <= P_reg <= 0.000346185406203` on the established `alpha=0.9125` rectangle. On the selected `alpha=0.915` rectangle, the normalized upper is `2.4635e-11`. Complete rational covers and independent kernel scans establish these bounds. The coefficient record remains `73/80`; optimization over admissible rectangles determines the broader method limit.
+
 ### One-dimensional positive-potential track
 
 The [positive-potential proof](theory/positive-potential-091.md) reaches $\alpha\le91/100$, equivalently $\mu\ge100\chi/91$. It adds $\gamma\int(u-1)B(u-1)/2$ to the density entropy and uses the one-dimensional identity $\int u(v')^2=\int v(v')^2$. The new cubic reaction term closes a joint entropy certificate under the [positive-potential contract](docs/contract-potential-1d.md). Its [AI analytic review](docs/reviews/positive-potential-20261015.md) proves whole-space localization and the smaller-parameter extension.

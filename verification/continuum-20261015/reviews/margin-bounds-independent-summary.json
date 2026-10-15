@@ -1,0 +1,171 @@
+{
+  "reviewer": "Codex AI subagent; independent Fraction primal and dual reconstructions, with shared model equations, source files and tool environment",
+  "status": "final fixed-bound tables, reproduction guide and exact artifact bindings passed",
+  "review_date_UTC": "2026-10-15",
+  "material_issues": [],
+  "documentation_checks": {
+    "exact_upper_rows": 5,
+    "exact_lower_rows": 3,
+    "local_links_resolved": 12,
+    "reproduction_commands": 9,
+    "command_paths_and_option_signatures": "checked against their reviewed entry points",
+    "SymPy_dependency": "sympy==1.14.0 in requirements.txt"
+  },
+  "primal_lower_bounds": [
+    {
+      "representation": "Piecewise affine, mesh 2",
+      "segments": [
+        38,
+        28
+      ],
+      "lower": "152029/10000000000",
+      "joint_checks": 1068,
+      "leaves": 3599,
+      "review": "verification/continuum-20261015/reviews/primal-p1-mesh2-review.json"
+    },
+    {
+      "representation": "Degree four, original mesh",
+      "segments": [
+        19,
+        14
+      ],
+      "lower": "135117/2500000000",
+      "joint_checks": 270,
+      "leaves": 1395,
+      "review": "verification/continuum-20261015/reviews/primal-p4-mass1-review.json"
+    },
+    {
+      "representation": "Piecewise affine, mesh 4",
+      "segments": [
+        76,
+        56
+      ],
+      "lower": "595277/10000000000",
+      "joint_checks": 4260,
+      "leaves": 5923,
+      "review": "verification/continuum-20261015/reviews/primal-p1-mesh4-review.json"
+    }
+  ],
+  "fixed_rectangle_upper_bounds": [
+    {
+      "alpha": "73/80",
+      "rectangle": {
+        "a": "2688938413/5000000000",
+        "V": "10443217281/10000000000",
+        "M": "14550535443/2500000000"
+      },
+      "upper": "346185406203/1000000000000000",
+      "support": 313,
+      "review": "verification/continuum-20261015/reviews/dual-alpha-09125-review.json"
+    },
+    {
+      "alpha": "913/1000",
+      "rectangle": {
+        "a": "106810687/200000000",
+        "V": "5222000823/5000000000",
+        "M": "58897610887/10000000000"
+      },
+      "upper": "345618750407/1000000000000000",
+      "support": 231,
+      "review": "verification/continuum-20261015/reviews/dual-alpha-0913-review.json"
+    },
+    {
+      "alpha": "1827/2000",
+      "rectangle": {
+        "a": "5302897779/10000000000",
+        "V": "5222386061/5000000000",
+        "M": "2980232883/500000000"
+      },
+      "upper": "49193227951/250000000000000",
+      "support": 313,
+      "review": "verification/continuum-20261015/reviews/dual-alpha-09135-review.json"
+    },
+    {
+      "alpha": "457/500",
+      "rectangle": {
+        "a": "5264838527/10000000000",
+        "V": "2611385087/2500000000",
+        "M": "12064971151/2000000000"
+      },
+      "upper": "63450670147/500000000000000",
+      "support": 313,
+      "review": "verification/continuum-20261015/reviews/dual-alpha-0914-review.json"
+    },
+    {
+      "alpha": "183/200",
+      "rectangle": {
+        "a": "5187367273/10000000000",
+        "V": "5223537581/5000000000",
+        "M": "30903287963/5000000000"
+      },
+      "upper": "4927/200000000000000",
+      "support": 210,
+      "review": "verification/continuum-20261015/reviews/dual-alpha-0915-review.json"
+    }
+  ],
+  "established_rectangle_bracket": {
+    "alpha": "73/80",
+    "lower": "595277/10000000000",
+    "upper": "346185406203/1000000000000000"
+  },
+  "accepted_degree_four_equivalence": {
+    "conditions": 303,
+    "leaves": 898,
+    "maximum_depth": 15,
+    "archived_cover_matches_recomputed": true,
+    "normalized_margin": "135117/2500000000",
+    "global_mass_and_polynomial_conversion": "independently verified in primal-p4-mass-review.json"
+  },
+  "approved_scope": [
+    "Bounds use global curvature-plus-modified-multiplier-plus-potential mass one.",
+    "The dual upper bounds cover arbitrary regular convex entropies and admissible multipliers on each stated fixed rectangle.",
+    "The affine mesh refinements are exact research bounds; their larger segment counts use the separate research replay interface.",
+    "The dimension-one coefficient record remains 73/80.",
+    "All displayed dual upper bounds are positive; the 183/200 result is a small positive margin upper bound.",
+    "The BV relaxation value and regular optimum remain distinct quantities until a no-gap theorem is proved."
+  ],
+  "validation_scope": "This final pass compares the published tables, parameters, counts, commands and SHA bindings to the independently completed exact reviews. It does not repeat their full cover computations.",
+  "external_independent_PDE_review": "pending",
+  "artifacts_SHA256": {
+    "certificates-piecewise-1d/one-d-09125-mass/coefficients.json": "bdb8997b7edd3969e3d922368d1da233eb155e9ed7f255153fa89ae2830ae496",
+    "certificates-piecewise-1d/one-d-09125-mass/subdivision.json": "df48a15cee7a1dcf639575dfc36dc00fe2706a95e9db2f394ec1d72bbcef9a4c",
+    "requirements.txt": "47fd19021144e071cc43b6e265aafada0056abe89724ad95bd6e3a8e37995b94",
+    "research/continuum-20261015/dual/alpha-09125.json": "ba848ec89920d691f37d169c635f4810a99b11ddf67a28c8a0988d3ee33f2a23",
+    "research/continuum-20261015/dual/alpha-0913.json": "29d2335502ac691f4001951572f2863fd56e93b7d599b0127a2ce84ea49882a1",
+    "research/continuum-20261015/dual/alpha-09135.json": "aa1853093b2706d94ebccc99948d495073ec25d28a77af79914c315559d1e1c7",
+    "research/continuum-20261015/dual/alpha-0914.json": "1ec4fc39e68614e41670c15504c6359a16b55b54002be7b7bf65e428345411ec",
+    "research/continuum-20261015/dual/alpha-0915.json": "edb447a6653d9ec6f8ebc1fcdf70c59b989e076cbbaa9785107899a0e4c4ede1",
+    "research/continuum-20261015/primal/exact_primal.py": "167b55150e9eec414acc516b60c1cfdb846db7445dd5ec1d8736d0c6c45abd85",
+    "research/continuum-20261015/primal/one-d-09125-p1-mesh2.json": "b09b57c6c22dca1478fd9107de68efe79850834e8cba4438d3317e9802b82b5a",
+    "research/continuum-20261015/primal/one-d-09125-p1-mesh4.json": "466e0dc1bbb36300c9e7bb1e9fef996b5cb8f303eb2800b0e90f7853fcf3ae9b",
+    "research/continuum-20261015/primal/one-d-09125-p4-mass1.json": "8aca5000ea940d04cb380990a5ed257176c6b863d43003c0f73e68baaa73ae9d",
+    "theory/continuum-margin-bounds.md": "ff322dea32caf333dff12b3c505d06a5b6186e8dcf3eedcce6177b363fb55a55",
+    "verification/continuum-20261015/README.md": "9528ce189970f44ae3aaccb6e6d9e338b84dfa65f6a0cca54c9a52ca1d64c654",
+    "verification/continuum-20261015/dual/alpha-09125-receipt.json": "62c32a0bc3e31a20777d82a4c3b33101cdf0e8ea4337d45b8eeb2d065b97f37d",
+    "verification/continuum-20261015/dual/alpha-0913-receipt.json": "6142e396e359a8a850419b275fcefea807c34948f090e743d8bec41173e66b9b",
+    "verification/continuum-20261015/dual/alpha-09135-receipt.json": "ad13b2f2b2595c6cca4ce167218c66ea5dd1af5efcbf776fa982e4b4b99a86cf",
+    "verification/continuum-20261015/dual/alpha-0914-receipt.json": "f76457da5a045502f048ef142ac9bd4cbcdd5e534e7ce6955a9b124ce00e0588",
+    "verification/continuum-20261015/dual/alpha-0915-receipt.json": "92a36c404c37e1de99604adeef9fb5110304c1d83aac168c9a35ae834dc1d9df",
+    "verification/continuum-20261015/dual/replay_mass_dual.py": "f5c35bd5fc58ff6d3229a4c495d67f0a5e89628218fdaf4b1a3359d68756264f",
+    "verification/continuum-20261015/primal-p1-mesh2-exact.json": "5823e9240bca5f3a960fa509abed944e9e75beade4246e0923817670e0c040f0",
+    "verification/continuum-20261015/primal-p1-mesh4-exact.json": "a036ef355db887f5d5b21a3fd748166c220516f84428db77da2a7c4f9d3a55ac",
+    "verification/continuum-20261015/primal-p4-arithmetic.json": "a339555d4aba681160457a01f6cf8d07d7fa6a350b96ba69e9e91081901355de",
+    "verification/continuum-20261015/primal-p4-mass1-exact.json": "3db4733c6077d0d47cfbae6e86a7d77cb24d5fd32592bd63e77c0e73a12358bc",
+    "verification/continuum-20261015/reviews/continuum-independent-review.json": "918153cead453849abbf256768bdccc9286ff0a37e0c5cfc62589abb1dd259a3",
+    "verification/continuum-20261015/reviews/dual-alpha-09125-review.json": "080200ec1f49af1c7feba0dcfe4b868edc4266d2af5542e44e51848c39147d9a",
+    "verification/continuum-20261015/reviews/dual-alpha-0913-review.json": "cad47e321f901af97e78c965292c02dfb8de41b532de9c708cc817949153cf26",
+    "verification/continuum-20261015/reviews/dual-alpha-09135-review.json": "93024002dbe795d5ec09867ac954e2140296ccaa49421215a2e75829196cae6b",
+    "verification/continuum-20261015/reviews/dual-alpha-0914-review.json": "2f85a9033055eb04f2ec7a8c1effec26ea30954ceb845d852e9c4e6112dcfb06",
+    "verification/continuum-20261015/reviews/dual-alpha-0915-review.json": "559ed90a5d42aaa8d6bd48174d78e367cea0ab1c03bd3a82ebc55946fd833d27",
+    "verification/continuum-20261015/reviews/independent_bernstein_primal.py": "9c9bc99fb263c028c67d06cf7de62459967fb9d3eaa675759573347d2515885a",
+    "verification/continuum-20261015/reviews/independent_kernel_dual.py": "4f0301573383a4fd52251095923fe230425ff83d8e06c40d6c69870a8e7a62c7",
+    "verification/continuum-20261015/reviews/independent_piecewise_review.py": "7bf70a56235e2bba20b1b72454586fa369a4fc896cd31f7681470ee7de65170c",
+    "verification/continuum-20261015/reviews/primal-p1-mesh2-review.json": "c473c96fa81dd2be38a7473159622041f1a6116314221d642d1c7f56d18f62b1",
+    "verification/continuum-20261015/reviews/primal-p1-mesh4-review.json": "56d4c630deee19eaf7643590d0e70423604e76db763c7260f5fea795b2f0c766",
+    "verification/continuum-20261015/reviews/primal-p4-mass-review.json": "d54587f584f4fa59c0c1e96366b15b3715a65205905fc2d6548ec39db3edd5d2",
+    "verification/continuum-20261015/reviews/primal-p4-mass1-review.json": "33dff2c6515e3fc23999a5dbe8325f8d839a482a2ad089220561141a158af2bc",
+    "verification/continuum-20261015/reviews/primal-p4-review.json": "1228769ddbf396c2397a8008d02716fad244bf2b54aa95a03e468d5adb435c6c",
+    "verification/continuum-20261015/reviews/research-replayers-independent-review.json": "4eacd397e30083aa57015ed09ecf15d4ac285c5b060b504ede0002ab76ed7e69",
+    "verification/one-dimensional-20261015/independent_receipt_review.py": "f2a13103feb4d7a0c37467218e2f76c1e16619ceef7bbce25e92d4c088e728b9"
+  }
+}
