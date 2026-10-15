@@ -1,36 +1,34 @@
-# Keller–Segel stability: a reconstructed research history
+# Keller–Segel stability certificates
 
-本项目从已有的小增长率结果开始，按研究进展逐个提交 PR。每一步保留当时的证明、假设、系数、验证程序和失败机制。
+本项目记录 logistic Keller–Segel 方程渐近稳定性的 AI 辅助研究过程：从已有的小增长率结果出发，逐步改进充分稳定条件，并保留证明、精确算术证书、反例和每一步对应的 PR。读者可以追踪一个结论如何得到、依赖哪些假设，以及怎样复核它。
 
-PR #1–#15 were merged into `main` in order on 2026-10-15. The initial version is
-`v0.1.0`; [release notes](docs/releases/v0.1.0.md) state its scope and review status.
-Publication runs after the release verification job succeeds.
+**研究目标：对具有正空间下确界的有界一致连续初值，在全空间、任意维数和正增长率下，建立阻尼大于趋化强度 $\mu>\chi$ 时的一致指数稳定性。** 一般初值目标尚待完成；目前的系数结果与覆盖完整 $\mu>\chi$ 范围的受限初值结果分别记录。
 
-The model and scope are fixed in [docs/model.md](docs/model.md). Start with the
-known alpha^2 lambda < 16 balance, which covers mu>chi when lambda<=16.
-Follow the numbered milestones below. Read [how the chronology was recovered](history/README.md)
-for timestamps and the parallel Fourier thread. All PRs and commits are created
-in the present reconstruction; historical dates are explicit metadata.
+An AI-assisted, reproducible research record for logistic Keller–Segel stability, combining proof sources, exact arithmetic certificates, counterexamples, and a PR history. The target is uniform exponential stabilization throughout $\mu>\chi$ for global bounded classical solutions with bounded uniformly continuous initial density and positive spatial infimum; the current coefficient bounds and restricted-data results have separate scopes.
 
-| Step | Research increment | Type |
-| --- | --- | --- |
-| 00 | [known small-growth stability under mu > chi](milestones/00-literature-small-growth/README.md) | literature-baseline |
-| 01 | [test six KL entropies against an explicit positive state](milestones/01-kl-obstructions/README.md) | counterexample |
-| 02 | [discover the signal square and dimension-sensitive comparison](milestones/02-signal-square/README.md) | analytic-identity |
-| 03 | [retain the negative-power pairing and reject ratio monotonicity](milestones/03-negative-pairing/README.md) | counterexample-and-identity |
-| 04 | [arbitrary-growth stabilization below alpha_* = 0.7199968667...](milestones/04-scalar-kl/README.md) | coefficient-improvement |
-| 05 | [optimize the scalar entropy to alpha <= 3/4](milestones/05-four-thirds/README.md) | coefficient-improvement |
-| 06 | [feed the density floor back into the signal and reach 0.753](milestones/06-feedback/README.md) | coefficient-improvement |
-| 07 | [introduce a nonlinear elliptic multiplier and reach 0.78](milestones/07-joint-078/README.md) | coefficient-improvement |
-| 08 | [certify Fourier obstructions and second-harmonic feedback](milestones/08-fourier/README.md) | counterexample-and-identity |
-| 09 | [retain the Hessian trace and reach alpha <= 0.80 in d <= 4](milestones/09-trace-080/README.md) | dimension-track-improvement |
-| 10 | [refine the joint certificates to 0.781 and 0.805](milestones/10-refinement/README.md) | coefficient-improvement |
-| 11 | [prove short-period contraction and disprove density-signal cone invariance](milestones/11-frequency-step2/README.md) | restricted-data-and-counterexample |
-| 12 | [prove finite-time entry for arbitrary-amplitude slowly varying data](milestones/12-finite-time-entry/README.md) | restricted-data-improvement |
-| 13 | [enter from a small signal and admit large fine oscillations](milestones/13-oscillatory/README.md) | restricted-data-improvement |
-| 14 | [freeze the checker after reconstructing the research history](milestones/14-verifier-infrastructure/README.md) | infrastructure-and-proof-clarification |
+[当前证明](theory/refined_stabilization.tex) · [逐 PR 数学复核](docs/reviews/pde-20261015.md) · [研究历史](docs/pr-chain.md) · [参与研究](CONTRIBUTING.md) · [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)
 
-## Consolidated exact checker
+## 研究问题
+
+在 $\mathbb R^d$ 上考虑抛物–椭圆系统
+
+$$
+\begin{cases}
+n_t=\Delta n-\chi\nabla\cdot(n\nabla c)+\lambda n-\mu n^2,\\
+-\Delta c+c=n,
+\end{cases}
+\qquad \lambda,\mu,\chi>0.
+$$
+
+正平衡态为 $n=c=\lambda/\mu$。令 $\alpha=\chi/\mu$、$u=\mu n/\lambda$、$v=\mu c/\lambda$，目标是控制 $u-1$ 的一致范数与 $v-1$ 的 $W^{1,\infty}$ 范数，并得到指数衰减。完整模型及归一化见 [model.md](docs/model.md)。
+
+核心困难是将解的正上下界转化为适用于任意振幅的净耗散。已有反例显示，若干 KL 熵与固定正对角 Fourier 二次能量可以瞬时增长；信号比较、联合熵和有限时间入域分别提供了进一步闭合的机制。
+
+本项目把每次研究增量作为一个可检查的记录：新的参数范围、证明修补、失败机制或新方法都可以构成 PR。数值搜索提出候选，固定有理数证书负责有限不等式的接受，解析证明负责将这些不等式连接到 PDE 结论。
+
+## 当前结果与审查状态
+
+以下两条一般初值记录适用于任意 $\lambda>0$。假设解是全局有界经典解，$u_0\in BUC(\mathbb R^d)$，且 $\inf u_0>0$；初始偏差不要求全空间可积。表中端点为 $\alpha=\chi/\mu$ 的上界，详细假设固定在 [数学合同](docs/contract.md) 中。
 
 <!-- RESULTS:BEGIN -->
 | Track | Exact endpoint | Decimal | Arithmetic | PDE review |
@@ -39,7 +37,23 @@ in the present reconstruction; historical dates are explicit metadata.
 | Dimensions 1–4 | 161/200 | 0.805 | algebra-certified | pending |
 <!-- RESULTS:END -->
 
+它们分别对应 $\mu\ge1000\chi/781$ 和 $\mu\ge200\chi/161$。短周期、缓变、小信号入域及调制振荡初值在其附加条件下覆盖 $0<\alpha<1$，具体范围见历史 11–13。
+
+截至 2026-10-15，两个最终证书的 22 项连续域不等式、390 个细分矩形及 22 项测试通过；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md) 逐项检查了 PR #1–#15，未发现所述范围内的阻断性问题，并补充了 13 项符号恒等式检查。外部独立数学审查仍待完成，表中的 `pending` 状态保留。
+
+`algebra-certified` 表示通过固定合同中的有限算术条件。PDE 推导、解的正则性、局部化和大时间极限的审查另有记录，见 [验证范围](docs/verification.md) 与 [审查标准](docs/review-rubric.md)。
+
+## 快速复现
+
+在 macOS 或 Linux 的 Python 虚拟环境中运行：
+
 ```sh
+git clone https://github.com/ZenithRains/ks-stability-certificates.git
+cd ks-stability-certificates
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+
 python -m checker --output verification/fresh-report.json
 python -m unittest discover -s tests -v
 python tools/project_status.py --check --fresh-report verification/fresh-report.json
@@ -47,38 +61,63 @@ python tools/check_import.py
 python tools/check_history.py
 ```
 
-This checker covers the two History 10 witnesses under [its contract](docs/contract.md).
-Historical mechanisms retain their own scripts. A submitted passing report is
-never a substitute for a fresh checker run. PDE review remains separate.
+默认 checker 重建两个最终证书，输出 `ALGEBRA CERTIFIED` 及检查范围。依赖版本固定在 [requirements.txt](requirements.txt)。[历史核验记录](verification/history/summary.json) 列出较早各阶段自己的程序；最终 checker 覆盖历史 10 的联合熵证书。搜索过程与接受条件的接口见 [search/README.md](search/README.md)。
 
-[2026-10-15 AI PDE review of PR #1–#15](docs/reviews/pde-20261015.md)
-rederives the analytic bridge and audits the restricted-data results and
-counterexamples. No blocking gap was found in their stated scopes. The review
-also clarifies E001: the full joint criterion already supplies the quadratic
-entropy lower bound. Fresh historical replays, the 22-test suite, and 13 additional
-symbolic identities passed. This is a disclosed AI review; independent
-mathematical review remains pending in the result registry.
+## 如何阅读
 
-[Attribution](ATTRIBUTION.md) · [Notice](NOTICE.md) · [Agent rules](AGENTS.md)
+| 读者目标 | 入口 |
+| --- | --- |
+| 理解当前最强结果及证明机制 | [主证明 TeX](theory/refined_stabilization.tex)、[PDF](theory/refined_stabilization.pdf)、[解析复核](docs/reviews/pde-20261015.md) |
+| 确认适用的参数、维数与初值 | [模型](docs/model.md)、[数学合同](docs/contract.md)、各历史阶段的声明 |
+| 从头追踪发现过程与失败机制 | 下方历史表、[完整 PR 顺序](docs/pr-chain.md) |
+| 检查一个固定候选是否通过 | [验证说明](docs/verification.md)、[证书目录](certificates/) |
+| 提出改进、修补证明或提交反例 | [贡献指南](CONTRIBUTING.md)、[下一步研究](docs/roadmap.md) |
 
-## Pull request chain
+## 历史来源与研究顺序
 
-[Complete review order and verification status](docs/pr-chain.md).
+研究起点是文献中的 $\alpha^2\lambda<16$ 小增长率稳定性判据。在该判据的定义域与假设下，$0<\lambda\le16$ 时 $\mu>\chi$ 满足参数条件。第一阶段[明确标注文献来源和定义域](milestones/00-literature-small-growth/proof.md)：引用的有界 Neumann 域定理与另行记录的全空间条件推导各有自己的假设。
 
-| Step | Pull request | Research increment |
+后续材料来自 2026-10-14–15 围绕熵方法、信号比较、Fourier 相互作用和有限时间入域的 AI 辅助研究。原始研究包包含 TeX、PDF、系数、反例、程序和审计说明。2026-10-15 将这些材料重构为逐步 PR；历史日期取自保留的原始材料或恢复的时间戳。Git 提交日期对应实际重构时间，两个并行研究分支的次序依据见 [历史来源说明](history/README.md)。
+
+PR #1–#15 已按顺序合入 `main`。每个阶段保留当时的结论与假设，较早的方法与结果可以继续独立阅读。
+
+| 阶段 | PR | 研究增量 |
 | --- | --- | --- |
-| 00 | [PR #1](https://github.com/ZenithRains/ks-stability-certificates/pull/1) | known small-growth stability under mu > chi |
-| 01 | [PR #2](https://github.com/ZenithRains/ks-stability-certificates/pull/2) | test six KL entropies against an explicit positive state |
-| 02 | [PR #3](https://github.com/ZenithRains/ks-stability-certificates/pull/3) | discover the signal square and dimension-sensitive comparison |
-| 03 | [PR #4](https://github.com/ZenithRains/ks-stability-certificates/pull/4) | retain the negative-power pairing and reject ratio monotonicity |
-| 04 | [PR #5](https://github.com/ZenithRains/ks-stability-certificates/pull/5) | arbitrary-growth stabilization below alpha_* = 0.7199968667... |
-| 05 | [PR #6](https://github.com/ZenithRains/ks-stability-certificates/pull/6) | optimize the scalar entropy to alpha <= 3/4 |
-| 06 | [PR #7](https://github.com/ZenithRains/ks-stability-certificates/pull/7) | feed the density floor back into the signal and reach 0.753 |
-| 07 | [PR #8](https://github.com/ZenithRains/ks-stability-certificates/pull/8) | introduce a nonlinear elliptic multiplier and reach 0.78 |
-| 08 | [PR #9](https://github.com/ZenithRains/ks-stability-certificates/pull/9) | certify Fourier obstructions and second-harmonic feedback |
-| 09 | [PR #10](https://github.com/ZenithRains/ks-stability-certificates/pull/10) | retain the Hessian trace and reach alpha <= 0.80 in d <= 4 |
-| 10 | [PR #11](https://github.com/ZenithRains/ks-stability-certificates/pull/11) | refine the joint certificates to 0.781 and 0.805 |
-| 11 | [PR #12](https://github.com/ZenithRains/ks-stability-certificates/pull/12) | prove short-period contraction and disprove density-signal cone invariance |
-| 12 | [PR #13](https://github.com/ZenithRains/ks-stability-certificates/pull/13) | prove finite-time entry for arbitrary-amplitude slowly varying data |
-| 13 | [PR #14](https://github.com/ZenithRains/ks-stability-certificates/pull/14) | enter from a small signal and admit large fine oscillations |
-| 14 | [PR #15](https://github.com/ZenithRains/ks-stability-certificates/pull/15) | freeze the checker after reconstructing the research history |
+| [00](milestones/00-literature-small-growth/README.md) | [#1](https://github.com/ZenithRains/ks-stability-certificates/pull/1) | 已知的小增长率稳定性及其文献来源 |
+| [01](milestones/01-kl-obstructions/README.md) | [#2](https://github.com/ZenithRains/ks-stability-certificates/pull/2) | 六个 KL 熵的瞬时单调性障碍 |
+| [02](milestones/02-signal-square/README.md) | [#3](https://github.com/ZenithRains/ks-stability-certificates/pull/3) | 信号平方恒等式与维数敏感的比较 |
+| [03](milestones/03-negative-pairing/README.md) | [#4](https://github.com/ZenithRains/ks-stability-certificates/pull/4) | 负幂熵配对及比值单调性反例 |
+| [04](milestones/04-scalar-kl/README.md) | [#5](https://github.com/ZenithRains/ks-stability-certificates/pull/5) | 任意增长率、任意维数下 $\alpha<\alpha_*\approx0.7199969$ |
+| [05](milestones/05-four-thirds/README.md) | [#6](https://github.com/ZenithRains/ks-stability-certificates/pull/6) | 优化标量熵至 $\alpha\le0.75$ |
+| [06](milestones/06-feedback/README.md) | [#7](https://github.com/ZenithRains/ks-stability-certificates/pull/7) | 密度下界反馈，将范围提高至 $\alpha\le0.753$ |
+| [07](milestones/07-joint-078/README.md) | [#8](https://github.com/ZenithRains/ks-stability-certificates/pull/8) | 非线性椭圆乘子与联合熵，达到 $\alpha\le0.78$ |
+| [08](milestones/08-fourier/README.md) | [#9](https://github.com/ZenithRains/ks-stability-certificates/pull/9) | Fourier 二次能量障碍与二次谐波反馈 |
+| [09](milestones/09-trace-080/README.md) | [#10](https://github.com/ZenithRains/ks-stability-certificates/pull/10) | 保留 Hessian 迹，在 $d\le4$ 达到 $\alpha\le0.80$ |
+| [10](milestones/10-refinement/README.md) | [#11](https://github.com/ZenithRains/ks-stability-certificates/pull/11) | 任意维数 $0.781$、$d\le4$ 时 $0.805$；非局部熵反例 |
+| [11](milestones/11-frequency-step2/README.md) | [#12](https://github.com/ZenithRains/ks-stability-certificates/pull/12) | 短周期收缩与密度–信号锥反例 |
+| [12](milestones/12-finite-time-entry/README.md) | [#13](https://github.com/ZenithRains/ks-stability-certificates/pull/13) | 任意振幅缓变初值的有限时间入域 |
+| [13](milestones/13-oscillatory/README.md) | [#14](https://github.com/ZenithRains/ks-stability-certificates/pull/14) | 小信号、有界原函数与调制振荡初值 |
+| [14](milestones/14-verifier-infrastructure/README.md) | [#15](https://github.com/ZenithRains/ks-stability-certificates/pull/15) | 固定 checker、合同、拒绝控制与来源记录 |
+
+[v0.1.0](docs/releases/v0.1.0.md) 固定了初始重构快照；之后的 [PR #17](https://github.com/ZenithRains/ks-stability-certificates/pull/17) 记录逐项 AI 数学复核。修订说明见 [errata.md](docs/errata.md)，其中 E001 的适用性和严重性由[后续复核第 6 节](docs/reviews/pde-20261015.md#6-对-e001-的精确澄清)进一步澄清。
+
+## 仓库结构
+
+| 位置 | 内容 |
+| --- | --- |
+| [theory/](theory/) | 当前两条系数记录的证明与 PDF |
+| [certificates/](certificates/) | 固定有理数见证与细分回执 |
+| [checker/](checker/) | 精确算术接受程序 |
+| [milestones/](milestones/) | 各研究阶段的声明、原始材料与校验哈希 |
+| [history/](history/) | 重构顺序与来源索引 |
+| [counterexamples/](counterexamples/) | 单独整理的非局部熵反例；其他反例保留在相应历史阶段 |
+| [verification/](verification/) | 核验回执、历史重放与审查证据 |
+| [docs/](docs/) | 模型、合同、审查、贡献与后续研究说明 |
+
+## 参与、署名与引用
+
+可以从改进参数、简化证明、提交反例、扩大初值范围或审查现有论证开始。请在 PR 中给出明确结论、适用假设、相对已有结果的变化及复现命令；格式与接受规则见 [贡献指南](docs/contributing.md) 和 [PR 模板](.github/PULL_REQUEST_TEMPLATE.md)。[路线图](docs/roadmap.md) 列出当前优先问题。
+
+原始手稿署名为 Ruiyi Zhang，研究与整理有实质性 AI 参与；现有作者元数据和参与说明保存在 [ATTRIBUTION.md](ATTRIBUTION.md)。代码和数学文本的许可证尚待项目所有者确定，当前说明见 [NOTICE.md](NOTICE.md)。
+
+引用某一结果时，请同时记录本项目名称、仓库 URL、使用的版本或提交 SHA，以及对应的研究阶段；已有文献结果仍引用其原始论文。正式引用作者信息及 `CITATION.cff` 待维护者确定。仓库简介、主题标签和后续元数据的建议汇总在 [项目信息清单](docs/project-information.md)。
