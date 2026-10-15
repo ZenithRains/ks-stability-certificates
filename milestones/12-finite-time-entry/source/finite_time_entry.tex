@@ -1,0 +1,296 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Finite-time entry for slowly varying Keller--Segel densities},pdfauthor={Ruiyi Zhang}}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\title[Finite-time entry for Keller--Segel]{Finite-time stabilization for slowly varying Keller--Segel densities}
+\author[R. Zhang]{Ruiyi Zhang}
+\date{October 15, 2026}
+\subjclass[2020]{35B40,35K55,35Q92}
+\keywords{Keller--Segel system, logistic reaction, spatial scale, elliptic resolvent, exponential stabilization}
+\begin{document}
+\begin{abstract}
+We consider the logistic parabolic--elliptic Keller--Segel system on the whole space with normalized chemotactic coefficient $0<\alpha<1$. An explicit bound for the linearized semigroup gives an $L^\infty$ stability neighborhood. Positive bounded initial densities enter this neighborhood when their spatial Lipschitz seminorm is sufficiently small, with no upper-amplitude restriction. The proof uses a finite-time gradient estimate whose growth coefficient is independent of the density upper bound, followed by logistic comparisons. An independent variance estimate proves stabilization of sufficiently short-period data. Both extreme spatial rescalings of any fixed positive smooth periodic profile therefore stabilize throughout the parameter range $\mu>\chi$ in every dimension.
+\end{abstract}
+\maketitle
+
+\section{Preliminaries}
+\subsection{Notation and conventions}
+Let $d\ge1$, $\lambda>0$, $0<\alpha<1$, and $\beta=1-\alpha$. We consider
+\begin{equation}\label{eq:pde}
+ u_t=\Delta u-\alpha\lambda\nabla\cdot(u\nabla v)+\lambda u(1-u),
+ \qquad v=Bu,\qquad B=(I-\Delta)^{-1}
+\end{equation}
+on $\mathbb R^d$. For the physical system with coefficients $\lambda,\mu,\chi$, this normalization is $u=\mu n/\lambda$, $v=\mu c/\lambda$, and $\alpha=\chi/\mu$. We work with the global bounded classical solution associated with positive bounded uniformly continuous data. For the spatial derivative argument, we first take $u_0\in C_b^\infty(\mathbb R^d)$; the bounds extend to bounded Lipschitz data by convolution approximation. The constants used in that argument depend only on the initial upper bound, positive lower bound, and Lipschitz seminorm. The whole-space existence framework is treated in \cite{SS2017,SS2023}.
+
+Write $m_0=\inf u_0>0$, $M_0=\|u_0\|_\infty$, and
+\[
+ M=\max\{M_0,\beta^{-1}\}.
+\]
+The expanded density equation and scalar comparison imply $0<u\le M$ at all times. The norm of a vector is its Euclidean norm, and the norm of a matrix is its operator norm unless specified otherwise. All unlabelled norms are over $\mathbb R^d$.
+
+The kernel $K$ of $B$ satisfies
+\begin{equation}\label{eq:kernel}
+ K(x)=\int_0^\infty e^{-s}(4\pi s)^{-d/2}e^{-|x|^2/(4s)}\,ds,
+ \qquad K\ge0,\qquad \int K=1.
+\end{equation}
+Set
+\begin{equation}\label{eq:dimconstants}
+ c_d=\frac{\Gamma((d+1)/2)}{\Gamma(d/2)},\qquad C_d=\sqrt\pi\,c_d.
+\end{equation}
+The Gaussian first moment and its gradient give
+\begin{equation}\label{eq:kernelbounds}
+ \int |x|K(x)\,dx=C_d,\qquad \|\nabla K\|_1\le C_d,
+ \qquad \|\nabla e^{s\Delta}\|_{L^\infty\to L^\infty}\le c_ds^{-1/2}.
+\end{equation}
+For the last estimate applied to a divergence, use the Euclidean norm of the vector field. In particular, for bounded Lipschitz $f$,
+\begin{equation}\label{eq:lipschitzB}
+ \|f-Bf\|_\infty\le C_d\|\nabla f\|_\infty,
+ \quad \|\nabla Bf\|_\infty\le\|\nabla f\|_\infty,
+ \quad \|D^2Bf\|_\infty\le C_d\|\nabla f\|_\infty.
+\end{equation}
+
+\subsection{Main conclusions}
+\begin{theorem}[Slow spatial variation]\label{thm:slow}
+Fix $d\ge1$, $\lambda>0$, $0<\alpha<1$, and $m_0>0$. There is a number $L_*>0$, specified in \eqref{eq:Lstar}, such that every bounded Lipschitz initial density satisfying
+\[
+ u_0\ge m_0,\qquad \|\nabla u_0\|_\infty\le L_*
+\]
+has a solution of \eqref{eq:pde} for which
+\begin{equation}\label{eq:rate}
+ \|u(t)-1\|_\infty+\|v(t)-1\|_{W^{1,\infty}}
+ \le C e^{-\lambda(1-\alpha)t/2}\qquad(t\ge0).
+\end{equation}
+The initial amplitude $\|u_0-1\|_\infty$ is unrestricted. The permitted Lipschitz seminorm depends on $d,\lambda,\alpha,m_0$ and is independent of the finite upper bound of the initial density.
+\end{theorem}
+
+\begin{theorem}[Short-period data]\label{thm:fast}
+Let $u_0$ be positive, bounded, smooth, and periodic with period $2\pi/k$ in each coordinate. Put $M=\max\{\|u_0\|_\infty,(1-\alpha)^{-1}\}$. If
+\begin{equation}\label{eq:fastcondition}
+ k^2>\lambda(1+\alpha M),
+\end{equation}
+then the solution satisfies \eqref{eq:rate}, with a possibly different constant $C$.
+\end{theorem}
+
+For a fixed smooth positive $2\pi$-periodic profile $f$, the family $u_0(x)=f(kx)$ has the same upper and lower bounds at every $k>0$. Theorem~\ref{thm:slow} applies for all sufficiently small $k$, and Theorem~\ref{thm:fast} applies for all sufficiently large $k$. Neither result imposes a smallness condition on the amplitude of $f$.
+
+\section{An explicit local stability neighborhood}
+\begin{lemma}[Exponential of the elliptic resolvent]\label{lem:exponential}
+For $\theta\ge0$, the bounded operator $e^{-\theta B}$ on $BUC(\mathbb R^d)$ satisfies
+\begin{equation}\label{eq:Bbound}
+ \|e^{-\theta B}\|_{L^\infty\to L^\infty}\le1+\sqrt{\pi\theta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $n\ge1$, repeated use of the heat representation gives
+\[
+ B^n=\frac1{(n-1)!}\int_0^\infty e^{-s}s^{n-1}e^{s\Delta}\,ds.
+\]
+Expanding the operator exponential and integrating its absolutely summable series yields
+\begin{equation}\label{eq:besselformula}
+ e^{-\theta B}=I-\int_0^\infty e^{-s}\sqrt{\frac\theta s}
+ J_1(2\sqrt{\theta s})e^{s\Delta}\,ds.
+\end{equation}
+Here
+\[
+ J_1(x)=\sum_{j=0}^\infty\frac{(-1)^j(x/2)^{2j+1}}{j!(j+1)!}
+       =\frac1\pi\int_0^\pi\cos(t-x\sin t)\,dt,
+\]
+so $|J_1(x)|\le1$ for real $x$. Heat contraction and $\int_0^\infty e^{-s}s^{-1/2}\,ds=\sqrt\pi$ prove \eqref{eq:Bbound}. The sum of the integrals of the absolute series coefficients is $e^\theta-1$, which justifies the exchange used in \eqref{eq:besselformula}.
+\end{proof}
+
+Use reaction time $\tau=\lambda t$ and let $q=u-1$. Equation~\eqref{eq:pde} becomes
+\begin{equation}\label{eq:q}
+ q_\tau=\mathcal Lq-q^2-\alpha\nabla\cdot(q\nabla Bq),
+ \qquad \mathcal L=\lambda^{-1}\Delta-\beta I-\alpha B.
+\end{equation}
+All factors in its linear semigroup commute. Lemma~\ref{lem:exponential} therefore gives, for $\tau>0$,
+\begin{align}
+ \|e^{\tau\mathcal L}\|_{\infty\to\infty}
+ &\le e^{-\beta\tau}(1+\sqrt{\pi\alpha\tau}),\label{eq:S}\\
+ \|e^{\tau\mathcal L}\nabla\cdot F\|_\infty
+ &\le c_d\sqrt{\lambda/\tau}\,e^{-\beta\tau}
+ (1+\sqrt{\pi\alpha\tau})\|F\|_\infty.\label{eq:divS}
+\end{align}
+Define
+\begin{equation}\label{eq:localconstants}
+\begin{gathered}
+ \omega=\frac\beta2,\quad a_0=\sqrt{\pi\alpha},\quad
+ A_0=\alpha C_dc_d\sqrt\lambda,\quad C_0=1+\frac{a_0}{\sqrt\beta},\\
+ K_0=\frac{1+A_0a_0}{\omega}
+       +\frac{a_0\sqrt\pi}{2\omega^{3/2}}
+       +\frac{A_0\sqrt\pi}{\sqrt\omega},\qquad
+ \rho=\min\left\{\frac18,\frac1{8C_0K_0}\right\}.
+\end{gathered}
+\end{equation}
+These constants are positive and explicit.
+
+\begin{proposition}[A local $L^\infty$ estimate]\label{prop:local}
+If $\|u(0)-1\|_\infty\le\rho$, then
+\begin{equation}\label{eq:localrate}
+ \|u(t)-1\|_\infty\le2C_0\|u(0)-1\|_\infty e^{-\lambda\beta t/2}.
+\end{equation}
+The same conclusion holds after any time shift at which the displayed smallness condition is met.
+\end{proposition}
+\begin{proof}
+Let $Z(\tau)=\|q(\tau)\|_\infty$ and $\delta=Z(0)$. Since $\|\nabla Bq\|_\infty\le C_dZ$, Duhamel's formula and \eqref{eq:S}--\eqref{eq:divS} give
+\[
+ Z(\tau)\le e^{-\beta\tau}(1+a_0\sqrt\tau)\delta
+ +\int_0^\tau e^{-\beta r}(1+a_0\sqrt r)
+ (1+A_0r^{-1/2})Z(\tau-r)^2\,dr.
+\]
+For $Y_T=\sup_{0\le\tau\le T}e^{\omega\tau}Z(\tau)$, it follows that
+\begin{equation}\label{eq:bootstrap}
+ Y_T\le C_0\delta+K_0Y_T^2.
+\end{equation}
+Indeed, $\sup_{\tau\ge0}e^{-\omega\tau}(1+a_0\sqrt\tau)\le C_0$, and
+\[
+ \int_0^\infty e^{-\omega r}(1+a_0\sqrt r)(1+A_0r^{-1/2})\,dr=K_0.
+\]
+If $Y_T$ first reached $2C_0\delta$, the right-hand side of \eqref{eq:bootstrap} at that time would be at most $3C_0\delta/2$, since $\delta\le1/(8C_0K_0)$. Continuity excludes such a first time. This proves \eqref{eq:localrate}. The identity $v-1=Bq$ and \eqref{eq:kernelbounds} give the signal estimate.
+\end{proof}
+
+\section{Finite-time entry from bounded Lipschitz data}
+\begin{lemma}[Control of spatial variation]\label{lem:gradient}
+In reaction time $\tau$, write $L(\tau)=\|\nabla u(\tau)\|_\infty$. Its upper comparison inequality is
+\begin{equation}\label{eq:gradientineq}
+ D^+L\le L+2\alpha C_dL^2.
+\end{equation}
+Whenever $\alpha C_dL\le e$, the density lies between the spatially constant solutions of
+\begin{equation}\label{eq:traps}
+ y'=y(1-e-y),\qquad Y'=Y(1+e-Y),
+\end{equation}
+started below and above its initial density.
+\end{lemma}
+\begin{proof}
+Expand \eqref{eq:pde} in reaction time:
+\[
+ u_\tau=\lambda^{-1}\Delta u-\alpha\nabla v\cdot\nabla u
+       +u[1-\beta u-\alpha v].
+\]
+For $g=\nabla u$, differentiation gives
+\[
+ g_\tau=\lambda^{-1}\Delta g-\alpha\nabla v\cdot\nabla g
+ +(1-2\beta u-\alpha v)g-\alpha D^2v\,g-\alpha u\nabla v.
+\]
+At a spatial maximum of $|g|$, the term $-\alpha u\nabla v$ contributes at most $\alpha uL$, since $\|\nabla v\|_\infty\le L$. Combining this contribution with the zeroth-order coefficient gives
+\[
+ 1-2\beta u-\alpha v+\alpha u
+ =1-2\beta u+\alpha(u-v)\le1+\alpha C_dL.
+\]
+The Hessian term contributes at most $\alpha C_dL^2$, which proves \eqref{eq:gradientineq}. This calculation uses $\beta>0$ and avoids the density upper bound in the growth coefficient. A smooth approximation of $|g|$ at zero and spatial penalization justify the maximum principle on the whole space; attainment of the supremum is unnecessary.
+
+The reaction term can also be written as $u(1-u)+\alpha u(u-v)$. Estimate \eqref{eq:lipschitzB} gives $|\alpha(u-v)|\le e$. Spatially constant subsolutions and supersolutions then give \eqref{eq:traps} on any interval where this bound holds.
+\end{proof}
+
+Use $\rho$ from \eqref{eq:localconstants} and define
+\begin{equation}\label{eq:entryconstants}
+\begin{gathered}
+ e=\rho/8,\qquad b_-=1-e,\qquad b_+=1+e,\qquad
+ D_-=(b_-/m_0-1)_+,\\
+ T=\max\left\{1,\frac1{b_-}\log\left(1+\frac{2b_-D_-}{e}\right),
+ \frac1{b_+}\log\frac{2b_+}{e}\right\}.
+\end{gathered}
+\end{equation}
+Finally, put
+\begin{equation}\label{eq:Lstar}
+ L_* =\frac{e}{2\alpha C_d}
+       \exp\bigl[-(1+2e)T\bigr].
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:slow}]
+Set $L_{\rm cap}=e/(\alpha C_d)$. As long as $L\le L_{\rm cap}$, \eqref{eq:gradientineq} gives
+\[
+ L(\tau)\le L(0)e^{(1+2e)\tau}\le L_{\rm cap}/2
+ \qquad(0\le\tau\le T).
+\]
+A first-crossing argument therefore gives $L\le L_{\rm cap}$ on the whole interval $[0,T]$.
+
+The lower scalar comparison in \eqref{eq:traps} can be taken as
+\[
+ y(\tau)=\frac{b_-}{1+D_-e^{-b_-\tau}}.
+\]
+It starts at $\min\{m_0,b_-\}$. The definition of $T$ gives
+\[
+ y(T)\ge b_--e/2\ge1-2e.
+\]
+For the upper comparison, take
+\[
+ Y(\tau)=\frac{b_+}{1-D_+e^{-b_+\tau}},\qquad
+ D_+=(1-b_+/M_0)_+<1.
+\]
+It starts at $\max\{M_0,b_+\}$. Since $e^{-b_+T}\le e/(2b_+)$, one has $Y(T)\le b_++e=1+2e$. Consequently,
+\begin{equation}\label{eq:entry}
+ \|u(T/\lambda)-1\|_\infty\le2e=\rho/4.
+\end{equation}
+Proposition~\ref{prop:local} applies at time $T/\lambda$ and supplies the asserted exponential rate thereafter. Boundedness on the remaining finite time interval gives \eqref{eq:rate} after increasing $C$. No small-gradient estimate after the entry time is used.
+
+For bounded Lipschitz initial data, convolve $u_0$ with smooth nonnegative mollifiers. The bounds $m_0,M_0$ and $\|\nabla u_0\|_\infty$ are preserved. The preceding estimates hold with the same constants, and local continuous dependence for bounded solutions passes them to the limit.
+\end{proof}
+
+\begin{corollary}[Fixed profiles at long spatial scales]\label{cor:scaling}
+Let $f$ be positive, bounded and Lipschitz on $\mathbb R^d$, with $\inf f>0$. For each $d,\lambda$ and $0<\alpha<1$, the initial data $u_0(x)=f(kx)$ satisfy \eqref{eq:rate} for all sufficiently small $k>0$.
+\end{corollary}
+\begin{proof}
+The upper and lower bounds are independent of $k$, whereas $\|\nabla u_0\|_\infty=k\|\nabla f\|_\infty$. Apply Theorem~\ref{thm:slow}.
+\end{proof}
+
+\section{Short-period profiles}
+\enlargethispage{2\baselineskip}
+\begin{proof}[Proof of Theorem~\ref{thm:fast}]
+Use normalized spatial averages on the periodic cell, denoted by $\langle\cdot\rangle$. Let
+\[
+ m(t)=\langle u\rangle,\qquad q=u-m,\qquad \mathcal V(t)=\langle q^2\rangle.
+\]
+Periodicity is preserved by uniqueness. Integrating the equation gives
+\begin{equation}\label{eq:mean}
+ m'=\lambda[m-m^2-\mathcal V].
+\end{equation}
+The variance identity is
+\[
+ \frac12\mathcal V'=-\langle|\nabla u|^2\rangle
+ +\frac{\alpha\lambda}{2}\langle u^2(u-v)\rangle
+ +\lambda\langle q u(1-u)\rangle.
+\]
+Since the derivative of $s(1-s)$ is at most $1$ for $s\ge0$,
+\[
+ \langle q u(1-u)\rangle
+ =\langle q[u(1-u)-m(1-m)]\rangle\le\mathcal V.
+\]
+Moreover, $u-v=(I-B)q$, $\langle u-v\rangle=0$, and $0\le I-B\le I$ on periodic $L^2$. Hence
+\[
+ \langle u^2(u-v)\rangle
+ =\langle(u^2-m^2)(I-B)q\rangle\le2M\mathcal V.
+\]
+The periodic Poincar\'e inequality has constant $k^2$. With $\eta=k^2-\lambda(1+\alpha M)>0$, we obtain
+\begin{equation}\label{eq:variance}
+ \mathcal V(t)\le\mathcal V(0)e^{-2\eta t}.
+\end{equation}
+Uniform positive-time H\"older regularity on the fixed periodic cell converts \eqref{eq:variance} to exponential decay of $\|u-m\|_\infty$ by the usual ball estimate.
+
+For completeness, the mean stays away from zero at large times without an additional persistence assumption. Once $\|u-m\|_\infty\le1/4$, every time with $m\le1/4$ satisfies $u\le1/2$ and therefore $m'=\lambda\langle u(1-u)\rangle\ge\lambda m/2$. Thus $m$ reaches $1/4$ in finite time if it starts below this value, and cannot cross that value downwards thereafter. Consequently, $m\ge1/4$ eventually.
+
+The reciprocal mean $r=m^{-1}-1$ satisfies the exact scalar equation
+\begin{equation}\label{eq:reciprocalmean}
+ r'=-\lambda r+\lambda\mathcal V/m^2.
+\end{equation}
+The forcing decays exponentially by \eqref{eq:variance}, so $m\to1$ exponentially. Hence $u\to1$ uniformly, and at a finite time $\|u-1\|_\infty\le\rho$. Proposition~\ref{prop:local} gives the rate in \eqref{eq:rate}. The signal bound follows from $v-1=B(u-1)$.
+\end{proof}
+
+\begin{remark}
+The two theorems settle the small- and large-dilation regimes of each fixed positive periodic profile throughout $0<\alpha<1$. The unclassified dilation parameters lie in a bounded interval. General multiscale data require additional control of nonlinear transfer between spatial scales.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{SS2017} R.~B. Salako and W. Shen, \emph{Global existence and asymptotic behavior of classical solutions to a parabolic--elliptic chemotaxis system with logistic source on $\mathbb R^N$}, J. Differential Equations \textbf{262} (2017), 5635--5690. doi:10.1016/j.jde.2017.02.011.
+\bibitem{SS2023} R.~B. Salako and W. Shen, \emph{Corrigendum: Global existence and asymptotic behavior of classical solutions to a parabolic--elliptic chemotaxis system with logistic source on $\mathbb R^N$}, J. Differential Equations \textbf{376} (2023), 773--775. doi:10.1016/j.jde.2023.09.017.
+\end{thebibliography}
+\end{document}
