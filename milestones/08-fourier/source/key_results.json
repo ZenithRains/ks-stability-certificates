@@ -1,0 +1,27 @@
+{
+  "parameters": {
+    "alpha": "9/10",
+    "lambda": "100"
+  },
+  "universal_quadratic_obstruction": {
+    "initial_density": "7/10 + (133/200)*cos(2*x)",
+    "density_min": "7/200",
+    "density_max": "273/200",
+    "mean_derivative": "-889/800",
+    "fundamental_cosine_derivative": "532/125",
+    "second_harmonic_cosine_derivative": "194579/20000",
+    "coefficient_of_weight_at_zero": "2667/8000",
+    "coefficient_of_weight_at_plus_minus_two": "17689/12500",
+    "H": "488/425",
+    "G": "11/50",
+    "amplitude_second_derivative": "-1319734927/2125000",
+    "amplitude_second_derivative_float": -621.0517303529411,
+    "second_harmonic_feedback_contribution": "-1578619427/2125000",
+    "remaining_contribution_to_amplitude_second_derivative": "30457/250"
+  },
+  "positive_potential_part_obstruction": {
+    "initial_density": "99/100 + (1/50)*cos(x)",
+    "initial_potential": "99/100 + (1/100)*cos(x)",
+    "potential_derivative_at_zero": "4251/10000"
+  }
+}
