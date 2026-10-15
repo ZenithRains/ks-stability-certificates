@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "independent_local_worker_processes": 2,
+  "language_model_subagents": 0,
+  "results": [
+    {
+      "task": "moment identities",
+      "exact_fourier_cases": 27,
+      "minimum_exact_gap": "11337811549/386169056000",
+      "symbolic_identity": "PASS"
+    },
+    {
+      "task": "smoothing and corrector",
+      "corrector": "PASS",
+      "spectral_factorization": "PASS",
+      "bielecki_cases": 12,
+      "bessel_diagnostic_max_error": "8.7581154e-47",
+      "note": "Quadrature is diagnostic; the manuscript proves the representation by an absolutely convergent operator series."
+    }
+  ]
+}

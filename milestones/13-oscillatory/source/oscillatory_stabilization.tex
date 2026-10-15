@@ -1,0 +1,355 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Stability under oscillatory perturbations for a logistic Keller--Segel system},pdfauthor={Ruiyi Zhang}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\title[Oscillatory perturbations in Keller--Segel]{Stability under oscillatory perturbations for a logistic Keller--Segel system}
+\author[R. Zhang]{Ruiyi Zhang}
+\date{October 15, 2026}
+\subjclass[2020]{35B40,35K55,35Q92}
+\keywords{Keller--Segel system, logistic source, bounded primitive, spatial oscillation, exponential stabilization}
+\begin{document}
+\begin{abstract}
+We study bounded classical solutions of a logistic parabolic--elliptic Keller--Segel system on the whole space with normalized chemotactic coefficient $0<\alpha<1$. We prove stability under bounded-amplitude perturbations that can be represented as the sum of a small bounded function and the divergence of a small bounded vector field. The perturbations may have large pointwise amplitude and large spatial derivatives. A separate entry estimate requires only the $L^\infty$ closeness of the signal to equilibrium, under a fixed upper bound for the density. The proof combines a short-time heat estimate with finite-time continuous dependence and an explicit local stability neighborhood. Consequently, rapidly oscillating nonnegative densities with a slowly varying background stabilize, even when the initial density vanishes at some points and is not periodic. We also prove an amplitude-independent periodic criterion, including the sufficient condition $k^2\ge\alpha^2\lambda/4$ for coordinate period $2\pi/k$. These are sufficient spatial conditions on the data.
+\end{abstract}
+\maketitle
+
+\section{Preliminaries}
+\subsection{Notation and conventions}
+Let $d\ge1$, $\lambda>0$, $0<\alpha<1$, and $\beta=1-\alpha$. Consider
+\begin{equation}\label{eq:pde}
+ u_t=\Delta u-\alpha\lambda\nabla\cdot(u\nabla v)+\lambda u(1-u),
+ \qquad v=Bu,\qquad B=(I-\Delta)^{-1}
+\end{equation}
+on $\mathbb R^d$. For the system $n_t=\Delta n-\chi\nabla\cdot(n\nabla c)+\lambda n-\mu n^2$, $-\Delta c+c=n$, the normalization is $u=\mu n/\lambda$, $v=\mu c/\lambda$, and $\alpha=\chi/\mu$. We use the global bounded nonnegative classical solutions associated with nonnegative data in $BUC(\mathbb R^d)$, the space of bounded uniformly continuous functions. This solution framework is available under $\alpha<1$; see \cite{SS2017,SS2023}. All estimates below are proved for these solutions. The initial densities in the oscillatory-perturbation theorem may have zeros.
+
+Unlabelled norms are over $\mathbb R^d$. Vector norms are Euclidean and matrix norms are operator norms. Put
+\[
+ c_d=\frac{\Gamma((d+1)/2)}{\Gamma(d/2)},\qquad C_d=\sqrt\pi\,c_d.
+\]
+The Bessel kernel and heat kernel give
+\begin{equation}\label{eq:kernel}
+ Bf=K*f,\quad K=\int_0^\infty e^{-s}(4\pi s)^{-d/2}e^{-|\cdot|^2/(4s)}\,ds,
+ \quad K\ge0,\quad \int K=1,
+\end{equation}
+\begin{equation}\label{eq:heatbounds}
+ \|\nabla K\|_1\le C_d,\qquad
+ \|e^{t\Delta}\nabla\cdot F\|_\infty\le c_dt^{-1/2}\|F\|_\infty.
+\end{equation}
+The expanded density equation is
+\begin{equation}\label{eq:expanded}
+ u_t=\Delta u-\alpha\lambda\nabla v\cdot\nabla u
+       +\lambda u[1-\beta u-\alpha v].
+\end{equation}
+Consequently, $0\le u\le M$ whenever $\|u_0\|_\infty\le M$ and $M\ge\beta^{-1}$. These bounds also hold for $v$.
+
+\subsection{Main conclusions}
+We say that a solution stabilizes if there are $C>0$ and $\omega>0$ such that
+\begin{equation}\label{eq:stabilizes}
+ \|u(t)-1\|_\infty+\|Bu(t)-1\|_{W^{1,\infty}}\le Ce^{-\omega t}.
+\end{equation}
+The rate after entry into the local stability neighborhood can be chosen as $\omega=\lambda\beta/2$.
+
+\begin{theorem}[Perturbations with a small bounded primitive]\label{thm:basin}
+Let $U$ be a bounded nonnegative solution of \eqref{eq:pde} that stabilizes, and fix $M\ge\max\{\|U(0)\|_\infty,\beta^{-1}\}$. For some $\eta_*>0$, each nonnegative bounded uniformly continuous initial density $u_0$ with $\|u_0\|_\infty\le M$ stabilizes under the condition
+\begin{equation}\label{eq:primitive}
+ u_0-U(0)=r_0+\nabla\cdot F_0\quad\hbox{in distributions},
+ \qquad \|r_0\|_\infty+\|F_0\|_\infty\le\eta_*.
+\end{equation}
+Here $r_0\in L^\infty(\mathbb R^d)$ and $F_0\in L^\infty(\mathbb R^d;\mathbb R^d)$. The constant $\eta_*$ is specified in \eqref{eq:eta}. It depends on a finite entry time of $U$ and on $d,\lambda,\alpha,M$. It is independent of spatial derivatives and the initial infimum of $u_0$.
+\end{theorem}
+
+\begin{theorem}[Modulated fine oscillations]\label{thm:modulated}
+Let $f\in W^{1,\infty}(\mathbb R^d)$ be nonnegative, and suppose its solution stabilizes. Let $g$ be a smooth real-valued $2\pi$-periodic function on $\mathbb R^d$ with mean zero and $g\ge-1$. Then
+\begin{equation}\label{eq:modulated}
+ u_{0,k}(x)=f(x)[1+g(kx)]
+\end{equation}
+stabilizes for every sufficiently large $k$. The function $f$ need not be periodic. The initial data \eqref{eq:modulated} may have zeros. For fixed $f,g$, the permitted frequencies are obtained explicitly from Theorem~\ref{thm:basin} and a bounded periodic vector field $\Psi$ with $\nabla_y\cdot\Psi=g$.
+\end{theorem}
+
+\enlargethispage{2\baselineskip}
+\begin{theorem}[A periodic entropy criterion]\label{thm:periodic}
+Let $u_0\ge0$ be a nonzero bounded continuous function, periodic with coordinate period $2\pi/k$. Set
+\begin{equation}\label{eq:ck}
+ c(k)=\begin{cases}1/2,&0<k\le1,\\ k/(1+k^2),&k\ge1.\end{cases}
+\end{equation}
+If $\alpha^2\lambda c(k)^2<4$, then its solution stabilizes. In particular, either of
+\begin{equation}\label{eq:period-simple}
+ k^2\ge\frac{\alpha^2\lambda}{4},\qquad \alpha^2\lambda<16
+\end{equation}
+is sufficient; the second condition imposes no restriction on the period. No amplitude bound enters these coefficient conditions. Boundedness of each solution is retained.
+\end{theorem}
+
+\section{A local stability neighborhood}
+For completeness, we record the local estimate used in all three theorems. The constants in this section are in the original time $t$.
+\begin{lemma}\label{lem:local}
+There is an explicit $\rho>0$, depending only on $d,\lambda,\alpha$, such that $\|u(t_0)-1\|_\infty\le\rho$ implies
+\begin{equation}\label{eq:localrate}
+ \|u(t)-1\|_\infty\le 2C_0\|u(t_0)-1\|_\infty e^{-\lambda\beta(t-t_0)/2}
+ \qquad(t\ge t_0),
+\end{equation}
+where $C_0$ is defined below. The signal satisfies the same rate in $W^{1,\infty}$.
+\end{lemma}
+\begin{proof}
+Write $q=u-1$. Its equation is
+\[
+ q_t=(\Delta-\lambda\beta-\alpha\lambda B)q
+       -\lambda q^2-\alpha\lambda\nabla\cdot(q\nabla Bq).
+\]
+For $\theta\ge0$, expansion of $B^n$ through the heat representation yields
+\begin{equation}\label{eq:bessel}
+ e^{-\theta B}=I-\int_0^\infty e^{-s}\sqrt{\theta/s}\,
+ J_1(2\sqrt{\theta s})e^{s\Delta}\,ds.
+\end{equation}
+Indeed, $B^n=\int_0^\infty e^{-s}s^{n-1}e^{s\Delta}\,ds/(n-1)!$ for $n\ge1$, and the integrated absolute series has sum $e^\theta-1$. The series for $J_1$ gives \eqref{eq:bessel}; its integral representation gives $|J_1(x)|\le1$ on the real line. Thus $\|e^{-\theta B}\|_{\infty\to\infty}\le1+\sqrt{\pi\theta}$.
+
+Let $S(t)=e^{t(\Delta-\lambda\beta-\alpha\lambda B)}$. Commutation and \eqref{eq:heatbounds} imply
+\[
+ \begin{gathered}
+ \|S(t)\|_{\infty\to\infty}\le e^{-\lambda\beta t}(1+a\sqrt t),\\
+ \|S(t)\nabla\cdot F\|_\infty\le c_dt^{-1/2}e^{-\lambda\beta t}(1+a\sqrt t)\|F\|_\infty.
+ \end{gathered}
+\]
+where $a=\sqrt{\pi\alpha\lambda}$. Set
+\begin{equation}\label{eq:rho}
+\begin{gathered}
+ \omega=\lambda\beta/2,\quad b=\alpha c_dC_d,\quad
+ C_0=1+\sqrt{\pi\alpha/\beta},\\
+ K_0=\lambda\left[\frac{1+ab}{\omega}
+       +\frac{a\sqrt\pi}{2\omega^{3/2}}+\frac{b\sqrt\pi}{\sqrt\omega}\right],
+ \qquad \rho=\min\{1/8,(8C_0K_0)^{-1}\}.
+\end{gathered}
+\end{equation}
+After shifting $t_0$ to zero, Duhamel's formula and $\|\nabla Bq\|_\infty\le C_d\|q\|_\infty$ give
+\[
+ Y_T\le C_0\|q(0)\|_\infty+K_0Y_T^2,
+ \qquad Y_T=\sup_{0\le t\le T}e^{\omega t}\|q(t)\|_\infty.
+\]
+The expression for $K_0$ is the integral of $\lambda e^{-\omega t}(1+a\sqrt t)(1+bt^{-1/2})$. At a first value $Y_T=2C_0\|q(0)\|_\infty$, the right-hand side is at most $3C_0\|q(0)\|_\infty/2$. Continuity excludes this value. This proves \eqref{eq:localrate}. Convolution with $K$ and $\nabla K$ proves the signal estimate.
+\end{proof}
+
+\section{Short-time smoothing and stability of the basin}
+\begin{proposition}[Entry from a small signal deviation]\label{prop:signalentry}
+Suppose $0\le u(t_0)\le M$ with $M\ge\beta^{-1}$, and let $\rho$ be as in \eqref{eq:rho}. Put
+\begin{equation}\label{eq:signalconstants}
+ D_{\mathrm{sig}}=1+d+2\alpha\lambda c_dC_dM^2+\lambda M(1+M),\qquad
+ \varepsilon_* =\min\{1,(\rho/(2D_{\mathrm{sig}}))^3\}.
+\end{equation}
+If $\varepsilon=\|v(t_0)-1\|_\infty\le\varepsilon_*$, then the solution stabilizes. For $\varepsilon>0$, it enters the local stability neighborhood by time $t_0+\varepsilon^{2/3}$, with density deviation at most $\rho/2$.
+\end{proposition}
+\begin{proof}
+The upper bound $M$ is preserved by scalar comparison. Set $z_0=v(t_0)-1$. In distributions, $u(t_0)-1=(I-\Delta)z_0$. The Gaussian identity gives
+\[
+ \|\Delta e^{s\Delta}\|_{\infty\to\infty}\le d/s,
+ \qquad \|e^{s\Delta}(u(t_0)-1)\|_\infty\le(1+d/s)\varepsilon.
+\]
+For the first inequality, use $\Delta G_s=(|x|^2/(4s^2)-d/(2s))G_s$ and $\int |x|^2G_s=2ds$. The mild formula and \eqref{eq:heatbounds} imply
+\begin{equation}\label{eq:signalentry}
+ \|u(t_0+s)-1\|_\infty\le(1+d/s)\varepsilon
+       +2\alpha\lambda c_dC_dM^2\sqrt s+\lambda M(1+M)s.
+\end{equation}
+If $0<\varepsilon\le1$, choose $s=\varepsilon^{2/3}$. The right-hand side is at most $D_{\mathrm{sig}}\varepsilon^{1/3}\le\rho/2$. Lemma~\ref{lem:local} applies. If $\varepsilon=0$, the elliptic equation gives $u(t_0)=1$ directly.
+\end{proof}
+
+\begin{corollary}\label{cor:recurrence}
+For a fixed bounded trajectory of \eqref{eq:pde},
+\[
+ \liminf_{t\to\infty}\|v(t)-1\|_\infty=0
+\]
+implies uniform exponential stabilization of the density and signal. Thus recurrence of the signal arbitrarily close to equilibrium is sufficient. The reverse implication follows from stabilization.
+\end{corollary}
+\begin{proof}
+Use a common upper bound $M\ge\beta^{-1}$ and the fixed threshold in Proposition~\ref{prop:signalentry}. The liminf condition supplies a time at which that threshold is met. The proposition gives convergence and a rate.
+\end{proof}
+
+\begin{lemma}[Initial-layer estimate]\label{lem:layer}
+Suppose $u,U$ are solutions with $0\le u,U\le M$, and \eqref{eq:primitive} holds with bound $\eta$. Put
+\begin{equation}\label{eq:AB}
+ A=4\alpha\lambda c_dC_dM^2,\qquad B_0=2\lambda M(1+M).
+\end{equation}
+Then for every $s>0$,
+\begin{equation}\label{eq:layer}
+ \|u(s)-U(s)\|_\infty
+ \le \eta+c_d\eta s^{-1/2}+A\sqrt s+B_0s.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The heat evolution of the initial difference is bounded by $\eta+c_d\eta s^{-1/2}$. For either solution, $\|u\nabla Bu\|_\infty\le C_dM^2$ and $\|u(1-u)\|_\infty\le M(1+M)$. Apply the mild formula to both solutions and use \eqref{eq:heatbounds}. The integral of $(s-r)^{-1/2}$ is $2\sqrt s$. This gives precisely \eqref{eq:AB}--\eqref{eq:layer}. The distributional representation in \eqref{eq:primitive} is legitimate after applying the heat semigroup.
+\end{proof}
+
+\begin{lemma}[Finite-time continuous dependence]\label{lem:dependence}
+For two solutions bounded by $M$, let
+\begin{equation}\label{eq:Omega}
+ a_1=2\alpha\lambda c_dC_dM,\qquad b_1=\lambda(1+2M),\qquad
+ \Omega=\max\{4b_1,16\pi a_1^2\}.
+\end{equation}
+For $t\ge s\ge0$,
+\begin{equation}\label{eq:dependence}
+ \|u(t)-U(t)\|_\infty\le2e^{\Omega(t-s)}\|u(s)-U(s)\|_\infty.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Writing $Z(t)=\|u(t)-U(t)\|_\infty$, the identities for the flux difference give
+\[
+ \|u\nabla Bu-U\nabla BU\|_\infty\le2C_dMZ,
+ \qquad \|u(1-u)-U(1-U)\|_\infty\le(1+2M)Z.
+\]
+Thus $Z(t)\le Z(s)+\int_s^t[b_1+a_1(t-r)^{-1/2}]Z(r)\,dr$. Multiply by $e^{-\Omega(t-s)}$ and take the supremum up to any finite terminal time. The integral coefficient is at most
+\[
+ b_1/\Omega+a_1\sqrt\pi/\sqrt\Omega\le1/2.
+\]
+Absorbing it proves \eqref{eq:dependence}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:basin}]
+Choose $T>0$ such that $\|U(T)-1\|_\infty\le\rho/4$, with $\rho$ from \eqref{eq:rho}. Let $A,B_0,\Omega$ be as above and set
+\begin{equation}\label{eq:eta}
+ D=1+c_d+A+B_0,\qquad
+ \eta_* =\min\left\{1,\frac T2,
+       \left(\frac{\rho e^{-\Omega T}}{8D}\right)^2\right\}>0.
+\end{equation}
+Apply Lemma~\ref{lem:layer} at $s=\eta_*$. Since the bound in \eqref{eq:primitive} is at most $\eta_*$ and $\eta_*\le1$, it gives $\|u(s)-U(s)\|_\infty\le D\sqrt{\eta_*}$. Lemma~\ref{lem:dependence} then yields
+\[
+ \|u(T)-U(T)\|_\infty\le2De^{\Omega T}\sqrt{\eta_*}\le\rho/4.
+\]
+Hence $\|u(T)-1\|_\infty\le\rho/2$. Lemma~\ref{lem:local} applies. Increasing the prefactor over the remaining finite initial interval proves \eqref{eq:stabilizes} with rate $\lambda\beta/2$. The argument never uses an initial lower bound for $u_0$.
+\end{proof}
+
+\section{Nonperiodic backgrounds and fine oscillations}
+\begin{proof}[Proof of Theorem~\ref{thm:modulated}]
+On the cell torus, solve $\Delta_y\psi=g$ with mean zero and put $\Psi=\nabla_y\psi$. Smoothness and zero mean of $g$ give a smooth bounded periodic $\Psi$ satisfying $\nabla_y\cdot\Psi=g$. In distributions on $\mathbb R^d$,
+\begin{equation}\label{eq:corrector}
+ f(x)g(kx)=\nabla_x\cdot\left[\frac1k f(x)\Psi(kx)\right]
+           -\frac1k\nabla f(x)\cdot\Psi(kx).
+\end{equation}
+Consequently, \eqref{eq:primitive} holds with
+\[
+ \eta\le\frac{\|\Psi\|_\infty}{k}
+          (\|f\|_\infty+\|\nabla f\|_\infty).
+\]
+The initial densities are nonnegative because $1+g\ge0$, and they share a finite upper bound independent of $k$. Apply Theorem~\ref{thm:basin} using the solution from $f$ as reference. This proves the claim whenever the last displayed upper bound is at most $\eta_*$.
+\end{proof}
+
+Here is a concrete nonconstant class of reference densities. We include the finite-time argument to specify its relation to Theorem~\ref{thm:modulated}.
+\begin{proposition}[Slow reference profiles]\label{prop:slow}
+For every $m_0>0$, there is $L_*=L_*(d,\lambda,\alpha,m_0)>0$ such that every bounded Lipschitz $f\ge m_0$ with $\|\nabla f\|_\infty\le L_*$ stabilizes. The threshold is independent of the finite upper bound of $f$.
+\end{proposition}
+\begin{proof}
+Use reaction time $\tau=\lambda t$. The kernel first moment equals $C_d$ and gives
+\[
+ \begin{gathered}
+ \|u-Bu\|_\infty\le C_d\|\nabla u\|_\infty,\qquad
+ \|\nabla Bu\|_\infty\le\|\nabla u\|_\infty,\\
+ \|D^2Bu\|_\infty\le C_d\|\nabla u\|_\infty.
+ \end{gathered}
+\]
+Differentiating the expanded equation and using the maximum principle for $|\nabla u|$ gives
+\begin{equation}\label{eq:L}
+ D^+L\le L+2\alpha C_dL^2,\qquad L=\|\nabla u\|_\infty.
+\end{equation}
+Indeed, the term $-\alpha u\nabla v$ contributes at most $\alpha uL$, and its combination with the zeroth-order coefficient is
+\[
+ 1-2\beta u-\alpha v+\alpha u
+ =1-2\beta u+\alpha(u-v)\le1+\alpha C_dL.
+\]
+The Hessian term contributes another $\alpha C_dL^2$. Spatial penalization and smooth approximation justify the supremum estimate and its extension to Lipschitz data.
+
+Set $e=\rho/8$, $b_\pm=1\pm e$, $D_-=(b_-/m_0-1)_+$, and
+\[
+ \begin{gathered}
+ T_r=\max\left\{1,b_-^{-1}\log(1+2b_-D_-/e),
+                   b_+^{-1}\log(2b_+/e)\right\},\\
+ L_* =\frac{e}{2\alpha C_d}e^{-(1+2e)T_r}.
+ \end{gathered}
+\]
+A first-crossing argument in \eqref{eq:L} ensures $\alpha C_dL\le e$ up to $T_r$. On that interval, \eqref{eq:expanded} is trapped by $y'=y(1-e-y)$ and $Y'=Y(1+e-Y)$. Their explicit solutions imply $1-2e\le u(T_r/\lambda)\le1+2e$. For the upper bound, every finite initial upper value is bounded at positive times by $b_+/(1-e^{-b_+\tau})$. Thus $\|u(T_r/\lambda)-1\|_\infty\le\rho/4$, independently of that upper value. Lemma~\ref{lem:local} proves stabilization.
+\end{proof}
+
+\begin{corollary}\label{cor:example}
+Fix $C>0$ and $0<\alpha<1$. In every dimension, for all sufficiently small $\varepsilon>0$ and then all sufficiently large $k$, the data
+\[
+ u_0(x)=C[2+\tanh(\varepsilon x_1)][1+\sin(kx_1)]
+\]
+stabilize. These data have zeros, are not periodic, have amplitude up to $6C$, and have unbounded spatial Lipschitz seminorm as $k\to\infty$.
+\end{corollary}
+\begin{proof}
+The reference $f=C[2+\tanh(\varepsilon x_1)]$ satisfies $f\ge C$ and $\|\nabla f\|_\infty\le C\varepsilon$. Apply Proposition~\ref{prop:slow}, then Theorem~\ref{thm:modulated} with $g(y)=\sin y_1$ and $\Psi(y)=(-\cos y_1,0,\ldots,0)$. Formula \eqref{eq:corrector} bounds the perturbation size by $(3C+C\varepsilon)/k$.
+\end{proof}
+
+\section{Periodic entropy dissipation without an amplitude restriction}
+\begin{proof}[Proof of Theorem~\ref{thm:periodic}]
+Uniqueness preserves periodicity. Use normalized cell averages, written $\langle\cdot\rangle$. A nonzero nonnegative solution is strictly positive at every positive time; compactness of the cell gives a positive minimum at each such time. Fix one initial positive time for the entropy calculation.
+
+Put $q=u-1$, $z=v-1=Bq$, and
+\[
+ E=\langle u-1-\log u\rangle,\qquad
+ I=\langle|\nabla\log u|^2\rangle,\qquad Q=\langle q^2\rangle.
+\]
+Testing the density equation yields the exact identity
+\begin{equation}\label{eq:reverse}
+ E'=-I-\lambda Q+\alpha\lambda\langle\nabla\log u\cdot\nabla z\rangle.
+\end{equation}
+Every nonzero frequency has squared length at least $k^2$. The multiplier $\nabla B$ therefore satisfies
+\begin{equation}\label{eq:spectral}
+ \|\nabla z\|_2\le c(k)\|q-\langle q\rangle\|_2\le c(k)\sqrt Q,
+\end{equation}
+where \eqref{eq:ck} follows by maximizing $\sqrt s/(1+s)$ for $s\ge k^2$. Cauchy--Schwarz and $2ab\le a^2+b^2$ give
+\begin{equation}\label{eq:period-decay}
+ E'\le-\left(1-\frac{\alpha\sqrt\lambda\,c(k)}2\right)(I+\lambda Q).
+\end{equation}
+The coefficient is positive by assumption. Since $E\ge0$, $\int_{t_0}^\infty Q(t)\,dt<\infty$. Positive-time parabolic regularity gives uniform time continuity of $Q$ and a uniform spatial H\"older modulus on the fixed cell. Thus $Q(t)\to0$ and then $\|u(t)-1\|_\infty\to0$. To justify the first conclusion, any sequence with $Q\ge\delta>0$ would supply disjoint time intervals with a fixed positive contribution to its integral. The spatial conclusion follows by the corresponding H\"older-ball argument. The solution enters the neighborhood of Lemma~\ref{lem:local} in finite time, which gives the claimed exponential rate.
+
+For every $k>0$, $c(k)<1/k$. Hence $k^2\ge\alpha^2\lambda/4$ implies $\alpha\sqrt\lambda c(k)<2$, including equality in this sufficient frequency condition. Also $c(k)\le1/2$, so $\alpha^2\lambda<16$ implies the criterion for every period.
+\end{proof}
+
+\clearpage
+\section{A moment inequality retaining nonlinear variance dissipation}
+The following independent estimate records information lost by a bound involving only $\|u\|_\infty$. It is useful even when the entropy criterion above does not apply.
+\begin{proposition}\label{prop:moment}
+On a periodic cell, set
+\[
+ \begin{gathered}
+ m=\langle u\rangle>0,\qquad V=\langle(u-m)^2\rangle,\\
+ S=\langle(u-m)B(u-m)\rangle\ge0,\qquad D=\langle|\nabla u|^2\rangle.
+ \end{gathered}
+\]
+Then
+\begin{equation}\label{eq:moment}
+\begin{aligned}
+ \frac12V'\le{}&-D+\lambda[1-(1-\alpha)m]V
+ -\frac{\lambda(1-\alpha/2)}m V^2\\
+ &-\alpha\lambda mS-\frac{\alpha\lambda}{2m}S^2.
+\end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $M_j=\langle u^j\rangle$. The variance identity reads
+\[
+ \frac12V'=-D+\lambda\left[V+mM_2-(1-\alpha/2)M_3
+                                  -\frac\alpha2\langle u^2v\rangle\right].
+\]
+Cauchy--Schwarz gives $M_3\ge M_2^2/m$ and
+\[
+ \langle u^2v\rangle\ge\frac{\langle uv\rangle^2}{\langle v\rangle}
+  =\frac{(m^2+S)^2}{m}.
+\]
+Substitute $M_2=m^2+V$ and expand to obtain \eqref{eq:moment}. Both discarded terms are nonnegative weighted variances.
+\end{proof}
+
+\begin{remark}
+Theorems~\ref{thm:basin} and \ref{thm:modulated} use a small bounded-primitive size with a fixed upper bound. This permits large pointwise oscillations at sufficiently fine scales. Theorem~\ref{thm:periodic} imposes a spectral restriction. Corollary~\ref{cor:recurrence} isolates the additional statement needed for arbitrary bounded trajectories: recurrence of the signal close to the homogeneous equilibrium. That recurrence statement remains a separate problem.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{SS2017} R.~B. Salako and W. Shen, \emph{Global existence and asymptotic behavior of classical solutions to a parabolic--elliptic chemotaxis system with logistic source on $\mathbb R^N$}, J. Differential Equations \textbf{262} (2017), 5635--5690. doi:10.1016/j.jde.2017.02.011.
+\bibitem{SS2023} R.~B. Salako and W. Shen, \emph{Corrigendum: Global existence and asymptotic behavior of classical solutions to a parabolic--elliptic chemotaxis system with logistic source on $\mathbb R^N$}, J. Differential Equations \textbf{376} (2023), 773--775. doi:10.1016/j.jde.2023.09.017.
+\end{thebibliography}
+\end{document}
