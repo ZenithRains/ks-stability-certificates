@@ -1,0 +1,41 @@
+{
+  "reviewer": "Codex AI subagent; direct midpoint active-set Fraction scan independent of root event sweep",
+  "status": "exact global-mass-normalized fixed-rectangle upper bound independently passed",
+  "artifact_SHA256": "aa1853093b2706d94ebccc99948d495073ec25d28a77af79914c315559d1e1c7",
+  "alpha": "1827/2000",
+  "rectangle": {
+    "a": "5302897779/10000000000",
+    "V": "5222386061/5000000000",
+    "M": "2980232883/500000000"
+  },
+  "terms": 313,
+  "dual_W_mass": "1",
+  "all_states_have_positive_W": true,
+  "all_affine_and_step_one_sided_limits_checked": true,
+  "density_intervals": 284,
+  "signal_intervals": 29,
+  "potential_kernel_checked": true,
+  "largest_kernel": [
+    "A",
+    [
+      "5302897779/10000000000",
+      "right"
+    ]
+  ],
+  "largest_kernel_decimal_diagnostic": 0.00019677291180398605,
+  "delta_upper": "49193227951/250000000000000",
+  "delta_upper_decimal_diagnostic": 0.000196772911804,
+  "strict_positive_margin_excluded": false,
+  "rounding_gap_nonnegative": true,
+  "rounding_gap_less_than_1e_minus_15": true,
+  "normalization": "integral curvature + integral modified multiplier derivative + c = 1",
+  "scope": "Universal upper bound for this fixed rectangle; no alpha-endpoint or PDE-instability claim",
+  "external_PDE_review": "pending",
+  "canonical_artifacts_SHA256": {
+    "research/continuum-20261015/dual/alpha-09135.json": "aa1853093b2706d94ebccc99948d495073ec25d28a77af79914c315559d1e1c7",
+    "verification/continuum-20261015/dual/alpha-09135-receipt.json": "ad13b2f2b2595c6cca4ce167218c66ea5dd1af5efcbf776fa982e4b4b99a86cf",
+    "verification/continuum-20261015/dual/replay_mass_dual.py": "f5c35bd5fc58ff6d3229a4c495d67f0a5e89628218fdaf4b1a3359d68756264f",
+    "verification/continuum-20261015/reviews/independent_kernel_dual.py": "4f0301573383a4fd52251095923fe230425ff83d8e06c40d6c69870a8e7a62c7"
+  },
+  "source_review": "research-replayers-independent-review.json"
+}

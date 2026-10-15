@@ -1,0 +1,13 @@
+{
+  "contract_id": "ks-joint-entropy-piecewise-1d-v1",
+  "alpha": "73/80",
+  "normalization": "N=integral hsecond + integral (Gprime-c*alpha*r) + c",
+  "global_mass": "5000000000000016006290791/156094776349675000000000",
+  "normalized_joint_margin": "135117/2500000000",
+  "joint_margin": "675585000000002162721992807547/390236940874187500000000000000000",
+  "representation": "19 density and 14 signal intervals, degree4 polynomial curvatures",
+  "construction": "Positive Bernstein curvature LP with global mass1; exact counterexample feedback; secondary total-variation selection; exact rational rescaling to mean one-sided density curvature1",
+  "status": "fixed witness algebra certified; same endpoint",
+  "coefficients_sha256": "bdb8997b7edd3969e3d922368d1da233eb155e9ed7f255153fa89ae2830ae496",
+  "normalization_conversion": "Multiply the global-mass1 h, G, c and delta by beta=2/(hsecond(1-)+hsecond(1+)). Then Ncanonical=beta and deltacanonical/Ncanonical equals normalized_joint_margin exactly."
+}

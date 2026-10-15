@@ -1,0 +1,24 @@
+{
+  "status": "exact-continuous-margin-upper-bound",
+  "alpha": "183/200",
+  "a": "5187367273/10000000000",
+  "V": "5223537581/5000000000",
+  "M": "30903287963/5000000000",
+  "normalization": "integral h_second + integral modified_G_derivative + c = 1",
+  "states": 210,
+  "dual_D_mass": "1",
+  "density_intervals": 196,
+  "signal_intervals": 24,
+  "all_one_sided_kernel_bounds": "passed",
+  "largest_kernel_family": "density",
+  "largest_kernel_location": [
+    "5187367273/10000000000",
+    "right"
+  ],
+  "delta_upper": "4927/200000000000000",
+  "delta_upper_decimal": 2.4635e-11,
+  "strict_positive_margin_excluded": false,
+  "scope": "this fixed comparison rectangle and normalized continuous convex entropy family",
+  "external_PDE_review": "pending",
+  "artifact_sha256": "edb447a6653d9ec6f8ebc1fcdf70c59b989e076cbbaa9785107899a0e4c4ede1"
+}

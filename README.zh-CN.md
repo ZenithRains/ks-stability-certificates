@@ -62,6 +62,8 @@ $$
 
 [全局障碍](theory/continuum-global-obstacles.md)给出每个可行熵都满足的显式负幂下界，以及每条低信号纤维上的伴随约束。[接触分析](theory/continuum-contact-equations.md)推导两条包络、单调选择条件、活跃分支 ODE、真实的局部 Puiseux 接触分支和精确线性尾条件。下一步解析构造由全局接触分支的拼接确定。
 
+[连续函数优化的精确界](theory/continuum-margin-bounds.md)在已建立的 `alpha=0.9125` 矩形上给出 `0.0000595277 <= P_reg <= 0.000346185406203`。本轮选定的 `alpha=0.915` 矩形上，归一化余量上界为 `2.4635e-11`。完整有理数覆盖和独立曲率核扫描认证这些界。系数纪录为 `73/80`；对可用比较矩形的联合优化决定更广泛的方法极限。
+
 ### 一维正势能轨道
 
 [正势能证明](theory/positive-potential-091.md)达到 $\alpha\le91/100$，即 $\mu\ge100\chi/91$。它在密度熵中加入 $\gamma\int(u-1)B(u-1)/2$，并使用一维恒等式 $\int u(v')^2=\int v(v')^2$。新的三次反应项在[正势能合同](docs/contract-potential-1d.md)下闭合联合熵证书；[AI 解析审查](docs/reviews/positive-potential-20261015.md)证明全空间局部化及较小参数延拓。
