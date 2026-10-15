@@ -1,0 +1,324 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={A trace estimate for Keller--Segel stabilization in dimensions at most four},pdfauthor={Ruiyi Zhang}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[A trace estimate for Keller--Segel stabilization]{Keller--Segel stabilization in dimensions at most four by a trace estimate and an elliptic multiplier}
+\author[R. Zhang]{Ruiyi Zhang}
+\date{October 14, 2026}
+\subjclass[2020]{35B40,35K55,35Q92,92C17}
+\keywords{Keller--Segel system, logistic damping, elliptic multiplier, exponential stabilization, Hessian trace, rational certificate}
+\begin{document}
+\begin{abstract}
+We prove uniform exponential stabilization for a logistic parabolic--elliptic Keller--Segel system in dimensions $1\le d\le4$ when $\mu\ge5\chi/4$. We consider global bounded classical solutions on $\mathbb R^d$. Initial densities are bounded, uniformly continuous, and bounded away from zero. A Hessian trace inequality yields a signal square decomposition with coefficient $(2+\sqrt5)/5$. Scalar comparisons place the normalized density and signal in a fixed rectangle. A convex density entropy and an increasing elliptic multiplier then give exponential dissipation with weights centered at arbitrary spatial points. All polynomial inequalities used in this argument have finite exact rational certificates. The coefficient condition holds for every positive logistic growth rate.
+\end{abstract}
+\maketitle
+
+\section{Preliminaries}
+\subsection{Notation and conventions}
+Let $d\ge1$ and $\lambda,\mu,\chi>0$. We consider
+\begin{equation}\label{eq:original}
+\begin{cases}
+ n_t=\Delta n-\chi\nabla\cdot(n\nabla c)+\lambda n-\mu n^2,
+ &x\in\mathbb R^d,\ t>0,\\
+ -\Delta c+c=n,&x\in\mathbb R^d,\ t>0.
+\end{cases}
+\end{equation}
+Throughout the proof, $(n,c)$ is a global bounded classical solution, $n_0\in BUC(\mathbb R^d)$, and $\inf n_0>0$. Here $BUC$ denotes the bounded uniformly continuous functions. All derivatives are evaluated at positive times. Parabolic and elliptic regularity give the required derivative bounds on translated cylinders whose time intervals stay away from zero. We write $D^2v$ for the Hessian, with its Frobenius norm, and take unlabelled norms and integrals over $\mathbb R^d$.
+
+Set
+\[
+ u=\frac{\mu n}{\lambda},\qquad v=\frac{\mu c}{\lambda},\qquad
+ \alpha=\frac\chi\mu,\qquad B=(I-\Delta)^{-1}.
+\]
+Then
+\begin{equation}\label{eq:pde}
+ u_t=\Delta u-\alpha\lambda\nabla\cdot(u\nabla v)+\lambda u(1-u),
+ \qquad v=Bu.
+\end{equation}
+The Bessel kernel satisfies
+\[
+\begin{gathered}
+ Bf=K*f,\qquad K(x)=\int_0^\infty e^{-s}(4\pi s)^{-d/2}e^{-|x|^2/(4s)}\,ds,\\
+ K\ge0,\qquad \int K=1,\qquad K,\nabla K\in L^1.
+\end{gathered}
+\]
+Thus $B$ preserves inequalities, $B(u^2)\ge(Bu)^2$, and $B\Delta f=Bf-f$ on smooth bounded functions.
+
+\subsection{Main result}
+\begin{theorem}\label{thm:main}
+Suppose $1\le d\le4$ and $\mu\ge5\chi/4$. Then the solution of \eqref{eq:original} described above satisfies
+\begin{equation}\label{eq:conclusion}
+ \left\|n(t)-\frac\lambda\mu\right\|_\infty+
+ \left\|c(t)-\frac\lambda\mu\right\|_{W^{1,\infty}(\mathbb R^d)}
+ \le Ce^{-\omega t}\qquad(t\ge1)
+\end{equation}
+for some $C,\omega>0$. These constants may depend on the dimension, coefficients, and initial datum. The parameter $\lambda$ may be any positive number.
+\end{theorem}
+
+\section{A trace estimate and eventual comparison bounds}
+For $u=v-\Delta v$, define
+\begin{equation}\label{eq:Q}
+\begin{aligned}
+ \mathcal Q_\alpha[u,v]={}&(1-\alpha)B(u^2)
+ +\frac\alpha2\bigl(v^2+B(v^2)\bigr)+\frac\alpha2|\nabla v|^2\\
+ &+\frac{3\alpha}{2}B(|\nabla v|^2)+\alpha B(|D^2v|^2).
+\end{aligned}
+\end{equation}
+The product and Bochner identities give
+\begin{equation}\label{eq:product}
+ B(uv)=\frac12\bigl(v^2+B(v^2)\bigr)+B(|\nabla v|^2),
+\end{equation}
+\[
+ \nabla u\cdot\nabla v=|\nabla v|^2-\frac12\Delta|\nabla v|^2+|D^2v|^2.
+\]
+Applying $B$ to \eqref{eq:pde} therefore yields
+\begin{equation}\label{eq:signal}
+ v_t=\Delta v+\lambda v-\lambda\mathcal Q_\alpha[u,v].
+\end{equation}
+
+\begin{lemma}\label{lem:trace}
+Let
+\[
+ \alpha_0=\frac45,\qquad r=\frac{1+\sqrt5}{2},\qquad
+ \kappa=\frac{2+\sqrt5}{5}.
+\]
+For smooth bounded $u=v-\Delta v$, one has the exact identity
+\begin{equation}\label{eq:square}
+\begin{aligned}
+ \mathcal Q_{\alpha_0}[u,v]={}&\kappa v^2
+ +\frac25B[(u-rv)^2]
+ +\left(2\kappa+\frac25\right)B(|\nabla v|^2)
+ +\frac25|\nabla v|^2\\
+ &+\frac45B\left[|D^2v|^2-\frac14(\Delta v)^2\right].
+\end{aligned}
+\end{equation}
+If $1\le d\le4$ and $0<\alpha\le\alpha_0$, then $\mathcal Q_\alpha[u,v]\ge\kappa v^2$ pointwise.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:Q}, write
+\[
+ |D^2v|^2=\frac14(u-v)^2+
+ \left[|D^2v|^2-\frac14(\Delta v)^2\right].
+\]
+The coefficient of $B(u^2)$ becomes $2/5$. Expanding $B[(u-rv)^2]$, using \eqref{eq:product}, and substituting $r(r-1)=1$ and $\kappa=2r/5+1/5$ proves \eqref{eq:square}. Cauchy--Schwarz for the eigenvalues of $D^2v$ gives $|D^2v|^2\ge(\Delta v)^2/d$, so the last term is nonnegative for $d\le4$.
+
+For $\theta=\alpha/\alpha_0\in(0,1]$, the dependence of \eqref{eq:Q} on $\alpha$ gives
+\[
+ \mathcal Q_\alpha=\theta\mathcal Q_{\alpha_0}+(1-\theta)B(u^2)
+ \ge[\theta\kappa+1-\theta]v^2\ge\kappa v^2,
+\]
+since $0<\kappa<1$.
+\end{proof}
+
+\begin{lemma}\label{lem:box}
+Under the hypotheses of Theorem~\ref{thm:main}, there is $T>0$ such that
+\begin{equation}\label{eq:box}
+ a\le u(x,t)\le M,\qquad a\le v(x,t)\le V
+ \qquad(x\in\mathbb R^d,\ t\ge T),
+\end{equation}
+where
+\begin{equation}\label{eq:parameters}
+ a=\frac{27}{100},\qquad V=\frac{119}{100},\qquad M=4.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:trace} gives $v_t\le\Delta v+\lambda v-\lambda\kappa v^2$. Scalar logistic comparison yields
+\[
+ \limsup_{t\to\infty}\|v(t)\|_\infty\le\kappa^{-1}<V.
+\]
+The strict inequality follows from $\kappa>100/119$. Indeed,
+\[
+ 5-\left(\frac{262}{119}\right)^2=\frac{2161}{14161}>0.
+\]
+The expanded density equation is
+\begin{equation}\label{eq:expanded}
+ u_t=\Delta u-\alpha\lambda\nabla v\cdot\nabla u
+ +\lambda u[1-(1-\alpha)u-\alpha v].
+\end{equation}
+Its bounded coefficients preserve a positive spatial infimum on each finite time interval. Once $v\le\kappa^{-1}+\varepsilon$, comparison from below with a spatially constant logistic solution gives
+\[
+ \liminf_{t\to\infty}\inf_xu(x,t)
+ \ge\frac{1-\alpha/\kappa}{1-\alpha}
+ \ge\frac{1-\alpha_0/\kappa}{1-\alpha_0}>a.
+\]
+The middle inequality follows by differentiation in $\alpha$, since $\kappa^{-1}>1$. For the last inequality it is enough that $\kappa>400/473$, which follows from
+\[
+ 5-\left(\frac{1054}{473}\right)^2=\frac{7729}{223729}>0.
+\]
+Consequently $u,v\ge a$ eventually. Using $v\ge a$ in \eqref{eq:expanded}, an upper logistic comparison gives
+\[
+ \limsup_{t\to\infty}\|u(t)\|_\infty
+ \le\frac{1-\alpha a}{1-\alpha}
+ \le\frac{1-\alpha_0 a}{1-\alpha_0}=\frac{98}{25}<4.
+\]
+All three margins are strict and hence give \eqref{eq:box} at a finite entry time. These comparisons use spatially constant subsolutions and supersolutions and apply on the whole space.
+\end{proof}
+
+\section{A density entropy and an elliptic multiplier}
+For $h(1)=h'(1)=0$, set
+\[
+ H(s)=sh'(s)-h(s),\qquad R(s)=s(s-1)h'(s).
+\]
+\begin{proposition}\label{prop:criterion}
+Suppose \eqref{eq:box} holds eventually. Let $h\in C^2([a,M])$ and $G\in C^1([a,V])$ satisfy
+\[
+ h(1)=h'(1)=0,\quad h''>0,\quad G(1)=0,\quad G'\ge g_0>0.
+\]
+If, for some $\delta>0$,
+\begin{equation}\label{eq:joint}
+ R(s)-[\alpha H(s)+G(t)](s-t)
+ \ge\delta[(s-1)^2+(t-1)^2]
+ \quad\text{on }[a,M]\times[a,V],
+\end{equation}
+then $\|u(t)-1\|_\infty+\|v(t)-1\|_{W^{1,\infty}}$ decays exponentially.
+\end{proposition}
+\begin{proof}
+Let $q=u-1$, $z=v-1$, and
+\[
+ \phi_{\varepsilon,y}(x)=e^{-\varepsilon\sqrt{1+|x-y|^2}},\qquad
+ E_y(t)=\int\phi_{\varepsilon,y}h(u),\qquad 0<\varepsilon<1.
+\]
+Write $\phi=\phi_{\varepsilon,y}$. The bounds $|\nabla\phi|\le\varepsilon\phi$ and $\Delta\phi\le\varepsilon^2\phi$ are uniform in $y$. Since $H'=s h''$, the density equation gives
+\begin{equation}\label{eq:entropy}
+\begin{aligned}
+ E_y'={}&-\int\phi h''(u)|\nabla u|^2-\lambda\int\phi R(u)
+ +\alpha\lambda\int\phi H(u)(u-v)\\
+ &+\int(\Delta\phi)h(u)+\alpha\lambda\int h(u)\nabla\phi\cdot\nabla v.
+\end{aligned}
+\end{equation}
+The last term uses $u h'(u)-H(u)=h(u)$. Testing $u-v=-\Delta v$ gives
+\begin{equation}\label{eq:elliptic}
+ \int\phi G(v)(u-v)=\int\phi G'(v)|\nabla v|^2+
+ \int G(v)\nabla\phi\cdot\nabla v.
+\end{equation}
+Compact spatial cutoffs justify both calculations first. The eventual positive bounds, positive-time regularity, and exponential decay of $\phi$ justify removal of the cutoffs.
+
+Let $C_G=\max_{[a,V]}|G'|$. Since $G(1)=0$,
+\[
+ \left|\int G(v)\nabla\phi\cdot\nabla v\right|
+ \le\frac{g_0}{2}\int\phi|\nabla v|^2+
+ \frac{\varepsilon^2 C_G^2}{2g_0}\int\phi z^2.
+\]
+Also $\|\nabla v\|_\infty\le\|\nabla K\|_1M=:K_0$ eventually. Substituting \eqref{eq:joint} and \eqref{eq:elliptic} into \eqref{eq:entropy} yields
+\begin{equation}\label{eq:decay}
+\begin{aligned}
+ E_y'\le{}&-\int\phi h''(u)|\nabla u|^2
+ -\frac{\lambda g_0}{2}\int\phi|\nabla v|^2-\lambda\delta\int\phi q^2\\
+ &-\lambda\left(\delta-\frac{\varepsilon^2 C_G^2}{2g_0}\right)\int\phi z^2
+ +(\varepsilon^2+\alpha\lambda\varepsilon K_0)E_y.
+\end{aligned}
+\end{equation}
+Strict convexity gives $c_hq^2\le h(u)\le C_hq^2$ on the fixed interval. Choose $\varepsilon$ so small that the $z^2$ coefficient is nonpositive and $\eta=\lambda\delta/C_h-\varepsilon^2-\alpha\lambda\varepsilon K_0>0$. Then $E_y'\le-\eta E_y$, with constants independent of $y$. At the entry time $T$, the integral of $\phi$ is finite and independent of $y$, so
+\[
+ \sup_yE_y(t)\le Ce^{-\eta(t-T)}.
+\]
+The bounded drift and zeroth-order coefficients in \eqref{eq:expanded} give a positive-time spatial $C^\sigma$ bound, uniform under translations. If $|u(y,t)-1|=b$, this bound supplies a ball of radius comparable to $b^{1/\sigma}$ on which $|u-1|\ge b/2$. It follows first that $\|u-1\|_\infty\to0$, and then that $E_y(t)\ge c b^{2+d/\sigma}$. Uniform energy decay therefore yields exponential decay in $L^\infty$. The identities $z=K*q$ and $\nabla z=\nabla K*q$ give the signal norms.
+\end{proof}
+
+\section{An exact rational construction}
+Let $P_j$ be the Legendre polynomial with $P_j(1)=1$. Define
+\begin{equation}\label{eq:polynomials}
+\begin{aligned}
+ A_-(x)&=10^{-10}\sum_{j=0}^{14}a_jP_j(2x-1),\\
+ A_+(x)&=10^{-10}\sum_{j=0}^{10}b_jP_j(2x-1),\\
+ C(x)&=10^{-10}\sum_{j=0}^{12}c_jP_j(2x-1),
+\end{aligned}
+\end{equation}
+using the integer coefficients in Table~\ref{tab:coefficients}. Set
+\begin{equation}\label{eq:hG}
+\begin{gathered}
+ h(s)=\begin{cases}
+ (s-1)^2A_-((1-s)/(1-a)),&a\le s\le1,\\
+ (s-1)^2A_+((s-1)/(M-1)),&1\le s\le M,
+ \end{cases}\\
+ G(t)=(t-1)C((t-a)/(V-a)).
+\end{gathered}
+\end{equation}
+\begin{lemma}\label{lem:certificate}
+The functions in \eqref{eq:hG} satisfy $h\in C^2([a,M])$, $h(1)=h'(1)=0$, $h''(1)=1$, $G(1)=0$, and
+\begin{equation}\label{eq:certified}
+\begin{gathered}
+ h''(s)\ge\frac1{1000},\qquad G'(t)\ge\frac1{1000},\\
+ R(s)-[\alpha_0H(s)+G(t)](s-t)
+ \ge\frac{(s-1)^2+(t-1)^2}{100}
+ \qquad\text{on }[a,M]\times[a,V].
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The coefficients give $A_-(0)=A_+(0)=1/2$ exactly. Thus both branches match through their second derivatives at $1$. The three inequalities reduce to polynomial inequalities with rational coefficients. We describe a finite verification that reconstructs them from Table~\ref{tab:coefficients}.
+
+For a bivariate polynomial $P(x,y)=\sum p_{ij}x^iy^j$ with coordinate degrees $n,m$, its tensor Bernstein coefficients on $[0,1]^2$ are
+\[
+ d_{kl}=\sum_{i\le k,\,j\le l}p_{ij}
+ \frac{\binom{k}{i}}{\binom{n}{i}}\frac{\binom{l}{j}}{\binom{m}{j}}.
+\]
+Nonnegative coefficients imply $P\ge0$. Midpoint subdivision computes new coefficients by exact rational averaging.
+
+For the joint polynomial in \eqref{eq:certified}, subtract its asserted quadratic lower bound, write $q=s-1$, $z=t-1$, and split the rectangle at $s=t=1$. On each subrectangle write $q=\epsilon_1Qx$, $z=\epsilon_2Zy$ with $Q,Z>0$, $\epsilon_1,\epsilon_2\in\{-1,1\}$, and $x,y\in[0,1]$. The two substitutions $(x,y)=(\rho,\rho\tau)$ and $(x,y)=(\rho\tau,\rho)$ cover that square. Every monomial has total degree at least two, so division by $\rho^2$ is exact. The resulting eight polynomials and the three one-variable derivative polynomials have the nonnegative rational Bernstein certificates in Table~\ref{tab:verification}.
+
+The program \texttt{certify\_joint.py} rebuilds all polynomials from the fixed integers and performs this verification. The file \texttt{joint\_certificate.json} records every accepted rational subrectangle and its Bernstein lower bound. The acceptance calculation uses exact rational arithmetic.
+\end{proof}
+
+\begin{table}[p]
+\centering\small
+\caption{Integer coefficients in \eqref{eq:polynomials}. Omitted entries are zero.}\label{tab:coefficients}
+\begin{tabular}{@{}rrrr@{}}\toprule
+$j$ & $a_j$ & $b_j$ & $c_j$\\\midrule
+0 & 7039752046 & 35308558058 & 24932132105\\
+1 & 10902934819 & 40000000000 & 30399631831\\
+2 & 11193679676 & 26516278899 & 40000000000\\
+3 & 7937971605 & 24813058882 & 40000000000\\
+4 & 6113486178 & 14498283839 & 24558340859\\
+5 & 3438618563 & 13708018785 & -3684602972\\
+6 & 2652541311 & 7363782604 & -13517406839\\
+7 & 1222606452 & 4919788013 & -13840441044\\
+8 & 1170894522 & 1780339444 & -5911759602\\
+9 & 367443383 & -5176036576 & -2081330923\\
+10 & 520337018 & -2202413740 & 5876216487\\
+11 & 113341989 & \text{--} & 6284591448\\
+12 & 224167659 & \text{--} & 4968542176\\
+13 & 8203317 & \text{--} & \text{--}\\
+14 & 76261718 & \text{--} & \text{--}\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Exact Bernstein certificate sizes. The two side labels in each joint row refer to $s-1$ and $t-1$; the final index denotes the triangular substitution.}\label{tab:verification}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Polynomial & Degrees & Pieces & Depth\\\midrule
+\texttt{convex\_low} & $(14,0)$ & 5 & 3\\
+\texttt{convex\_high} & $(10,0)$ & 18 & 10\\
+\texttt{G\_increasing} & $(12,0)$ & 13 & 6\\
+\texttt{P\_low\_low\_triangle0} & $(15,14)$ & 8 & 4\\
+\texttt{P\_low\_low\_triangle1} & $(15,17)$ & 4 & 2\\
+\texttt{P\_low\_high\_triangle0} & $(15,14)$ & 14 & 7\\
+\texttt{P\_low\_high\_triangle1} & $(15,17)$ & 3 & 2\\
+\texttt{P\_high\_low\_triangle0} & $(12,14)$ & 2 & 1\\
+\texttt{P\_high\_low\_triangle1} & $(12,13)$ & 28 & 9\\
+\texttt{P\_high\_high\_triangle0} & $(12,14)$ & 3 & 2\\
+\texttt{P\_high\_high\_triangle1} & $(12,13)$ & 17 & 7\\
+\bottomrule\end{tabular}
+\end{table}
+
+\section{Proof of the stabilization theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The coefficient condition gives $0<\alpha\le\alpha_0$, and Lemma~\ref{lem:box} supplies the eventual bounds. For the functions in \eqref{eq:hG}, set $\theta=\alpha/\alpha_0$ and $G_\alpha=\theta G$. Since $h$ is strictly convex, $R(s)\ge0$. Consequently,
+\[
+\begin{aligned}
+ &R(s)-[\alpha H(s)+G_\alpha(t)](s-t)\\
+ &\quad=(1-\theta)R(s)
+ +\theta\{R(s)-[\alpha_0H(s)+G(t)](s-t)\}\\
+ &\quad\ge\frac\theta{100}[(s-1)^2+(t-1)^2].
+\end{aligned}
+\]
+Moreover, $G_\alpha'\ge\theta/1000$. Proposition~\ref{prop:criterion} proves exponential convergence of the normalized variables. Rescaling proves \eqref{eq:conclusion} for sufficiently large $t$; increasing $C$ covers the remaining compact interval $t\ge1$.
+\end{proof}
+\end{document}

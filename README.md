@@ -19,6 +19,7 @@ in the present reconstruction; historical dates are explicit metadata.
 | 06 | [feed the density floor back into the signal and reach 0.753](milestones/06-feedback/README.md) | coefficient-improvement |
 | 07 | [introduce a nonlinear elliptic multiplier and reach 0.78](milestones/07-joint-078/README.md) | coefficient-improvement |
 | 08 | [certify Fourier obstructions and second-harmonic feedback](milestones/08-fourier/README.md) | counterexample-and-identity |
+| 09 | [retain the Hessian trace and reach alpha <= 0.80 in d <= 4](milestones/09-trace-080/README.md) | dimension-track-improvement |
 
 Use the original script named in the current milestone to reproduce its finite checks. Full PDE review remains separate.
 
