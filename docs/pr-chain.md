@@ -76,3 +76,5 @@ provides the project introduction and contribution entry points.
 ## Further kernel and density-floor research
 
 [PR #32](https://github.com/ZenithRains/ks-stability-certificates/pull/32) refines the established three-dimensional radial calibration and joint entropy to `21/25=0.84`. The degree-sixteen rational calibration uses the existing contract, and all 199 exact cover leaves pass a separate Fraction reconstruction.
+
+[PR #33](https://github.com/ZenithRains/ks-stability-certificates/pull/33) establishes the separately reviewed odd-dimensional Bessel kernel contract, exact verifier, eight controls and trusted-base workflow. [PR #34](https://github.com/ZenithRains/ks-stability-certificates/pull/34) adds its fixed records at `33/40` through dimension five, `81/100` through dimension seven and `403/500` through dimension nine. All three complete covers and exact kernel moments pass separate Fraction reconstruction.

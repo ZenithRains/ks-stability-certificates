@@ -36,7 +36,9 @@ The strongest certified ranges are:
 | --- | --- | --- |
 | 1 | 91/100 = 0.91 | [Positive potential](theory/positive-potential-091.md) |
 | 2–3 | 21/25 = 0.84 | [Radial Bessel calibration](theory/radial-calibration-20261015.md) |
-| 4 | 409/500 = 0.818 | [Radial Bessel calibration](theory/radial-calibration-20261015.md) |
+| 4–5 | 33/40 = 0.825 | [Odd-dimensional Bessel calibration](theory/odd-calibrations-20261015.md) |
+| 6–7 | 81/100 = 0.81 | [Odd-dimensional Bessel calibration](theory/odd-calibrations-20261015.md) |
+| 8–9 | 403/500 = 0.806 | [Odd-dimensional Bessel calibration](theory/odd-calibrations-20261015.md) |
 | Every dimension | 1563/2000 = 0.7815 | [Dimension-uniform joint entropy](theory/alpha-search-20261015.md) |
 
 Each row covers every positive $\alpha$ through its listed endpoint. Exact arithmetic and separate AI analytic reviews are complete; external independent PDE review is pending. The original checker preserves these two reference tracks:
@@ -75,9 +77,11 @@ The [0.84 refinement](theory/radial-refinement-084.md) and [radial proof](theory
 
 The [radial contract](docs/contract-radial.md) fixes the new rules; the [AI review](docs/reviews/radial-calibration-20261015.md) checks the radial reduction, center boundaries and exact integral bounds.
 
+The [odd-dimensional extension](theory/odd-calibrations-20261015.md) uses exact polynomial Bessel measures in dimensions five, seven and nine. Its three records pass 33 continuous-domain conditions over 514 exact covering rectangles. A separate Fraction implementation reconstructs every kernel moment, comparison margin and complete cover. The acceptance rules are fixed in the [odd-dimensional contract](docs/contract-odd.md).
+
 ### Verification progress
 
-As of 2026-10-15, the six selected certificates pass 66 continuous-domain inequalities over 1305 subdivision rectangles, and all 46 tests pass; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
+Each retained certificate is replayed under its established contract. The odd-dimensional verifier adds eight passing acceptance and rejection controls; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
 
 `algebra-certified` records acceptance of the finite arithmetic conditions in the corresponding contract. Reviews of the PDE derivation, solution regularity, localization and large-time limits have their own records; see [verification](docs/verification.md) and the [review rubric](docs/review-rubric.md).
 
@@ -99,6 +103,7 @@ python -m pip install -r requirements.txt
 python -m checker --output verification/fresh-report.json
 python -m checker_1d --output verification/fresh-1d-report.json
 python -m checker_radial --output verification/fresh-radial-report.json
+python -m checker_odd --output verification/fresh-odd-report.json
 python -m checker_potential_1d --output verification/fresh-potential-report.json
 python -m unittest discover -s tests -v
 python tools/project_status.py --check --fresh-report verification/fresh-report.json
@@ -106,7 +111,7 @@ python tools/check_import.py
 python tools/check_history.py
 ```
 
-The default checker reconstructs all four retained general-data certificates. The separate `checker_1d` reconstructs the retained one-dimensional kernel-square witnesses, and `checker_radial` reconstructs the two radial witnesses. `checker_potential_1d` reconstructs the positive-potential witness. Each prints `ALGEBRA CERTIFIED` with the checked scope. Dependency versions are pinned in [requirements.txt](requirements.txt). The [historical verification record](verification/history/summary.json) lists each earlier stage's own programs; the final checker covers the joint-entropy certificates from milestone 10. The interface between search and acceptance is described in [search/README.md](search/README.md).
+The default checker reconstructs all four retained general-data certificates. The separate `checker_1d` reconstructs the retained one-dimensional kernel-square witnesses, and `checker_radial` reconstructs the retained radial witnesses. `checker_odd` reconstructs the three odd-dimensional records. `checker_potential_1d` reconstructs the positive-potential witness. Each prints `ALGEBRA CERTIFIED` with the checked scope. Dependency versions are pinned in [requirements.txt](requirements.txt). The [historical verification record](verification/history/summary.json) lists each earlier stage's own programs; the final checker covers the joint-entropy certificates from milestone 10. The interface between search and acceptance is described in [search/README.md](search/README.md).
 
 ## Reading guide
 
@@ -158,6 +163,8 @@ PRs #1–#15 have been merged into `main` in order. Each milestone preserves its
 | [checker_potential_1d/](checker_potential_1d/) | One-dimensional positive-potential entropy verifier |
 | [certificates-potential-1d/](certificates-potential-1d/) | Fixed positive-potential witness and exact cover |
 | [checker_radial/](checker_radial/) | Radial Bessel calibration and joint-entropy verifier |
+| [checker_odd/](checker_odd/) | Exact odd-dimensional kernel calibration verifier |
+| [certificates-odd/](certificates-odd/) | Fixed records covering dimensions through nine |
 | [certificates-radial/](certificates-radial/) | Fixed dimension-three and dimension-four radial witnesses |
 | [checker_1d/](checker_1d/) | One-dimensional kernel-square verifier |
 | [certificates-1d/](certificates-1d/) | Fixed one-dimensional kernel-square witness and cover |
