@@ -4,7 +4,7 @@ The target is uniform exponential stabilization for global bounded classical
 solutions with bounded uniformly continuous whole-space initial density and
 positive spatial infimum, throughout `0 < alpha = chi/mu < 1` and `lambda > 0`.
 Current general-data certificates reach `1563/2000` in all dimensions,
-`403/500` in dimensions one through four, and `9/10` in dimension one using
+`403/500` in dimensions one through four, and `4501/5000` in dimension one using
 the kernel-compatible signal square. Short-period, slow-variation and
 oscillatory-perturbation results provide additional stabilization criteria
 throughout `alpha < 1` under their stated data conditions.
