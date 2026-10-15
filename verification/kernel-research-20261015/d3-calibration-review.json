@@ -1,0 +1,18 @@
+{
+  "artifact": "calibration-3d-083-compact.json",
+  "artifact_SHA256": "734a9c485b1f08736d2961e743cf177f4029d8ceace28533b370d649e2813ab2",
+  "reviewer": "Codex AI subagent, shared analytic sources; separate keyed-polynomial Fraction implementation",
+  "status": "exact radial calibration identity and moment review passed",
+  "dimension_bound": "3",
+  "alpha": "83/100",
+  "beta": "9/5",
+  "degree": 8,
+  "s0_origin": "-18/5",
+  "interior_calibration_residual": "0",
+  "J": "17553661414972469619199631597766430785788391437521/5126588978274095648616569750000000000000000000000",
+  "K": "3079096181206598075169670846938672401937241798189957/3510732282994493923839926319553286157157678287504200",
+  "K_minus_alpha": "165188386321168118382532001709444891496368819561471/3510732282994493923839926319553286157157678287504200",
+  "K_decimal_diagnostic": 0.8770524018938494,
+  "scope": "Full-point signal quadratic Q_alpha >=K v^2 on R^d for 1<=d<=3; weighted Cauchy-Schwarz, spherical averaging and constant extension give the analytic passage",
+  "external_PDE_review": "pending"
+}
