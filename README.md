@@ -2,6 +2,10 @@
 
 本项目从已有的小增长率结果开始，按研究进展逐个提交 PR。每一步保留当时的证明、假设、系数、验证程序和失败机制。
 
+PR #1–#15 were merged into `main` in order on 2026-10-15. The initial version is
+`v0.1.0`; [release notes](docs/releases/v0.1.0.md) state its scope and review status.
+Publication runs after the release verification job succeeds.
+
 The model and scope are fixed in [docs/model.md](docs/model.md). Start with the
 known alpha^2 lambda < 16 balance, which covers mu>chi when lambda<=16.
 Follow the numbered milestones below. Read [how the chronology was recovered](history/README.md)

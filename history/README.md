@@ -1,8 +1,10 @@
 # How to read this reconstructed history
 
 Start at milestone 00, the existing small-growth literature result requested
-by the owner, and follow the numbered PR chain. Each PR targets the preceding
-historical branch so that its diff contains only that research increment.
+by the owner, and follow the numbered PR chain. Each PR was initially stacked
+on the preceding historical branch to isolate its increment. On 2026-10-15,
+the owner authorized merging: PR #1–#15 were retargeted to main and merged in
+order with merge commits. Historical source bytes and timestamps are retained.
 
 All commits and PRs are created now. Historical timestamps are recorded as
 metadata, not forged Git author dates. For the main coefficient thread,
