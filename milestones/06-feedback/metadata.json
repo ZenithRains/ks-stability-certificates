@@ -1,0 +1,137 @@
+{
+  "id": "06-feedback",
+  "title": "History 06: feed the density floor back into the signal and reach 0.753",
+  "kind": "coefficient-improvement",
+  "date": "2026-10-14T11:02:55.455726Z",
+  "claim": "alpha <= 753/1000, equivalently mu >= 1000*chi/753.",
+  "scope": "Every d>=1 and lambda>0; same general-data class as History 05.",
+  "mechanism": "Three exact signal/density comparison steps followed by a new scalar entropy certificate.",
+  "prior": "Raises 0.75 to 0.753. A separate exclusion at 0.7533 applies only to the specified scalar method.",
+  "checks": [
+    "06-feedback",
+    "06-feedback-ceiling"
+  ],
+  "package": "ks_feedback_entropy_proof_and_certificates",
+  "original_archive": {
+    "name": "ks_feedback_entropy_proof_and_certificates.zip",
+    "sha256": "ca6539fe98b79e72657ad8ac5d6fa3fbaf030be458eebb6f36d82407fed82d42",
+    "bytes": 417154
+  },
+  "source_files": [
+    {
+      "path": "milestones/06-feedback/source/README.md",
+      "sha256": "98c149442ba0b2e46e2e9b56c1b06828ba6a42a6237be374325b097876980e7a",
+      "bytes": 2308
+    },
+    {
+      "path": "milestones/06-feedback/source/audit.md",
+      "sha256": "b40de098e717f7be75aa839c31dfdef63358440227d32fdca003d530406508f6",
+      "bytes": 4117
+    },
+    {
+      "path": "milestones/06-feedback/source/ceiling_log.txt",
+      "sha256": "690c9c5f3b222b4d24e9c9f7252f1b8a28917cd725146b30468bcea8fbde2f04",
+      "bytes": 462
+    },
+    {
+      "path": "milestones/06-feedback/source/certificate_log.txt",
+      "sha256": "c98aa3c94392505627d62f10f4d45091b7affa7cd61567d16a42840c459487a5",
+      "bytes": 752
+    },
+    {
+      "path": "milestones/06-feedback/source/certify_ceiling.py",
+      "sha256": "ecd031ff653ce8b3906e5dbdc96d4ff2992cdac2d3ee4e6077183f966f265be2",
+      "bytes": 2587
+    },
+    {
+      "path": "milestones/06-feedback/source/certify_stabilization.py",
+      "sha256": "f97d577fb923d3cbd7d3d35f637d2d0bd1b26ed15eca3f0fa95c3110f6299fd4",
+      "bytes": 4045
+    },
+    {
+      "path": "milestones/06-feedback/source/crosscheck.py",
+      "sha256": "50f7dfb39731ca64c1064ada1574bf37e57367d7478e775e79c1ca254b9dbf0b",
+      "bytes": 2081
+    },
+    {
+      "path": "milestones/06-feedback/source/crosscheck_log.txt",
+      "sha256": "5a703c15e7d61ab1b8066b4d6195054e348aea3a54f88e129632ace2d0b86aeb",
+      "bytes": 358
+    },
+    {
+      "path": "milestones/06-feedback/source/feedback_entropy_stabilization.pdf",
+      "sha256": "499d2520684bd16fd48ef9e66b236d652668e8132ca4bd488dd4938bd8566084",
+      "bytes": 365954
+    },
+    {
+      "path": "milestones/06-feedback/source/feedback_entropy_stabilization.tex",
+      "sha256": "ec08aedba6ae6267706ebbe945d4742d019f0b41f1efef1d82c55cb6591f7713",
+      "bytes": 18481
+    },
+    {
+      "path": "milestones/06-feedback/source/method_analysis.md",
+      "sha256": "617a38d5f2034c9e0fe6b6aee9fde92fdf98942f7b5d24efbc464b56c2402e0b",
+      "bytes": 8158
+    },
+    {
+      "path": "milestones/06-feedback/source/new_certificate.json",
+      "sha256": "037a2742f2febc66f5984efa5b28f5686686cfcf5da24741111ec505304606b0",
+      "bytes": 120425
+    },
+    {
+      "path": "milestones/06-feedback/source/numerical_endpoints.txt",
+      "sha256": "1a68f3dba1bc46da27c287191b7d862c51ef2de037fd9f4683f693b5526ce185",
+      "bytes": 494
+    },
+    {
+      "path": "milestones/06-feedback/source/rational_intervals.py",
+      "sha256": "229b54c0fa83dae9411f13862b8f18063cf59124fbb7bb83baf08105e8566049",
+      "bytes": 2041
+    },
+    {
+      "path": "milestones/06-feedback/source/scalar_endpoints.py",
+      "sha256": "344dc7d1dd244e7a4b5d3361b7b605857f64fdbab9b044336fa77e1891c2aa63",
+      "bytes": 1669
+    }
+  ],
+  "pde_review_status": "pending",
+  "historical_time_basis": "preserved artifact creation timestamp",
+  "reconstruction_date": "2026-10-15",
+  "predecessor": "05-four-thirds",
+  "branch": "history/06-feedback",
+  "pull_request": null,
+  "recovered_reply_timestamp": "2026-10-14T11:02:44Z",
+  "verification": {
+    "replayed": [
+      {
+        "id": "06-feedback",
+        "command": [
+          "python3",
+          "certify_stabilization.py"
+        ],
+        "scope": "exact Bernstein inequalities and comparison ladder",
+        "exit_code": 0,
+        "seconds": 0.65,
+        "script_sha256": "f97d577fb923d3cbd7d3d35f637d2d0bd1b26ed15eca3f0fa95c3110f6299fd4",
+        "log_path": "06-feedback.log",
+        "log_sha256": "c98aa3c94392505627d62f10f4d45091b7affa7cd61567d16a42840c459487a5",
+        "pde_review_status": "pending"
+      },
+      {
+        "id": "06-feedback-ceiling",
+        "command": [
+          "python3",
+          "certify_ceiling.py"
+        ],
+        "scope": "exact method obstruction",
+        "exit_code": 0,
+        "seconds": 2.088,
+        "script_sha256": "ecd031ff653ce8b3906e5dbdc96d4ff2992cdac2d3ee4e6077183f966f265be2",
+        "log_path": "06-feedback-ceiling.log",
+        "log_sha256": "8532565547b3a3b784c6e822489440f1d3aaf4754be54d86446a0634cbbd1756",
+        "pde_review_status": "pending"
+      }
+    ],
+    "analytic_review": "pending"
+  }
+}

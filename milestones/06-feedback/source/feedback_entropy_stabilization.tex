@@ -1,0 +1,387 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Positive lower bounds and scalar entropies for Keller--Segel stabilization},pdfauthor={Ruiyi Zhang}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Lower bounds and scalar entropies for Keller--Segel]{Positive lower bounds and scalar entropies for Keller--Segel stabilization}
+\author[R. Zhang]{Ruiyi Zhang}
+\date{October 14, 2026}
+\subjclass[2020]{35B40, 35K55, 35Q92, 92C17}
+\keywords{Keller--Segel system, logistic damping, elliptic resolvent, relative entropy, exponential stabilization}
+\begin{document}
+\begin{abstract}
+We prove uniform exponential stabilization for a logistic parabolic--elliptic Keller--Segel system on $\mathbb R^d$ when $\mu\ge1000\chi/753$. The result applies to global bounded classical solutions with bounded uniformly continuous initial densities and positive initial infimum. The coefficient condition is independent of dimension and growth rate. A scalar comparison function retains the contribution of a positive density lower bound to the elliptic signal equation. Three successive comparisons raise the normalized density lower bound to $389/1000$. A strictly convex density entropy then yields exponentially localized dissipation with constants uniform under spatial translations. The two scalar constructions and the three comparison steps are verified by exact rational arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Preliminaries}
+\subsection{Notation and conventions}
+Let $d\ge1$ and $\lambda,\mu,\chi>0$. Consider
+\begin{equation}\label{eq:original}
+\begin{cases}
+ n_t=\Delta n-\chi\nabla\cdot(n\nabla c)+\lambda n-\mu n^2,
+ &x\in\mathbb R^d,\ t>0,\\
+ -\Delta c+c=n,&x\in\mathbb R^d,\ t>0.
+\end{cases}
+\end{equation}
+We work with a global bounded classical solution whose initial density lies in $BUC(\mathbb R^d)$ and has positive infimum. Here $BUC$ denotes the bounded uniformly continuous functions. All derivatives used below are evaluated at positive times; uniform bounds on translated cylinders follow from parabolic and elliptic regularity. Norms without an indicated domain are taken over $\mathbb R^d$.
+
+Set
+\[
+ u=\frac{\mu n}{\lambda},\qquad v=\frac{\mu c}{\lambda},\qquad
+ \alpha=\frac\chi\mu,\qquad B=(I-\Delta)^{-1}.
+\]
+Then
+\begin{equation}\label{eq:normalized}
+ u_t=\Delta u-\alpha\lambda\nabla\cdot(u\nabla v)+\lambda u(1-u),
+ \qquad v=Bu.
+\end{equation}
+The Bessel kernel $K$ of $B$ is nonnegative, has integral one, and satisfies $K,\nabla K\in L^1(\mathbb R^d)$. Thus $B$ preserves inequalities, $B\Delta f=Bf-f$ on smooth bounded functions, and $\|\nabla Bf\|_\infty\le\|\nabla K\|_1\|f\|_\infty$.
+
+\subsection{Main result}
+\begin{theorem}\label{thm:main}
+Suppose that the solution of \eqref{eq:original} described above satisfies
+\[
+ \mu\ge\frac{1000}{753}\chi.
+\]
+There exist $C,\omega>0$ such that
+\begin{equation}\label{eq:convergence}
+ \left\|n(t)-\frac\lambda\mu\right\|_\infty+
+ \left\|c(t)-\frac\lambda\mu\right\|_{W^{1,\infty}}
+ \le Ce^{-\omega t}\qquad(t\ge1).
+\end{equation}
+The parameter restriction holds in every dimension $d\ge1$ and for every $\lambda>0$. The constants $C$ and $\omega$ may depend on dimension, coefficients, and initial datum.
+\end{theorem}
+\begin{corollary}
+The conclusion holds under the simpler restriction $\mu\ge133\chi/100$.
+\end{corollary}
+
+\section{Signal comparisons with a prescribed lower bound}
+\subsection{The quadratic signal equation}
+For $u=v-\Delta v$, define
+\begin{equation}\label{eq:Q}
+\begin{aligned}
+ \mathcal Q_\alpha[u,v]={}&(1-\alpha)B(u^2)
+ +\frac\alpha2\bigl(v^2+B(v^2)\bigr)+\frac\alpha2|\nabla v|^2\\
+ &+\frac{3\alpha}{2}B(|\nabla v|^2)+\alpha B(|D^2v|^2).
+\end{aligned}
+\end{equation}
+The identities
+\[
+ B(uv)=\frac12\bigl(v^2+B(v^2)\bigr)+B(|\nabla v|^2),\qquad
+ \nabla u\cdot\nabla v=|\nabla v|^2-\frac12\Delta|\nabla v|^2+|D^2v|^2
+\]
+follow from the product rule and $u=v-\Delta v$. Applying $B$ to the density equation therefore gives
+\begin{equation}\label{eq:signal}
+ v_t=\Delta v+\lambda v-\lambda\mathcal Q_\alpha[u,v].
+\end{equation}
+A second form of \eqref{eq:Q} is
+\begin{equation}\label{eq:Q-laplacian}
+\begin{aligned}
+ \mathcal Q_\alpha[u,v]={}&\left(1-\frac\alpha2\right)v^2+\frac\alpha2|\nabla v|^2\\
+ &+B\left[(1-\alpha)(\Delta v)^2+\frac\alpha2v^2
+ +\left(2-\frac\alpha2\right)|\nabla v|^2+\alpha|D^2v|^2\right].
+\end{aligned}
+\end{equation}
+Indeed, $B(u^2)=v^2+B((\Delta v)^2)+2B(|\nabla v|^2)$.
+
+\begin{lemma}\label{lem:initial-floor}
+For $0<\alpha<4/5$, define
+\[
+ \kappa(\alpha)=\frac{1+\sqrt{1-\alpha^2}}2,\qquad
+ L(\alpha)=\frac{1-\alpha/\kappa(\alpha)}{1-\alpha}.
+\]
+Every solution under consideration satisfies
+\begin{equation}\label{eq:old-bounds}
+ \limsup_{t\to\infty}\|v(t)\|_\infty\le\kappa(\alpha)^{-1},\qquad
+ \liminf_{t\to\infty}\inf_xu(x,t)\ge L(\alpha)>0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $r>1$ satisfy $(1-\alpha)r(r-1)=\alpha/2$. Expanding the square with the product identity above yields
+\[
+\begin{aligned}
+ \mathcal Q_\alpha[u,v]={}&\kappa v^2+(1-\alpha)B[(u-rv)^2]\\
+ &+(2\kappa+\alpha/2)B(|\nabla v|^2)
+ +\frac\alpha2|\nabla v|^2+\alpha B(|D^2v|^2)\ge\kappa v^2.
+\end{aligned}
+\]
+The scalar logistic comparison for \eqref{eq:signal} gives the signal bound. Expanding the density equation gives
+\begin{equation}\label{eq:expanded}
+ u_t=\Delta u-\alpha\lambda\nabla v\cdot\nabla u
+ +\lambda u[1-(1-\alpha)u-\alpha v].
+\end{equation}
+Boundedness of the drift and zeroth-order coefficient preserves a positive spatial infimum on each finite time interval. Once $v\le\kappa^{-1}+\delta$, comparison from below with the scalar logistic equation of carrying capacity $[1-\alpha(\kappa^{-1}+\delta)]/(1-\alpha)$ gives the density bound by letting $\delta\downarrow0$. Here $\kappa>\alpha$ for $\alpha<4/5$. All comparison functions are spatially constant, so attainment of spatial extrema is unnecessary.
+\end{proof}
+
+\subsection{A scalar comparison function}
+Fix
+\begin{equation}\label{eq:fixed-parameters}
+ \alpha_0=\frac{753}{1000},\qquad \beta_0=\frac{247}{1000}.
+\end{equation}
+\begin{lemma}\label{lem:feedback}
+Let $f\in C^2([0,1])$ satisfy
+\begin{equation}\label{eq:f-conditions}
+\begin{gathered}
+ 0\le f\le\alpha_0/2,\qquad
+ 2\beta_0\alpha_0-4\beta_0f-(2f-wf')^2\ge0,\\
+ 2f-2wf'+w^2f''\ge0.
+\end{gathered}
+\end{equation}
+Suppose $0<\alpha\le\alpha_0$ and $v\ge m>0$. Then
+\begin{equation}\label{eq:feedback}
+ \mathcal Q_\alpha[u,v]\ge
+ \Psi_m(v):=v^2\left[1-\frac{\alpha_0}2+f\left(\frac mv\right)\right].
+\end{equation}
+If, in addition,
+\begin{equation}\label{eq:cap-monotonicity}
+ 1-\alpha_0/2+f-wf'>0\qquad(0\le w\le1),
+\end{equation}
+then $s\mapsto\Psi_m(s)/s$ is strictly increasing on $[m,\infty)$.
+\end{lemma}
+\begin{proof}
+Set $F_m(s)=s^2f(m/s)$ for $s\ge m$. With $w=m/s$, one has
+\[
+ F_m'=s(2f-wf'),\qquad F_m''=2f-2wf'+w^2f''.
+\]
+Conditions \eqref{eq:f-conditions} imply
+\[
+ F_m+\frac{(F_m')^2}{4\beta_0}\le\frac{\alpha_0}2s^2,
+ \qquad F_m''\ge0.
+\]
+Consequently,
+\begin{equation}\label{eq:F-identity}
+\begin{aligned}
+ &\beta_0(\Delta v)^2+\frac{\alpha_0}2v^2-(I-\Delta)F_m(v)\\
+ &\quad=\beta_0\left(\Delta v+\frac{F_m'(v)}{2\beta_0}\right)^2
+ +\frac{\alpha_0}2v^2-F_m(v)-\frac{F_m'(v)^2}{4\beta_0}
+ +F_m''(v)|\nabla v|^2\ge0.
+\end{aligned}
+\end{equation}
+Applying the positive operator $B$ and using \eqref{eq:Q-laplacian} at $\alpha_0$ proves \eqref{eq:feedback} for that parameter. For $\alpha\le\alpha_0$,
+\[
+ \mathcal Q_\alpha=\frac\alpha{\alpha_0}\mathcal Q_{\alpha_0}
+ +\left(1-\frac\alpha{\alpha_0}\right)B(u^2).
+\]
+Jensen's inequality gives $B(u^2)\ge v^2$, while $\Psi_m(v)\le v^2$ by $f\le\alpha_0/2$. Thus \eqref{eq:feedback} holds throughout the stated range. Differentiating $\Psi_m(s)/s$ gives the expression in \eqref{eq:cap-monotonicity}.
+\end{proof}
+
+\begin{proposition}\label{prop:ladder}
+For $\alpha\le\alpha_0$, every solution under consideration satisfies
+\begin{equation}\label{eq:new-floor}
+ u(x,t)\ge\frac{389}{1000}
+ \qquad\text{for all $x$ and all sufficiently large $t$.}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the polynomial $f$ specified in Section~\ref{sec:certificate}. That section verifies \eqref{eq:f-conditions} and \eqref{eq:cap-monotonicity}. Define
+\begin{equation}\label{eq:ladder}
+\begin{gathered}
+ (m_0,m_1,m_2,m_3)=
+ \left(\frac{371}{1000},\frac{773}{2000},\frac{3887}{10000},\frac{389}{1000}\right),\\
+ V_j=\frac{1-\beta_0m_{j+1}}{\alpha_0}\quad(0\le j\le2).
+\end{gathered}
+\end{equation}
+Exact arithmetic gives
+\begin{equation}\label{eq:ladder-checks}
+ L(\alpha_0)>m_0,\qquad
+ V_j\left[1-\frac{\alpha_0}2+f\left(\frac{m_j}{V_j}\right)\right]-1
+ >\frac1{100000}\quad(0\le j\le2).
+\end{equation}
+The function $L$ is decreasing on $(0,4/5)$, as follows from $\kappa'<0$ and
+\[
+ L'=\frac{1-\kappa^{-1}+\alpha(1-\alpha)\kappa'/\kappa^2}{(1-\alpha)^2}<0.
+\]
+Lemma~\ref{lem:initial-floor} therefore gives $u,v\ge m_0$ eventually.
+
+Suppose $u,v\ge m_j$ eventually. Lemma~\ref{lem:feedback} yields $v_t\le\Delta v+\lambda[v-\Psi_{m_j}(v)]$. Since $m_j<1$, $\Psi_{m_j}(m_j)/m_j\le m_j<1$. Condition \eqref{eq:cap-monotonicity} and \eqref{eq:ladder-checks} show that the unique positive comparison equilibrium $\sigma_j\ge m_j$ satisfies $\sigma_j<V_j$. Scalar comparison gives $\limsup_{t\to\infty}\|v(t)\|_\infty\le\sigma_j$.
+
+Choose $V_j'$ strictly between $\sigma_j$ and $V_j$ and sufficiently close to $V_j$ that $V_j'>1$. Eventually $v\le V_j'$. The density comparison in \eqref{eq:expanded} then gives
+\[
+ \liminf_{t\to\infty}\inf_xu(x,t)
+ \ge\frac{1-\alpha V_j'}{1-\alpha}
+ \ge\frac{1-\alpha_0V_j'}{\beta_0}>m_{j+1}.
+\]
+The middle inequality follows because $(1-\alpha V_j')/(1-\alpha)$ decreases with $\alpha$ when $V_j'>1$. This proves the induction and \eqref{eq:new-floor}.
+\end{proof}
+
+\section{A localized density entropy}
+\begin{lemma}\label{lem:weighted-operator}
+Let $\phi(x)=e^{-\varepsilon\sqrt{1+|x-y|^2}}$, where $0<\varepsilon\le1/2$. For smooth bounded $q$, $z=Bq$, and bounded $G$,
+\begin{equation}\label{eq:weighted-operator}
+ \int\phi G(q-z)\le\frac14\int\phi(G+q)^2
+ +\frac{\varepsilon^2}{2}\int\phi(G^2+q^2).
+\end{equation}
+All constants are independent of $y$.
+\end{lemma}
+\begin{proof}
+Write $\|f\|_\phi^2=\int\phi f^2$. The elliptic equation and $|\nabla\phi|\le\varepsilon\phi$ imply
+\[
+ \int\phi qz\ge(1-\varepsilon^2/2)\|z\|_\phi^2+\tfrac12\|\nabla z\|_\phi^2,
+ \qquad \|z\|_\phi\le(1-\varepsilon^2/2)^{-1}\|q\|_\phi.
+\]
+Hence
+\[
+ \|q/2-z\|_\phi^2
+ \le\left[\frac14+\frac{\varepsilon^2}{2(1-\varepsilon^2/2)^2}\right]\|q\|_\phi^2,
+\]
+and $\|q/2-z\|_\phi\le(1/2+\varepsilon^2)\|q\|_\phi$ for $\varepsilon\le1/2$. Apply Cauchy--Schwarz to $\int\phi G(q/2-z)$, followed by $2\|G\|_\phi\|q\|_\phi\le\|G\|_\phi^2+\|q\|_\phi^2$. Adding $\frac12\int\phi Gq$ gives \eqref{eq:weighted-operator}.
+\end{proof}
+
+\begin{proposition}\label{prop:entropy}
+Suppose $a\le u\le M$ eventually, with $0<a<1<M$. Let $h\in C^2([a,M])$ satisfy $h(1)=h'(1)=0$ and $h''>0$. Define
+\[
+ H(s)=s h'(s)-h(s),\qquad R(s)=s(s-1)h'(s).
+\]
+Suppose that, for some $\gamma>\alpha$,
+\begin{equation}\label{eq:scalar-entropy}
+ 4R(s)\ge\gamma[H(s)+s-1]^2\qquad(a\le s\le M).
+\end{equation}
+Then $\|u(t)-1\|_\infty+\|v(t)-1\|_{W^{1,\infty}}$ decays exponentially.
+\end{proposition}
+\begin{proof}
+Let $q=u-1$, $z=v-1=Bq$, and $E_y=\int\phi h(u)$ with the weight in Lemma~\ref{lem:weighted-operator}. Since $H'=s h''$, integration by parts gives
+\begin{equation}\label{eq:entropy-identity}
+\begin{aligned}
+ E_y'={}&-\int\phi h''(u)|\nabla u|^2-\lambda\int\phi R(u)
+ +\alpha\lambda\int\phi H(u)(q-z)\\
+ &+\int(\Delta\phi)h(u)
+ +\alpha\lambda\int h(u)\nabla\phi\cdot\nabla v.
+\end{aligned}
+\end{equation}
+The last term uses $u h'(u)-H(u)=h(u)$. Compactly supported cutoffs justify the calculation first; boundedness, positivity, positive-time regularity, and exponential decay of $\phi$ justify their removal. These same facts justify the preceding elliptic integrations.
+
+On the compact interval $[a,M]$, strict convexity gives
+\[
+ h(s)\asymp(s-1)^2,\qquad R(s)\ge c_0h(s),\qquad
+ H(s)^2+(s-1)^2\le c_1h(s)
+\]
+for $c_0,c_1>0$. Also $\Delta\phi\le\varepsilon^2\phi$ and $\|\nabla v\|_\infty\le K_0$ eventually. Apply Lemma~\ref{lem:weighted-operator} and \eqref{eq:scalar-entropy} in \eqref{eq:entropy-identity} to obtain
+\begin{equation}\label{eq:decay}
+ E_y'\le\left[-\lambda c_0\left(1-\frac\alpha\gamma\right)
+ +\varepsilon^2\left(1+\frac{\alpha\lambda c_1}{2}\right)
+ +\alpha\lambda\varepsilon K_0\right]E_y.
+\end{equation}
+Choose $\varepsilon$ so that the bracket is negative. The choice is independent of $y$, and $\sup_yE_y(T)<\infty$ at the chosen entry time $T$. Thus $\sup_yE_y(t)\le Ce^{-\eta(t-T)}$.
+
+The bounded drift and zeroth-order coefficient in \eqref{eq:expanded} give a uniform spatial H\"older seminorm at positive times, with some exponent $\sigma\in(0,1)$. If $|u(y,t)-1|=b$, the H\"older bound and $h(u)\asymp(u-1)^2$ give $E_y(t)\ge c b^{2+d/\sigma}$ for sufficiently small $b$. Uniform energy decay therefore implies exponential decay of $\|u-1\|_\infty$. The identities $z=K*q$ and $\nabla z=\nabla K*q$ give the signal norms.
+\end{proof}
+
+\section{Two rational scalar constructions}\label{sec:certificate}
+Let $P_j$ be the Legendre polynomial normalized by $P_j(1)=1$. Define
+\begin{equation}\label{eq:polynomials}
+ f(w)=10^{-12}\sum_{j=0}^{14}b_jP_j(2w-1),\qquad
+ A(y)=10^{-10}\sum_{j=0}^{16}a_jP_j(2y-1),
+\end{equation}
+with the integer coefficients in Table~\ref{tab:coefficients}.
+\begin{table}[htbp]
+\centering\small
+\caption{Integer coefficients defining the two scalar polynomials.}\label{tab:coefficients}
+\begin{tabular}{@{}rrr@{}}\toprule
+$j$ & $b_j$ & $a_j$\\\midrule
+0 & 234581467650 & 2738541789 \\
+1 & 94023216471 & 1446109791 \\
+2 & 15884819909 & 659750812 \\
+3 & 36952523047 & 206002172 \\
+4 & -9614960367 & 177878272 \\
+5 & -1614700600 & -1110405 \\
+6 & 14885432382 & 91491476 \\
+7 & -20259548621 & -35705018 \\
+8 & 20865508379 & 62596045 \\
+9 & -16575747486 & -34790412 \\
+10 & 11270046601 & 42980623 \\
+11 & -6138519919 & -24566254 \\
+12 & 2852132128 & 26347476 \\
+13 & -926113825 & -13154923 \\
+14 & 246661682 & 13116610 \\
+15 & \text{--} & -4369960 \\
+16 & \text{--} & 4216033 \\
+\bottomrule\end{tabular}
+\end{table}
+Set
+\[
+ a=\frac{389}{1000},\qquad b=1-a=\frac{611}{1000},\qquad
+ \gamma=\frac{7531}{10000},\qquad c=\frac{455700829}{1000000000},
+\]
+and define
+\begin{equation}\label{eq:h}
+ h(s)=\begin{cases}
+ (1-s)^2 A((1-s)/b),&a\le s\le1,\\
+ c(s-1-\log s),&s\ge1.
+ \end{cases}
+\end{equation}
+
+\begin{lemma}\label{lem:certificates}
+The polynomial $f$ satisfies the hypotheses of Lemma~\ref{lem:feedback} and all three inequalities \eqref{eq:ladder-checks}. The function $h$ belongs to $C^2([a,\infty))$, satisfies $h(1)=h'(1)=0$ and $h''>0$, and satisfies \eqref{eq:scalar-entropy} for every $s\ge a$ with the stated $\gamma$.
+\end{lemma}
+\begin{proof}
+The signal conditions are polynomial inequalities in $w$. The exact lower bounds verified on $[0,1]$ are
+\begin{equation}\label{eq:signal-certificate}
+\begin{gathered}
+ 2\beta_0\alpha_0-4\beta_0f-(2f-wf')^2\ge10^{-8},\qquad
+ 2f-2wf'+w^2f''\ge10^{-3},\\
+ f\ge1/10,\qquad \alpha_0/2-f\ge10^{-8},\qquad
+ 1-\alpha_0/2+f-wf'\ge1/10.
+\end{gathered}
+\end{equation}
+For the density entropy, set
+\[
+ Z=(1-by)(2A+yA'),\qquad W=Z+byA+1.
+\]
+Exact arithmetic gives
+\begin{equation}\label{eq:entropy-certificate}
+ 4Z-\gamma W^2\ge10^{-4},\qquad
+ 2A+4yA'+y^2A''\ge10^{-4}\qquad(0\le y\le1).
+\end{equation}
+Writing $x=1-s=by$, differentiation of \eqref{eq:h} gives
+\[
+ h''(s)=2A+4yA'+y^2A'',\qquad
+ 4R(s)-\gamma[H(s)+s-1]^2=x^2(4Z-\gamma W^2).
+\]
+Also $2A(0)=c$, so the two branches match in $C^2$ at $1$. For $s\ge1$,
+\[
+ R(s)=c(s-1)^2,\qquad H(s)=c\log s,\qquad
+ 4c-\gamma(1+c)^2>0.
+\]
+The inequality $0\le\log s\le s-1$ proves \eqref{eq:scalar-entropy} on that branch.
+
+All polynomial inequalities above are certified by rational Bernstein coefficients. If $p(y)=\sum_{j=0}^n q_jy^j$, its Bernstein coefficients on $[0,1]$ are
+\[
+ d_k=\sum_{j=0}^kq_j\frac{\binom{k}{j}}{\binom{n}{j}},\qquad
+ p(y)=\sum_{k=0}^nd_k\binom nk y^k(1-y)^{n-k}.
+\]
+A lower bound for all coefficients bounds the polynomial on the whole interval. Midpoint subdivision uses rational averaging and supplies the finite certificates in Table~\ref{tab:checks}.
+\begin{table}[htbp]
+\centering\small
+\caption{Exact Bernstein certificate sizes.}\label{tab:checks}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Polynomial & Degree & Dyadic pieces & Maximum depth\\\midrule
+Signal Hamilton--Jacobi residual &28&15&7\\
+Signal convexity &14&5&3\\
+$f-1/10$ &14&5&4\\
+$\alpha_0/2-f-10^{-8}$ &14&2&1\\
+Signal comparison monotonicity &14&2&1\\
+Entropy dissipation residual &34&9&5\\
+Entropy convexity &16&4&2\\\bottomrule
+\end{tabular}
+\end{table}
+The script \texttt{certify\_stabilization.py} rebuilds all polynomials from the integer coefficients and verifies \eqref{eq:signal-certificate}, \eqref{eq:entropy-certificate}, and \eqref{eq:ladder-checks}. The output file \texttt{new\_certificate.json} records the rational Bernstein coefficients on every certified interval. The three comparison margins are rational numbers, each exceeding $10^{-5}$. The inequality $L(\alpha_0)>371/1000$ is checked by squaring the positive rational lower bound required of $\sqrt{1-\alpha_0^2}$. Floating-point optimization proposed the coefficients; acceptance uses only the displayed fixed rationals and exact arithmetic.
+\end{proof}
+
+\section{Proof of the stabilization theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The coefficient condition gives $\alpha\le\alpha_0$. Proposition~\ref{prop:ladder} yields $u\ge389/1000$ for all sufficiently large times. Boundedness supplies an upper bound. Use the entropy \eqref{eq:h} and Lemma~\ref{lem:certificates}. The coefficient gap satisfies
+\[
+ 1-\frac\alpha\gamma\ge1-\frac{7530}{7531}=\frac1{7531}>0.
+\]
+Proposition~\ref{prop:entropy} gives exponential stabilization of the normalized variables. Rescaling proves \eqref{eq:convergence} for sufficiently large times; enlarging the prefactor covers the remaining compact interval $t\ge1$. The corollary follows from $133/100>1000/753$.
+\end{proof}
+\end{document}

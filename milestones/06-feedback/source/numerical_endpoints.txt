@@ -1,0 +1,6 @@
+alpha=0.7500000000000; signal floor=0.409028601069; entropy floor=0.381025358736
+alpha=0.7530000000000; signal floor=0.389224317485; entropy floor=0.387397644474
+alpha=0.7532070444659; signal floor=0.387839263037; entropy floor=0.387839263037
+alpha=0.7533000000000; signal floor=0.387216648927; entropy floor=0.388037610758
+Exploratory crossing alpha ~= 0.753207044466; reciprocal ~= 1.327656196722
+Use exact certificates for alpha<=753/1000 and for the method obstruction at alpha=7533/10000.
