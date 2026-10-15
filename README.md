@@ -35,7 +35,7 @@ The strongest certified ranges are:
 | Dimension | Endpoint $\alpha$ | Proof mechanism |
 | --- | --- | --- |
 | 1 | 73/80 = 0.9125 | [Density-floor feedback and piecewise entropy](theory/piecewise-floor-09125.md) |
-| 2–3 | 21/25 = 0.84 | [Radial Bessel calibration](theory/radial-calibration-20261015.md) |
+| 2–3 | 169/200 = 0.845 | [Radial Bessel calibration](theory/radial-calibration-20261015.md) |
 | 4–5 | 33/40 = 0.825 | [Odd-dimensional Bessel calibration](theory/odd-calibrations-20261015.md) |
 | 6–7 | 81/100 = 0.81 | [Odd-dimensional Bessel calibration](theory/odd-calibrations-20261015.md) |
 | 8–9 | 403/500 = 0.806 | [Odd-dimensional Bessel calibration](theory/odd-calibrations-20261015.md) |
@@ -72,11 +72,11 @@ This gives $\mu\ge1000\chi/901$ in dimension one. The [0.901 refinement](theory/
 
 ### Radial Bessel calibration tracks
 
-The [0.84 refinement](theory/radial-refinement-084.md) and [radial proof](theory/radial-calibration-20261015.md) improve the signal comparison using kernel-matched point-evaluation calibrations. They apply to the same general-data class for every positive growth rate.
+The [0.845 refinement](theory/radial-refinement-0845.md), [0.84 record](theory/radial-refinement-084.md) and [radial proof](theory/radial-calibration-20261015.md) improve the signal comparison using kernel-matched point-evaluation calibrations. They apply to the same general-data class for every positive growth rate.
 
 | Track | Exact endpoint | Decimal | Arithmetic | PDE review |
 | --- | --- | --- | --- | --- |
-| Dimensions 1–3, radial calibration | 21/25 | 0.84 | algebra-certified | pending |
+| Dimensions 1–3, radial calibration | 169/200 | 0.845 | algebra-certified | pending |
 | Dimensions 1–4, radial calibration | 409/500 | 0.818 | algebra-certified | pending |
 
 The [radial contract](docs/contract-radial.md) fixes the new rules; the [AI review](docs/reviews/radial-calibration-20261015.md) checks the radial reduction, center boundaries and exact integral bounds.
