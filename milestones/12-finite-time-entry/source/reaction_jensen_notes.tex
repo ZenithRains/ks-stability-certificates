@@ -1,0 +1,95 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={Reaction dissipation of reciprocal Jensen gaps},pdfauthor={Ruiyi Zhang}}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{proposition}{Proposition}[section]
+\title[Reaction dissipation of resolvent Jensen gaps]{Reaction dissipation of reciprocal Jensen gaps for an elliptic resolvent}
+\author[R. Zhang]{Ruiyi Zhang}\date{October 15, 2026}
+\begin{document}\maketitle
+\section{Definitions}
+All integrals in this note are normalized averages on a fixed flat torus. Let $u>0$ be smooth, let $B=(I-\Delta)^{-1}$ be the periodic positive resolvent, and put $v=Bu$. For $0<p\le1$, define
+\[
+ \mathcal J_p(u)=\frac1p\int(u^{-p}-v^{-p}),\qquad
+ \mathcal J_0(u)=\int(\log v-\log u).
+\]
+These quantities are nonnegative by Jensen's inequality and preservation of the integral by $B$. They vanish on every positive constant state. Define the local resolvent variance
+\[
+ W=B(u^2)-v^2\ge0.
+\]
+The next identities concern separate vector fields. In the reaction calculation, the signal evolves according to $v_t=Bu_t$; it is not assigned an independent logistic equation.
+
+\section{The logistic vector field}
+\begin{proposition}
+Along $u_t=\lambda u(1-u)$, with $v=Bu$, one has
+\begin{align}
+ \mathcal J_0'&=-\lambda\int W/v,\label{eq:log}\\
+ \mathcal J_p'&=-p\lambda\mathcal J_p
+ -\lambda\int v^{-p-1}W
+ -\lambda\int(v^{1-p}-u^{1-p})\quad(0<p\le1).
+ \label{eq:power}
+\end{align}
+In particular, $\mathcal J_p'\le-p\lambda\mathcal J_p$ for $0<p\le1$.
+\end{proposition}
+\begin{proof}
+Since $v_t=\lambda[v-B(u^2)]$, differentiation gives
+\[
+ \mathcal J_p'=-\lambda\int(u^{-p}-v^{-p})
+ +\lambda\int[u^{1-p}-v^{-p-1}B(u^2)].
+\]
+Substitute $B(u^2)=v^2+W$. The concavity of $s^{1-p}$ and preservation of the integral give $\int u^{1-p}\le\int v^{1-p}$. For $p=0$, direct differentiation yields
+\[
+ \mathcal J_0'=\lambda\int[u-B(u^2)/v]=-\lambda\int W/v.
+\]
+\end{proof}
+
+\section{Diffusion and the remaining chemotactic term}
+For $0<p\le1$, set $\varphi_p(s)=s^{-p}/p$, and for $p=0$ set $\varphi_0(s)=-\log s$. In both cases $\varphi_p''(s)=(p+1)s^{-p-2}$. Define the Bregman difference
+\[
+ D_p(u,v)=\varphi_p(u)-\varphi_p(v)-\varphi_p'(v)(u-v)\ge0.
+\]
+The elliptic chain rule gives the pointwise identity
+\[
+ B\varphi_p(u)-\varphi_p(v)
+ =B\left[D_p(u,v)+(p+1)v^{-p-2}|\nabla v|^2\right].
+\]
+After integration,
+\begin{equation}\label{eq:gap}
+ \mathcal J_p=\int D_p(u,v)+(p+1)\int v^{-p-2}|\nabla v|^2.
+\end{equation}
+Along $u_t=\Delta u$, differentiation and integration by parts yield
+\begin{equation}\label{eq:heat}
+\begin{aligned}
+ \mathcal J_p'={}&-(p+1)\int u^{-p-2}|\nabla u|^2
+ +(p+1)\int v^{-p-2}|\nabla v|^2\\
+ &\le \mathcal J_p-(p+1)\int u^{-p-2}|\nabla u|^2.
+\end{aligned}
+\end{equation}
+Thus for the reaction--diffusion equation $u_t=\Delta u+\lambda u(1-u)$,
+\begin{equation}\label{eq:rd}
+ \begin{aligned}
+ \mathcal J_p'\le{}&-(p\lambda-1)\mathcal J_p
+ -(p+1)\int u^{-p-2}|\nabla u|^2\\
+ &-\lambda\int v^{-p-1}W
+ -\lambda\int(v^{1-p}-u^{1-p})
+ \qquad(0<p\le1).
+ \end{aligned}
+\end{equation}
+For instance, $p=1$ supplies dissipation when $\lambda\ge1$.
+
+For the complete normalized Keller--Segel equation,
+\[
+ u_t=\Delta u-\alpha\lambda\nabla\cdot(u\nabla v)+\lambda u(1-u),
+\]
+there is an additional term $\alpha\lambda\mathcal T_p$, where
+\begin{equation}\label{eq:tax}
+ \begin{aligned}
+ \mathcal T_p=(p+1)\int\bigl[
+ &u^{-p-1}\nabla u\cdot\nabla v\\
+ &-u\nabla v\cdot B(v^{-p-2}\nabla v)\bigr].
+ \end{aligned}
+\end{equation}
+This follows from the first variation $-u^{-p-1}+B(v^{-p-1})$ of $\mathcal J_p$. Formula \eqref{eq:tax} also applies at $p=0$. The sign of this additional term is not determined by \eqref{eq:gap}. The separate reaction dissipation and the diffusion bound do not establish a full Keller--Segel Lyapunov inequality. These identities are independent of the finite-time entry theorem in the accompanying manuscript.
+\end{document}

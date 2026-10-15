@@ -1,0 +1,11 @@
+PASS exact reciprocal-mean identity
+PASS exact normalized linear/nonlinear split
+PASS exact reciprocal-power reaction identity
+PASS exact logistic secant identity for variance estimate
+PASS exact cancellation in the amplitude-independent gradient bound
+DIAGNOSTIC Bessel multiplier representation: max error 2.586e-16
+DIAGNOSTIC 1D Jensen reaction/heat/taxis and elliptic identities: max error 7.772e-16
+DIAGNOSTIC 2D Jensen reaction/heat/taxis and elliptic identities: max error 1.360e-15
+DIAGNOSTIC entry comparisons checked on three parameter sets
+The conservative Lstar can be extremely small; the examples report log10(Lstar).
+CHECKS COMPLETED: analytic proofs, exact algebra, and numerical diagnostics are distinct.

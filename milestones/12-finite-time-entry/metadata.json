@@ -1,0 +1,101 @@
+{
+  "id": "12-finite-time-entry",
+  "title": "History 12: prove finite-time entry for arbitrary-amplitude slowly varying data",
+  "kind": "restricted-data-improvement",
+  "date": "2026-10-15T04:46:16.169145Z",
+  "claim": "For every alpha<1, a positive initial lower bound and sufficiently small initial Lipschitz seminorm imply uniform exponential stabilization.",
+  "scope": "Every d>=1 and lambda>0; bounded W1,infinity data with positive infimum. The gradient threshold is independent of the finite initial upper bound.",
+  "mechanism": "Amplitude-independent gradient growth estimate, finite-time logistic comparison, and a Bessel-J1 L-infinity semigroup bound.",
+  "prior": "Allows large amplitude and finite transient growth; also preserves the older amplitude-dependent short-period criterion and the unclosed Jensen remainder.",
+  "checks": [
+    "12-finite-time-entry"
+  ],
+  "package": "finite_time_entry_proof_and_checks",
+  "original_archive": {
+    "name": "finite_time_entry_proof_and_checks.zip",
+    "sha256": "5e14da40793cdeea55b786d7cb5700b842a005dc67853a1bfe97481ff32be9bf",
+    "bytes": 534208
+  },
+  "source_files": [
+    {
+      "path": "milestones/12-finite-time-entry/source/README.md",
+      "sha256": "1e4695d5737f5994d5134e86c29a12707c1e038e9b0032f09641d14837d4c7b1",
+      "bytes": 941
+    },
+    {
+      "path": "milestones/12-finite-time-entry/source/baseline.log",
+      "sha256": "afa8cedeb43c234998bb3102d6d1b9a4cefa8220e829e845f9a87f089e90d05c",
+      "bytes": 2067
+    },
+    {
+      "path": "milestones/12-finite-time-entry/source/check_identities.py",
+      "sha256": "82cce1478ad127725cd514cd5bdc55850a072755e635ce06a5b5b80f18835bd9",
+      "bytes": 5669
+    },
+    {
+      "path": "milestones/12-finite-time-entry/source/example_constants.json",
+      "sha256": "d876781abe6d07fd5eacef646d858ddba4858be10ecc02cf5d36aedecfd2a1c0",
+      "bytes": 854
+    },
+    {
+      "path": "milestones/12-finite-time-entry/source/finite_time_entry.pdf",
+      "sha256": "42caa80ea4c1c457ea34425a16aa62565cd930d9f6c3f3e0e409edbca172a0f0",
+      "bytes": 329496
+    },
+    {
+      "path": "milestones/12-finite-time-entry/source/finite_time_entry.tex",
+      "sha256": "f6045750d71731b53cce6703213cd291e6f3d076cbe5fd16a588e8f4d1daf23c",
+      "bytes": 15776
+    },
+    {
+      "path": "milestones/12-finite-time-entry/source/reaction_jensen_notes.pdf",
+      "sha256": "32081914603b7dca9023ffad4ccd4df5abeee98e726ea78efa8ed3a27410a685",
+      "bytes": 199041
+    },
+    {
+      "path": "milestones/12-finite-time-entry/source/reaction_jensen_notes.tex",
+      "sha256": "1efe3d81007f2fba8cf72c12216fffd9461f4ee8523f8edc850e31cdbd4374bd",
+      "bytes": 4079
+    },
+    {
+      "path": "milestones/12-finite-time-entry/source/research_audit.md",
+      "sha256": "fcc41fce52769b4001f38b032bb957b54b05fc5bd3ffb1f3274df60b526006a0",
+      "bytes": 5942
+    },
+    {
+      "path": "milestones/12-finite-time-entry/source/sha256.json",
+      "sha256": "ef3fd33bd92a836bb690ddb868be6c28493272233b0a647f4b94243d4be33617",
+      "bytes": 929
+    },
+    {
+      "path": "milestones/12-finite-time-entry/source/verification.log",
+      "sha256": "8c8b565139fc38fb6e94467fe3e2dba4bbdd268a13fff702c69fe5c29ce95275",
+      "bytes": 722
+    }
+  ],
+  "pde_review_status": "pending",
+  "historical_time_basis": "preserved artifact creation timestamp",
+  "reconstruction_date": "2026-10-15",
+  "predecessor": "11-frequency-step2",
+  "branch": "history/12-finite-time-entry",
+  "pull_request": null,
+  "verification": {
+    "replayed": [
+      {
+        "id": "12-finite-time-entry",
+        "command": [
+          "python3",
+          "check_identities.py"
+        ],
+        "scope": "symbolic identities and numerical diagnostics",
+        "exit_code": 0,
+        "seconds": 1.411,
+        "script_sha256": "82cce1478ad127725cd514cd5bdc55850a072755e635ce06a5b5b80f18835bd9",
+        "log_path": "12-finite-time-entry.log",
+        "log_sha256": "8c8b565139fc38fb6e94467fe3e2dba4bbdd268a13fff702c69fe5c29ce95275",
+        "pde_review_status": "pending"
+      }
+    ],
+    "analytic_review": "pending"
+  }
+}
