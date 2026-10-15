@@ -23,6 +23,7 @@ in the present reconstruction; historical dates are explicit metadata.
 | 10 | [refine the joint certificates to 0.781 and 0.805](milestones/10-refinement/README.md) | coefficient-improvement |
 | 11 | [prove short-period contraction and disprove density-signal cone invariance](milestones/11-frequency-step2/README.md) | restricted-data-and-counterexample |
 | 12 | [prove finite-time entry for arbitrary-amplitude slowly varying data](milestones/12-finite-time-entry/README.md) | restricted-data-improvement |
+| 13 | [enter from a small signal and admit large fine oscillations](milestones/13-oscillatory/README.md) | restricted-data-improvement |
 
 Use the original script named in the current milestone to reproduce its finite checks. Full PDE review remains separate.
 

@@ -1131,6 +1131,92 @@
         ],
         "analytic_review": "pending"
       }
+    },
+    {
+      "id": "13-oscillatory",
+      "title": "History 13: enter from a small signal and admit large fine oscillations",
+      "kind": "restricted-data-improvement",
+      "date": "2026-10-15T05:23:46.381019Z",
+      "claim": "A sufficiently small signal deviation at one time implies entry; bounded-primitive perturbations of stable backgrounds stabilize; k^2>=alpha^2*lambda/4 suffices for periodic data.",
+      "scope": "Every alpha<1, d>=1, lambda>0 with the explicit entry or scale hypotheses. Nonnegative data may have zeros; no small global initial gradient is required.",
+      "mechanism": "Short-time heat recovery from q=(I-Delta)z, finite-time continuous dependence, periodic correctors, and spectral reverse-log entropy.",
+      "prior": "Extends the slowly varying class to nonperiodic modulated oscillations and removes the amplitude bound from the stated short-period criterion. General-data endpoints are unchanged.",
+      "checks": [
+        "13-oscillatory"
+      ],
+      "package": "ks_oscillatory_basin_proofs_and_checks",
+      "original_archive": {
+        "name": "ks_oscillatory_basin_proofs_and_checks.zip",
+        "sha256": "61ba399b0a9adfc16bf7bc0ee3a14f78c291efe32bf6ae1d2d18ce900577be2e",
+        "bytes": 359408
+      },
+      "source_files": [
+        {
+          "path": "milestones/13-oscillatory/source/README.md",
+          "sha256": "8b28a3a3f6be7717769d5c344ebd5fdc477c8a53d59c013dc3131d33bbb56eba",
+          "bytes": 817
+        },
+        {
+          "path": "milestones/13-oscillatory/source/oscillatory_stabilization.pdf",
+          "sha256": "a7bad103f2ae06f152db4f9d3dfd9a84d69bd5dbb8a9ad563139cb5e5bb10418",
+          "bytes": 350960
+        },
+        {
+          "path": "milestones/13-oscillatory/source/oscillatory_stabilization.tex",
+          "sha256": "fa58685a2749e7583a4b09923673a230d4e7f2a9a692acb3f40fbca8467b4ea8",
+          "bytes": 21457
+        },
+        {
+          "path": "milestones/13-oscillatory/source/research_audit.md",
+          "sha256": "57b42a61af47bc8702af45ff6f2382c900c0786d77860b556d09849f70c89422",
+          "bytes": 7686
+        },
+        {
+          "path": "milestones/13-oscillatory/source/sha256.json",
+          "sha256": "a468e4a09180ce8eba4e01b95fb691829cadae8baab0ef6d8b8aafa60b9196c2",
+          "bytes": 647
+        },
+        {
+          "path": "milestones/13-oscillatory/source/verification.json",
+          "sha256": "228d22da46c051ef24159ececb63b0c80a1336e8906693c1808c765898f77a24",
+          "bytes": 619
+        },
+        {
+          "path": "milestones/13-oscillatory/source/verification.log",
+          "sha256": "228d22da46c051ef24159ececb63b0c80a1336e8906693c1808c765898f77a24",
+          "bytes": 619
+        },
+        {
+          "path": "milestones/13-oscillatory/source/verify.py",
+          "sha256": "f4f8a8f2ab5ed19c9c72bfcf5d9fc28083e78125f5ec220ea1c65e60d9de6eb1",
+          "bytes": 5513
+        }
+      ],
+      "pde_review_status": "pending",
+      "historical_time_basis": "preserved artifact creation timestamp",
+      "reconstruction_date": "2026-10-15",
+      "predecessor": "12-finite-time-entry",
+      "branch": "history/13-oscillatory",
+      "pull_request": null,
+      "verification": {
+        "replayed": [
+          {
+            "id": "13-oscillatory",
+            "command": [
+              "python3",
+              "verify.py"
+            ],
+            "scope": "exact Fourier moment checks; numerical Bessel diagnostics",
+            "exit_code": 0,
+            "seconds": 1.407,
+            "script_sha256": "f4f8a8f2ab5ed19c9c72bfcf5d9fc28083e78125f5ec220ea1c65e60d9de6eb1",
+            "log_path": "13-oscillatory.log",
+            "log_sha256": "228d22da46c051ef24159ececb63b0c80a1336e8906693c1808c765898f77a24",
+            "pde_review_status": "pending"
+          }
+        ],
+        "analytic_review": "pending"
+      }
     }
   ]
 }
