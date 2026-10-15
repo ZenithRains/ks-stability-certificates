@@ -34,7 +34,7 @@ The strongest certified ranges are:
 
 | Dimension | Endpoint $\alpha$ | Proof mechanism |
 | --- | --- | --- |
-| 1 | 91/100 = 0.91 | [Positive potential](theory/positive-potential-091.md) |
+| 1 | 73/80 = 0.9125 | [Density-floor feedback and piecewise entropy](theory/piecewise-floor-09125.md) |
 | 2–3 | 21/25 = 0.84 | [Radial Bessel calibration](theory/radial-calibration-20261015.md) |
 | 4–5 | 33/40 = 0.825 | [Odd-dimensional Bessel calibration](theory/odd-calibrations-20261015.md) |
 | 6–7 | 81/100 = 0.81 | [Odd-dimensional Bessel calibration](theory/odd-calibrations-20261015.md) |
@@ -51,6 +51,10 @@ Each row covers every positive $\alpha$ through its listed endpoint. Exact arith
 <!-- RESULTS:END -->
 
 These endpoints correspond to $\mu\ge2000\chi/1563$ and $\mu\ge500\chi/403$, respectively. Short-period, slowly varying, small-signal entry and modulated oscillatory data cover $0<\alpha<1$ under their additional hypotheses; see milestones 11–13 for the precise scope.
+
+### One-dimensional density-floor and piecewise-entropy track
+
+The [density-floor refinement](theory/piecewise-floor-09125.md) reaches $\alpha\le73/80$, equivalently $\mu\ge80\chi/73$. Positive half-line tests strengthen the signal square using an established density floor. Seven strict feedback stages yield a sharper eventual rectangle. A $C^{1,1}$ piecewise convex entropy and a continuous signal multiplier close the positive-potential dissipation on every segment product. The [piecewise contract](docs/contract-piecewise-1d.md) fixes the exact recipe. All 303 conditions pass over 846 complete Bernstein leaves, with a separate Fraction reconstruction of the floor chain, entropy primitives and cover.
 
 ### One-dimensional positive-potential track
 
@@ -81,7 +85,7 @@ The [odd-dimensional extension](theory/odd-calibrations-20261015.md) uses exact 
 
 ### Verification progress
 
-Each retained certificate is replayed under its established contract. The odd-dimensional verifier adds eight passing acceptance and rejection controls; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
+Each retained certificate is replayed under its established contract. All 64 tests pass, including eight odd-dimensional and ten piecewise acceptance and rejection controls; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
 
 `algebra-certified` records acceptance of the finite arithmetic conditions in the corresponding contract. Reviews of the PDE derivation, solution regularity, localization and large-time limits have their own records; see [verification](docs/verification.md) and the [review rubric](docs/review-rubric.md).
 
@@ -105,13 +109,14 @@ python -m checker_1d --output verification/fresh-1d-report.json
 python -m checker_radial --output verification/fresh-radial-report.json
 python -m checker_odd --output verification/fresh-odd-report.json
 python -m checker_potential_1d --output verification/fresh-potential-report.json
+python -m checker_piecewise_1d --output verification/fresh-piecewise-1d-report.json
 python -m unittest discover -s tests -v
 python tools/project_status.py --check --fresh-report verification/fresh-report.json
 python tools/check_import.py
 python tools/check_history.py
 ```
 
-The default checker reconstructs all four retained general-data certificates. The separate `checker_1d` reconstructs the retained one-dimensional kernel-square witnesses, and `checker_radial` reconstructs the retained radial witnesses. `checker_odd` reconstructs the three odd-dimensional records. `checker_potential_1d` reconstructs the positive-potential witness. Each prints `ALGEBRA CERTIFIED` with the checked scope. Dependency versions are pinned in [requirements.txt](requirements.txt). The [historical verification record](verification/history/summary.json) lists each earlier stage's own programs; the final checker covers the joint-entropy certificates from milestone 10. The interface between search and acceptance is described in [search/README.md](search/README.md).
+The default checker reconstructs all four retained general-data certificates. The separate `checker_1d` reconstructs the retained one-dimensional kernel-square witnesses, and `checker_radial` reconstructs the retained radial witnesses. `checker_odd` reconstructs the three odd-dimensional records. `checker_potential_1d` reconstructs the positive-potential witness, and `checker_piecewise_1d` reconstructs the density-floor and piecewise witness. Each prints `ALGEBRA CERTIFIED` with the checked scope. Dependency versions are pinned in [requirements.txt](requirements.txt). The [historical verification record](verification/history/summary.json) lists each earlier stage's own programs; the final checker covers the joint-entropy certificates from milestone 10. The interface between search and acceptance is described in [search/README.md](search/README.md).
 
 ## Reading guide
 
@@ -161,6 +166,8 @@ PRs #1–#15 have been merged into `main` in order. Each milestone preserves its
 | [certificates/](certificates/) | Fixed rational witnesses and subdivision receipts |
 | [checker/](checker/) | Exact arithmetic acceptance program for the original two dimension tracks |
 | [checker_potential_1d/](checker_potential_1d/) | One-dimensional positive-potential entropy verifier |
+| [checker_piecewise_1d/](checker_piecewise_1d/) | Positive density-floor and piecewise entropy verifier |
+| [certificates-piecewise-1d/](certificates-piecewise-1d/) | Fixed one-dimensional 0.9125 witness and complete cover |
 | [certificates-potential-1d/](certificates-potential-1d/) | Fixed positive-potential witness and exact cover |
 | [checker_radial/](checker_radial/) | Radial Bessel calibration and joint-entropy verifier |
 | [checker_odd/](checker_odd/) | Exact odd-dimensional kernel calibration verifier |

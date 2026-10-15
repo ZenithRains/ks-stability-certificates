@@ -1,0 +1,22 @@
+{
+  "contract_id": "ks-joint-entropy-piecewise-1d-v1",
+  "status": "fixed-witness-algebra-certified",
+  "alpha": "73/80",
+  "dimension_bound": "1",
+  "representation": "Integrated piecewise Legendre curvature for h and m=Gprime-c*alpha*r",
+  "h_segments": 19,
+  "signal_segments": 14,
+  "curvature_degree": 4,
+  "normalization": "hprime(1)=h(1)=G(1)=0; mean one-sided h curvature1",
+  "LP_target_margin": "1/100000",
+  "LP_shape_margin": "1/1000000",
+  "fixed_joint_margin": "1/10000000",
+  "fixed_shape_margins": "1/100000000",
+  "solver": "HiGHS dual simplex",
+  "solver_feasibility_tolerance": "1/1000000000",
+  "coefficient_denominator": 1000000000000000,
+  "separation": "Segment critical points, segment-product local minimization and exact Bernstein counterexample feedback",
+  "comparison": "Six positive normalized Gamma atoms and seven strict floor stages",
+  "coefficients_sha256": "ade2fcedefc72d1ce7918063b15cb470fad1696f50bc2c1ef70c24086b3313e0",
+  "acceptance_command": "python -m checker_piecewise_1d certificates-piecewise-1d/one-d-09125"
+}

@@ -5,3 +5,5 @@
 Reproduction commands are in [the refinement statement](../../theory/radial-refinement-084.md).
 
 The odd-dimensional arithmetic receipt reconstructs all three new records: 33 conditions, 514 leaves and maximum depth 13. The infrastructure review freezes the source and contract hashes. The scalar calibration review and three full-receipt reviews use separate standard-library Fraction programs, including every entropy polynomial and covering leaf. Reproduction commands appear in [the odd-dimensional proof](../../theory/odd-calibrations-20261015.md).
+
+The one-dimensional `73/80` record passes a seven-stage positive-floor comparison and all 303 piecewise entropy conditions, over 846 exact covering leaves at depth 15. Its arithmetic report includes the aggregate adjoint norm and every strict floor margin. The separate Fraction review reconstructs that entire chain and the full C1 entropy/multiplier cover. [The proof note](../../theory/piecewise-floor-09125.md) gives the endpoint and reproduction commands.
