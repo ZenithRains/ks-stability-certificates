@@ -130,6 +130,8 @@ The default checker reconstructs all four retained general-data certificates. Th
 
 The [literature and method review](docs/literature-and-methods.md) identifies the exact model and theorem scope of prior results. The [positive-potential review](docs/positive-potential-literature.md) attributes established inverse-elliptic energy methods and states the model-specific combination developed here. The [density-floor and piecewise-entropy review](docs/floor-piecewise-literature.md) identifies the primary obstacle-duality, Hilbert-space and polynomial-entropy precedents. The [static density-floor barrier](theory/density-floor-capacity-barrier.md) proves the exact mechanism threshold near 0.95315084229844.
 
+The [dimension-dependent positive-potential criterion](theory/dimension-dependent-potential-criterion.md) gives a further sufficient condition with an explicit Bochner trace penalty. Its whole-space proof permits nonnegative entropy curvature and supplies a concrete coefficient-search problem. The current accepted endpoints are listed above.
+
 ## Sources and research sequence
 
 The starting point is the literature criterion $\alpha^2\lambda<16$ for stability at small growth rates. Within that criterion's domain and hypotheses, $\mu>\chi$ satisfies the parameter condition whenever $0<\lambda\le16$. The first milestone [identifies the literature source and spatial domain](milestones/00-literature-small-growth/proof.md): the cited bounded Neumann-domain theorem and the separately recorded conditional whole-space derivation each state their own assumptions.
@@ -162,7 +164,7 @@ PRs #1–#15 have been merged into `main` in order. Each milestone preserves its
 
 | Location | Contents |
 | --- | --- |
-| [theory/](theory/) | Proofs and PDF for the two current coefficient records |
+| [theory/](theory/) | Analytic proofs, research notes and the original proof PDF |
 | [certificates/](certificates/) | Fixed rational witnesses and subdivision receipts |
 | [checker/](checker/) | Exact arithmetic acceptance program for the original two dimension tracks |
 | [checker_potential_1d/](checker_potential_1d/) | One-dimensional positive-potential entropy verifier |

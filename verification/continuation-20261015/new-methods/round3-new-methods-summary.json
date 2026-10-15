@@ -1,0 +1,45 @@
+{
+  "research_date": "2026-10-15",
+  "status": "conditional-criterion-proved-no-new-endpoint",
+  "analytic_result": [
+    "nonnegative-concave-F strong trace criterion",
+    "dimension-dependent affine reduction with sigma=2(D-1)/(3D)",
+    "convex entropy with h_second_derivative>=0",
+    "whole-space localized closure by second integration by parts",
+    "correct floor-shift cross term and explicit periodic counterexample"
+  ],
+  "independent_review": "docs/reviews/nonnegative-curvature-20261015.md",
+  "target_search": {
+    "dimension_upper_bound": 3,
+    "alpha": "17/20",
+    "comparison_K": "894397/1000000",
+    "a": "82729/250000",
+    "V": "559041/500000",
+    "M": "2395743/500000",
+    "exact_full_rectangle_candidate": false,
+    "representations_tried": [
+      "piecewise positive-potential with Gprime>=c*alpha*M",
+      "piecewise strong trace correction with Gtildeprime>=c*alpha*r",
+      "degree-six thin equilibrium layers",
+      "separate c=1 normalization"
+    ],
+    "node_LP_observation": "feasible necessary node relaxations; these do not establish the analytic criterion",
+    "finer_node_run": "96-point Chebyshev/logarithmic refinement interrupted before conclusion"
+  },
+  "files": {
+    "theory/dimension-dependent-potential-criterion.md": "522234ce943eb01ad4ca6eb9947b2dcbdc6dff5f32d12906604f935caf44a200",
+    "docs/reviews/nonnegative-curvature-20261015.md": "b81e849b787f44a442278a3019fc7caf79546d0cb2034afcfd77a07c2ad25468",
+    "verification/continuation-20261015/new-methods/verify_bochner_identity.py": "368f392edfcd14752c284aa0304279f57ba00ee5fbe085e95ff4c0375c872d0b",
+    "verification/continuation-20261015/new-methods/verify_localized_identities.py": "83f2e03763e80759db086e82908ec578b1c28812bfcf0cb73d41b7593926108c",
+    "verification/continuation-20261015/new-methods/exact-bochner-examples.json": "e8a8a637e5bf9d7b3f06cc3762b582ab8af94c586a5f1874f2b577ff4fe4ceb3",
+    "verification/continuation-20261015/new-methods/exact-localized-examples.json": "4a716e46cbfc8c0e3727d8f8a54c6e8adc2bac9600235b39fc459dd3fd3f41ad"
+  },
+  "path_base": "repository-root",
+  "theory_note": "theory/dimension-dependent-potential-criterion.md",
+  "review_scope": "Independent AI review; external PDE review pending. The copied review treats the one-dimensional nonnegative-curvature specialization; the theory note proves the dimension-dependent criterion.",
+  "arithmetic_scope": "Exact Fourier identity examples only; no new fixed coefficient endpoint.",
+  "replay_commands": [
+    "python3 verification/continuation-20261015/new-methods/verify_bochner_identity.py",
+    "python3 verification/continuation-20261015/new-methods/verify_localized_identities.py"
+  ]
+}

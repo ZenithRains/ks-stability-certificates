@@ -51,3 +51,5 @@ milestone and state the effect on existing results. Follow the
 [contribution guide](contributing.md) and [review rubric](review-rubric.md).
 
 The [static density-floor barrier](../theory/density-floor-capacity-barrier.md) fixes the all-floor limit near `0.95315084229844` for pointwise signal-capacity to scalar-density feedback. Spatial correlations, trajectory estimates and additional joint dissipation provide distinct directions beyond that mechanism. The [primary-source comparison](floor-piecewise-literature.md) attributes the established constructive tools and the model-specific formulas.
+
+The [dimension-dependent positive-potential criterion](../theory/dimension-dependent-potential-criterion.md) provides an additional search cone. Its minimal form preserves the corrected one-dimensional multiplier derivative and adds the explicit trace penalty `sigma_D=2(D-1)/(3D)`. Convex entropies may have zero curvature away from equilibrium. The next coefficient task is a full-rectangle witness satisfying this criterion and a separately certified comparison rectangle.
