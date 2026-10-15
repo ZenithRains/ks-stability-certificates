@@ -56,6 +56,10 @@ These endpoints correspond to $\mu\ge2000\chi/1563$ and $\mu\ge500\chi/403$, res
 
 The [density-floor refinement](theory/piecewise-floor-09125.md) reaches $\alpha\le73/80$, equivalently $\mu\ge80\chi/73$. Positive half-line tests strengthen the signal square using an established density floor. Seven strict feedback stages yield a sharper eventual rectangle. A $C^{1,1}$ piecewise convex entropy and a continuous signal multiplier close the positive-potential dissipation on every segment product. The [piecewise contract](docs/contract-piecewise-1d.md) fixes the exact recipe. All 303 conditions pass over 846 complete Bernstein leaves, with a separate Fraction reconstruction of the floor chain, entropy primitives and cover.
 
+### Continuous entropy optimization
+
+The [continuous optimization framework](theory/continuum-entropy-optimization.md) studies the complete convex-entropy function class on a fixed comparison rectangle. Its completed BV relaxation attains an optimum and has strong value duality; finite atomic upper bounds converge to that relaxed value. With explicit curvature and Lipschitz caps, finite LP lower and upper bounds converge to the regular optimum. The [research interface](docs/contract-continuum-research.md) specifies exact curvature-kernel replay and its separate review records. The regular-to-BV equality and the optimization over comparison rectangles are the next limit questions.
+
 ### One-dimensional positive-potential track
 
 The [positive-potential proof](theory/positive-potential-091.md) reaches $\alpha\le91/100$, equivalently $\mu\ge100\chi/91$. It adds $\gamma\int(u-1)B(u-1)/2$ to the density entropy and uses the one-dimensional identity $\int u(v')^2=\int v(v')^2$. The new cubic reaction term closes a joint entropy certificate under the [positive-potential contract](docs/contract-potential-1d.md). Its [AI analytic review](docs/reviews/positive-potential-20261015.md) proves whole-space localization and the smaller-parameter extension.
@@ -85,7 +89,7 @@ The [odd-dimensional extension](theory/odd-calibrations-20261015.md) uses exact 
 
 ### Verification progress
 
-Each retained certificate is replayed under its established contract. All 64 tests pass, including eight odd-dimensional and ten piecewise acceptance and rejection controls; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
+Each retained certificate is replayed under its established contract. All 73 tests pass, including eight odd-dimensional, ten piecewise and nine continuous-primal acceptance and rejection controls; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
 
 `algebra-certified` records acceptance of the finite arithmetic conditions in the corresponding contract. Reviews of the PDE derivation, solution regularity, localization and large-time limits have their own records; see [verification](docs/verification.md) and the [review rubric](docs/review-rubric.md).
 

@@ -86,3 +86,7 @@ provides the project introduction and contribution entry points.
 [PR #38](https://github.com/ZenithRains/ks-stability-certificates/pull/38) attributes the density-floor and piecewise entropy construction to its precise primary precedents and proves the exact static-floor feedback barrier near `0.95315084229844`. An explicit positive-density trial, smooth approximation and exact cubic isolation establish its scope; the bound concerns that static scalar comparison mechanism.
 
 [PR #39](https://github.com/ZenithRains/ks-stability-certificates/pull/39) proves a conditional dimension-dependent positive-potential criterion using a nonnegative concave signal weight and the Bochner trace estimate. It also proves a nonnegative-curvature entropy extension with whole-space localization, records exact Fourier identity checks and preserves the corrected constant-shift diagnostic. The accepted coefficient endpoints retain their values.
+
+## Continuous entropy limit research
+
+[PR #40](https://github.com/ZenithRains/ks-stability-certificates/pull/40) formulates globally normalized continuous entropy optimization, proves compact completed-BV existence and strong value duality, and gives a two-sided convergent hierarchy under explicit regularity caps. It introduces exact continuous-kernel and Bernstein-mesh research replay with rejection controls and separate AI review. The established coefficient acceptance programs retain their contracts.

@@ -1,0 +1,50 @@
+{
+  "reviewer": "Codex AI subagent; shared mathematical sources/tools, independent kernel reconstruction and primal integration/cover review",
+  "status": "continuous research interface and two replay-source reviews passed",
+  "external_PDE_review": "pending",
+  "source_artifacts_SHA256": {
+    "docs/contract-continuum-research.md": "e9dd4d39fd3034289b4745f97d3fe11885bb6deffc863266d9c0b958c29d22ce",
+    "verification/continuum-20261015/dual/replay_mass_dual.py": "f5c35bd5fc58ff6d3229a4c495d67f0a5e89628218fdaf4b1a3359d68756264f",
+    "verification/continuum-20261015/dual/check_controls.py": "bb108ec5898bf335e910650b6200aeaf5d37b444eec5e66583b5486823618218",
+    "verification/continuum-20261015/dual/controls-receipt.json": "a82367660103dba14e6e8aac54230b9b03e7dd75e32da5b23cabfd40f737fef7",
+    "research/continuum-20261015/primal/exact_primal.py": "167b55150e9eec414acc516b60c1cfdb846db7445dd5ec1d8736d0c6c45abd85",
+    "tests/test_continuum_primal.py": "8e66483949dc6a3a0959edf1d4d5833f2e5dc7841d3e1ed7a3739ad66358c325",
+    "verification/continuum-20261015/primal-input-controls.json": "de753b13f0a4dd356a88e8b590858b81617ed1203cfe2c520f00f61247bf618e",
+    "verification/one-dimensional-20261015/independent_receipt_review.py": "f2a13103feb4d7a0c37467218e2f76c1e16619ceef7bbce25e92d4c088e728b9"
+  },
+  "dual_source_review": {
+    "nonnegative_exact_W_normalized_weights": "passed",
+    "positive_W_guard_before_division": "passed",
+    "entire_density_affine_intervals_both_sides": "passed",
+    "entire_signal_step_intervals": "passed",
+    "scalar_c_kernel_and_sign": "passed",
+    "upward_exact_rounding": "passed",
+    "conversion_length_guard": "passed",
+    "source_independent_of_optimization": "passed",
+    "eight_rejection_controls_fresh_replayed": true,
+    "valid_fixture_largest_kernel": "2"
+  },
+  "primal_source_review": {
+    "bounded_closed_data_schema_and_canonical_rationals": "passed",
+    "duplicate_float_bool_rejections": "passed",
+    "complete_knots_and_strict_shape_controls": "passed",
+    "global_mass_one": "passed",
+    "anchored_h_hprime_G_integration": "passed",
+    "all_product_rectangles_and_closed_equilibrium_triangles": "passed",
+    "complete_two_child_Bernstein_cover": "passed",
+    "source_and_shared_primitive_hashes": "passed",
+    "unit_controls": {
+      "positive_complete_cover": 1,
+      "malformed_rejections": 8,
+      "failures": 0
+    }
+  },
+  "contract_scope_review": [
+    "Only normalized-margin bounds on a stated fixed rectangle are certified.",
+    "A positive upper bound is not infeasibility and gives no new alpha endpoint.",
+    "The standard-library research primal supports finer meshes under a separate name.",
+    "Old coefficient contracts, checker sources and archived records remain unchanged.",
+    "Regular/BV classes and external independent PDE review remain separate."
+  ],
+  "data_review_status": "Fixed data and final artifact hashes have separate review records; source review uses built-in fixtures."
+}

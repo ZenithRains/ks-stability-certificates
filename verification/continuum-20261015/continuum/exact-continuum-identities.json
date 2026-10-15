@@ -1,0 +1,43 @@
+{
+  "source_bindings": {
+    "path_base": "repository-root",
+    "theory": "theory/continuum-entropy-optimization.md",
+    "theory_sha256": "f83bf3de898ea9261efcc463530ffadc55e18759568cbdbd0d97ebd6585a147c",
+    "verifier": "verification/continuum-20261015/continuum/verify_continuum_identities.py",
+    "verifier_sha256": "9649e8e21c73d868f613d40227979fb887ecda1166e70768b63ee9b9f1c6bc87"
+  },
+  "status": "exact-continuum-identities-passed",
+  "kernel_cases": 20,
+  "chart_cases": 72,
+  "mass_preserving_interpolant_cases": 12,
+  "atom_discontinuity": {
+    "limiting_jump": "-1/4",
+    "approximants": [
+      {
+        "n": 10,
+        "left_joint": "-91/400",
+        "right_joint": "0"
+      },
+      {
+        "n": 100,
+        "left_joint": "-991/4000",
+        "right_joint": "0"
+      },
+      {
+        "n": 1000,
+        "left_joint": "-9991/40000",
+        "right_joint": "0"
+      }
+    ]
+  },
+  "singular_regularization_example": {
+    "alpha": "9/10",
+    "local_box_a": "1023/1024",
+    "local_box_M_and_V": "1025/1024",
+    "unnormalized_delta": "1/640",
+    "global_mass": "3/32",
+    "normalized_delta_lower_bound": "1/60",
+    "curvature_and_m": "integrable inverse-square-root singularities",
+    "scope": "local regularity example; no general-data endpoint and no relaxation-gap claim"
+  }
+}
