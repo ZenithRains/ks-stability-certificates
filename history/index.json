@@ -1234,7 +1234,7 @@
       "reconstruction_date": "2026-10-15",
       "predecessor": "13-oscillatory",
       "branch": "history/14-verifier-infrastructure",
-      "pull_request": null,
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/15",
       "verification": {
         "replayed": [],
         "analytic_review": "pending"
