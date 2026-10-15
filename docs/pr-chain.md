@@ -56,3 +56,19 @@ provides the project introduction and contribution entry points.
 [PR #28](https://github.com/ZenithRains/ks-stability-certificates/pull/28) advances the same frozen one-dimensional kernel-square contract to `901/1000`, preserving the `9/10` and `4501/5000` witnesses. Exact Bernstein verification and separate Fraction reconstruction pass all 277 covering leaves.
 
 [PR #29](https://github.com/ZenithRains/ks-stability-certificates/pull/29) establishes the positive-potential contract and verifier with a complete localized-energy proof and separate AI reviews. [PR #30](https://github.com/ZenithRains/ks-stability-certificates/pull/30) supplies the one-dimensional `91/100` C² witness: eleven conditions, 196 exact covering leaves and a separate Fraction reconstruction.
+
+[PR #31](https://github.com/ZenithRains/ks-stability-certificates/pull/31) records the old one-dimensional entropy mechanism's exact `91/100` ceiling, the sharp dimension-uniform signal constant, and primary-source attribution for the radial and positive-potential methods.
+
+## Project and verification continuation, PRs 16–24
+
+| PR | Increment |
+| --- | --- |
+| [#16](https://github.com/ZenithRains/ks-stability-certificates/pull/16) | Publish the verified v0.1.0 reconstruction snapshot |
+| [#17](https://github.com/ZenithRains/ks-stability-certificates/pull/17) | AI analytic audit of research PRs 1–15 |
+| [#18](https://github.com/ZenithRains/ks-stability-certificates/pull/18) | Explain the project, goal, provenance and contribution path |
+| [#19](https://github.com/ZenithRains/ks-stability-certificates/pull/19) | State project information directly and add citation metadata |
+| [#20](https://github.com/ZenithRains/ks-stability-certificates/pull/20) | Default English README with a complete Chinese edition |
+| [#21](https://github.com/ZenithRains/ks-stability-certificates/pull/21) | Exact joint-entropy endpoints 0.7815 and 0.806 |
+| [#22](https://github.com/ZenithRains/ks-stability-certificates/pull/22) | Separate one-dimensional kernel-square contract and verifier |
+| [#23](https://github.com/ZenithRains/ks-stability-certificates/pull/23) | One-dimensional fixed witness at 0.9 |
+| [#24](https://github.com/ZenithRains/ks-stability-certificates/pull/24) | Exact function-class ceilings for the original comparison rectangles |
