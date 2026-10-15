@@ -21,7 +21,7 @@ retarget the next PR to main as needed. The ordering and evidence policy is in
 | 11 | [PR #12](https://github.com/ZenithRains/ks-stability-certificates/pull/12) | prove short-period contraction and disprove density-signal cone invariance |
 | 12 | [PR #13](https://github.com/ZenithRains/ks-stability-certificates/pull/13) | prove finite-time entry for arbitrary-amplitude slowly varying data |
 | 13 | [PR #14](https://github.com/ZenithRains/ks-stability-certificates/pull/14) | enter from a small signal and admit large fine oscillations |
-| 14 | To be created | freeze the checker after reconstructing the research history |
+| 14 | [PR #15](https://github.com/ZenithRains/ks-stability-certificates/pull/15) | freeze the checker after reconstructing the research history |
 
 The Fourier branch is interleaved by preserved artifact time; a total dialogue
 message order between parallel conversations is not claimed. The core coefficient
