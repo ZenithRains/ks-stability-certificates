@@ -63,3 +63,5 @@ The [fixed optimization bounds](../theory/continuum-margin-bounds.md) bracket th
 The [one-dimensional `4563/5000` record](../theory/piecewise-floor-09126.md) uses the established comparison and coefficient contract. The next coefficient search can combine sharper floor calibration with the global contact blocks and continuous optimum theory.
 
 The [central-strip detachment block](../theory/continuum-contact-detachment.md) gives an explicit contact-to-detached continuation and a lower multiplier compatible with the adjoint constraint. Its remaining construction tasks are the lower-density and above-equilibrium density extensions and a strict positive margin across the full rectangle.
+
+The [upper-signal envelope](../theory/continuum-upper-signal-envelope.md) fully characterizes homogeneous positive single-fiber elimination and strengthens the necessary signal bound with the axis obstacle. Further upper certificates can couple different signal fibers or use this nonhomogeneous information; finite scalar maxima admit exact rational root and value enclosures.

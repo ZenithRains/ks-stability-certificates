@@ -1,0 +1,33 @@
+{
+  "schema": "upper-signal-rational-maximum-brackets-v1",
+  "scope": "Frozen rational brackets for algebraic scalar-maximization examples; no PDE witness is asserted.",
+  "examples": [
+    {
+      "alpha": "73/80",
+      "a": "2688938413/5000000000",
+      "r": "10443217281/10000000000",
+      "c": "1",
+      "delta": "1/2000",
+      "stationary_u_lower": "24243995536361/25000000000000",
+      "stationary_u_upper": "19395196429089/20000000000000"
+    },
+    {
+      "alpha": "73/80",
+      "a": "2688938413/5000000000",
+      "r": "10443217281/10000000000",
+      "c": "1",
+      "delta": "1/4000",
+      "stationary_u_lower": "97210558648053/100000000000000",
+      "stationary_u_upper": "48605279324027/50000000000000"
+    },
+    {
+      "alpha": "73/80",
+      "a": "2688938413/5000000000",
+      "r": "10443217281/10000000000",
+      "c": "1",
+      "delta": "1/1000000",
+      "stationary_u_lower": "97359001591703/100000000000000",
+      "stationary_u_upper": "12169875198963/12500000000000"
+    }
+  ]
+}

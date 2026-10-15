@@ -1,0 +1,20 @@
+{
+  "schema": "upper-signal-envelope-proof-provenance-v1",
+  "starting_joint_criterion": {
+    "primary_source": "theory/positive-potential-091.md",
+    "scope": "Positive-potential energy and the one-dimensional joint dissipation criterion."
+  },
+  "axis_and_lower_signal_inputs": {
+    "primary_source": "theory/continuum-global-obstacles.md",
+    "scope": "Negative-power axis obstacle, its derivative consequence, lower-signal cumulative multiplier mass, and the normalized margin bound."
+  },
+  "contact_geometry": {
+    "primary_source": "theory/continuum-contact-equations.md",
+    "scope": "The exceptional characteristic contact coordinates also identify the first upper adjoint endpoint resonance."
+  },
+  "upper_signal_derivations": {
+    "primary_source": "theory/continuum-upper-signal-envelope.md",
+    "scope": "Self-contained cutoff separation, positive endpoint normalization, entropy-free upper envelope, scalar maximum classification, and the strengthened mass bound."
+  },
+  "arithmetic_scope": "The verifier accepts rational identities, root and value brackets, and conditional normalized-margin bounds on explicit rectangles."
+}

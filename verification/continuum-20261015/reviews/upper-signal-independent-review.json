@@ -1,0 +1,43 @@
+{
+  "reviewer": "Codex AI subagent; independent analytic derivations and direct Fraction bracket/mass replay, with shared model and prior axis/adjoint results",
+  "status": "upper-signal classification, singular normalization, necessary envelope and exact examples independently passed",
+  "external_independent_PDE_review": "pending",
+  "material_issues": [],
+  "theory_scope": "One-dimensional positive-potential coefficient criterion on a fixed positive comparison rectangle; convex anchored C1 h and anchored Lipschitz G with Gprime>=c*alpha*r a.e.; c>=0 and delta>0.",
+  "approved_claims": [
+    "The two separating convex entropies classify every finite positive single-upper-fiber homogeneous entropy annihilator: its density support is exactly restricted to [max(a,t),1].",
+    "The quotient over positive annihilator measures is a probability average, giving the stated pointwise homogeneous envelope; its zero-margin c part is already controlled by the gradient baseline.",
+    "At a<t<1<r, eta<0 gives divergent positive adjoint normalization concentrated at t; the normalized joint limit preserves the alpha*h(t) term in the characteristic-point inequality.",
+    "The density-axis negative-power obstacle and derivative inequality have the correct signs to imply the full-interval h-free enhanced envelope.",
+    "For alpha>1/2, the stationary numerator increases then decreases and is negative at equilibrium; the global maximum consists of the left endpoint and at most one decreasing-branch stationary maximum.",
+    "The rational substitution s=u^n and derivative sign criterion give a complete exact isolation of that maximum, with outward rational value enclosures.",
+    "The left multiplier mass, right envelope mass, axis curvature mass and potential coefficient sum yield the displayed stronger normalized-margin upper bound.",
+    "Each of the five fixed boxes has a strictly positive remaining c coefficient, so the accepted rational reciprocal is a valid global-mass-one upper bound."
+  ],
+  "validation": {
+    "canonical_source_and_input_review": "pure standard-library Fraction acceptance; frozen rational brackets; no optimization or floating arithmetic in the accepted source",
+    "independent_scalar_examples": 3,
+    "independent_fixed_box_mass_bounds": 5,
+    "independent_integer_power_isolations": "both axis and upper-signal negative powers checked in every box",
+    "author_formal_polynomial_identities": 8,
+    "portable_fresh_replay": "same relative tree copied into an isolated checkout, executed with python -S from /tmp; exact receipt byte-for-byte equals archive",
+    "local_links_resolved": 6,
+    "independent_Fraction_record_SHA256": "d87b604a168f197106af05be9d3a17c363922b57aff855866be6934802e7235b"
+  },
+  "limits_of_claim": [
+    "The scalar-maximization examples are algebraic demonstrations, rather than primal entropy witnesses.",
+    "The normalized upper bounds refer to their stated comparison rectangles.",
+    "This necessary-condition package introduces no general-data alpha endpoint and no PDE-instability statement."
+  ],
+  "manifest_path": "verification/continuum-20261015/upper-signal/sha256-manifest.json",
+  "manifest_SHA256": "1a6c3e53d3fb492ebd321e220aaa92a5e9e5e921111d05f5ebb79fdd04cee9aa",
+  "canonical_artifacts_SHA256": {
+    "theory/continuum-upper-signal-envelope.md": "9bc255d3a3f7706e27bfb5f81edd75ad8ccba6319de2f6be46d31c7f94bb3fca",
+    "verification/continuum-20261015/upper-signal/verify_upper_signal.py": "8c92ebe5b62ca5601f3d9db983169654f42733bc92101b04e5700f893f17f8d2",
+    "verification/continuum-20261015/upper-signal/boxes.json": "6a8d73b220c535793da7e3025e640d44aa3bd840a3289975e141c7cb01b2fc0c",
+    "verification/continuum-20261015/upper-signal/maximum-brackets.json": "b347b6f9feb8aee5dc306dd8cb417b48ebd23369f490f1b9172845aaa540f128",
+    "verification/continuum-20261015/upper-signal/provenance.json": "e22b1448499aca3a6216ae739711b3c06ec9fa3a3bdc94be7405521283d77e62",
+    "verification/continuum-20261015/upper-signal/verification-notes.md": "553f7332e6b1c3b6663048e0ab610729b4a903f050284418c2765f4ac4b7fcc4",
+    "verification/continuum-20261015/upper-signal/exact-receipt.json": "c8e34c2df082dffd64c638a3a16d6cf473cd9a9c001923c69f25d93810d20dab"
+  }
+}
