@@ -6,7 +6,7 @@
 
 **研究目标：对具有正空间下确界的有界一致连续初值，在全空间、任意维数和正增长率下，建立全局有界经典解在阻尼大于趋化强度 $\mu>\chi$ 时的一致指数稳定性。** 项目沿两条主线推进：一般初值的系数改进，以及针对受限初值、覆盖完整 $\mu>\chi$ 范围的入域与空间尺度判据。
 
-[当前端点与证明](theory/alpha-search-20261015.md) · [逐 PR 数学复核](docs/reviews/pde-20261015.md) · [研究历史](docs/pr-chain.md) · [参与研究](CONTRIBUTING.md) · [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)
+[一般初值证明](theory/alpha-search-20261015.md) · [一维新机制证明](theory/one-dimensional-090.md) · [逐 PR 数学复核](docs/reviews/pde-20261015.md) · [研究历史](docs/pr-chain.md) · [参与研究](CONTRIBUTING.md) · [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)
 
 ## 研究问题
 
@@ -28,7 +28,7 @@ $$
 
 ## 当前结果与审查状态
 
-以下两条一般初值记录适用于任意 $\lambda>0$。假设解是全局有界经典解，$u_0\in BUC(\mathbb R^d)$，且 $\inf u_0>0$。初始偏差使用一致范数描述。表中端点为 $\alpha=\chi/\mu$ 的上界，详细假设固定在 [数学合同](docs/contract.md) 中。
+以下一般初值记录适用于任意 $\lambda>0$。假设解是全局有界经典解，$u_0\in BUC(\mathbb R^d)$，且 $\inf u_0>0$。初始偏差使用一致范数描述。表中端点为 $\alpha=\chi/\mu$ 的上界，详细假设固定在 [数学合同](docs/contract.md) 中。
 
 <!-- RESULTS:BEGIN -->
 | 维数范围 | 精确端点 | 小数值 | 算术状态 | PDE 审查 |
@@ -39,11 +39,23 @@ $$
 
 它们分别对应 $\mu\ge2000\chi/1563$ 和 $\mu\ge500\chi/403$。短周期、缓变、小信号入域及调制振荡初值在其附加条件下覆盖 $0<\alpha<1$，具体范围见历史 11–13。
 
-截至 2026-10-15，两条当前选定证书的 22 项连续域不等式、392 个细分矩形及 27 项测试通过；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md) 完成 PR #1–#15 的解析重推、范围核对与 13 项符号恒等式检查。审查进度：AI 解析复核已完成；外部独立数学审查待审。
+### 一维核平方轨道
 
-`algebra-certified` 表示通过固定合同中的有限算术条件。PDE 推导、解的正则性、局部化和大时间极限的审查另有记录，见 [验证范围](docs/verification.md) 与 [审查标准](docs/review-rubric.md)。
+[一维证明](theory/one-dimensional-090.md)利用精确 Bessel 核得到更强的信号平方分解与比较矩形。它适用于相同的全局有界经典解、正下确界 BUC 初值类，以及任意 $\lambda>0$。
 
-[2026-10-15 系数搜索](docs/reviews/alpha-search-20261015.md)记录新的精确见证，以及采用独立 Fraction 实现对完整覆盖的重建。
+| 维数范围 | 精确端点 | 小数值 | 算术状态 | PDE 审查 |
+| --- | --- | --- | --- | --- |
+| 一维核平方 | 9/10 | 0.9 | algebra-certified | pending |
+
+这给出一维条件 $\mu\ge10\chi/9$。接受规则固定在[一维合同](docs/contract-1d.md)中。
+
+### 验证进度
+
+截至 2026-10-15，三条当前选定证书的 33 项连续域不等式、511 个细分矩形及 27 项测试通过；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md) 完成 PR #1–#15 的解析重推、范围核对与 13 项符号恒等式检查。审查进度：AI 解析复核已完成；外部独立数学审查待审。
+
+`algebra-certified` 表示通过对应合同中的有限算术条件。PDE 推导、解的正则性、局部化和大时间极限的审查另有记录，见 [验证范围](docs/verification.md) 与 [审查标准](docs/review-rubric.md)。
+
+[2026-10-15 系数搜索](docs/reviews/alpha-search-20261015.md)与[一维审查](docs/reviews/one-dimensional-090-20261015.md)记录新的精确见证，以及采用独立 Fraction 实现对完整覆盖的重建。
 
 ## 快速复现
 
@@ -57,19 +69,20 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 
 python -m checker --output verification/fresh-report.json
+python -m checker_1d --output verification/fresh-1d-report.json
 python -m unittest discover -s tests -v
 python tools/project_status.py --check --fresh-report verification/fresh-report.json
 python tools/check_import.py
 python tools/check_history.py
 ```
 
-默认 checker 重建保留的全部四个证书，输出 `ALGEBRA CERTIFIED` 及检查范围。依赖版本固定在 [requirements.txt](requirements.txt)。[历史核验记录](verification/history/summary.json) 列出较早各阶段自己的程序；最终 checker 覆盖历史 10 的联合熵证书。搜索过程与接受条件的接口见 [search/README.md](search/README.md)。
+默认 checker 重建原两条维数轨道保留的全部四个证书；独立的 `checker_1d` 重建一维核平方见证。两者均输出 `ALGEBRA CERTIFIED` 及检查范围。依赖版本固定在 [requirements.txt](requirements.txt)。[历史核验记录](verification/history/summary.json) 列出较早各阶段自己的程序；最终 checker 覆盖历史 10 的联合熵证书。搜索过程与接受条件的接口见 [search/README.md](search/README.md)。
 
 ## 如何阅读
 
 | 读者目标 | 入口 |
 | --- | --- |
-| 理解当前最强结果及证明机制 | [当前证明补充](theory/alpha-search-20261015.md)、[主证明 TeX](theory/refined_stabilization.tex)、[PDF](theory/refined_stabilization.pdf)、[解析复核](docs/reviews/pde-20261015.md) |
+| 理解当前最强结果及证明机制 | [一般初值证明补充](theory/alpha-search-20261015.md)、[一维证明](theory/one-dimensional-090.md)、[主证明 TeX](theory/refined_stabilization.tex)、[PDF](theory/refined_stabilization.pdf)、[解析复核](docs/reviews/pde-20261015.md) |
 | 确认适用的参数、维数与初值 | [模型](docs/model.md)、[数学合同](docs/contract.md)、各历史阶段的声明 |
 | 从头追踪发现过程与失败机制 | 下方历史表、[完整 PR 顺序](docs/pr-chain.md) |
 | 检查一个固定候选是否通过 | [验证说明](docs/verification.md)、[证书目录](certificates/) |
@@ -109,7 +122,9 @@ PR #1–#15 已按顺序合入 `main`。每个阶段保留当时的结论与假�
 | --- | --- |
 | [theory/](theory/) | 当前两条系数记录的证明与 PDF |
 | [certificates/](certificates/) | 固定有理数见证与细分回执 |
-| [checker/](checker/) | 精确算术接受程序 |
+| [checker/](checker/) | 原两条维数轨道的精确算术接受程序 |
+| [checker_1d/](checker_1d/) | 一维核平方验证器 |
+| [certificates-1d/](certificates-1d/) | 固定的一维核平方见证与覆盖 |
 | [milestones/](milestones/) | 各研究阶段的声明、原始材料与校验哈希 |
 | [history/](history/) | 重构顺序与来源索引 |
 | [counterexamples/](counterexamples/) | 单独整理的非局部熵反例；其他反例保留在相应历史阶段 |

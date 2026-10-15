@@ -6,7 +6,7 @@ This project records AI-assisted research on asymptotic stability for the logist
 
 **Research goal: establish uniform exponential stabilization whenever $\mu>\chi$ for global bounded classical solutions on the whole space, in every dimension and for every positive growth rate, with bounded uniformly continuous initial density and positive spatial infimum.** The project advances two tracks: coefficient improvements for general data, and entry and spatial-scale criteria for restricted data that cover the full $\mu>\chi$ range.
 
-[Current bounds and proof](theory/alpha-search-20261015.md) · [PR-by-PR mathematical audit](docs/reviews/pde-20261015.md) · [Research history](docs/pr-chain.md) · [Contribute](CONTRIBUTING.md) · [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)
+[General-data proofs](theory/alpha-search-20261015.md) · [One-dimensional proof](theory/one-dimensional-090.md) · [PR-by-PR mathematical audit](docs/reviews/pde-20261015.md) · [Research history](docs/pr-chain.md) · [Contribute](CONTRIBUTING.md) · [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)
 
 ## Research problem
 
@@ -28,7 +28,7 @@ Each research increment forms an inspectable record: a new parameter range, proo
 
 ## Current results and review status
 
-The two general-data records below apply to every $\lambda>0$. They assume a global bounded classical solution, $u_0\in BUC(\mathbb R^d)$ and $\inf u_0>0$. The initial deviation is measured in the uniform norm. Each endpoint is an upper bound for $\alpha=\chi/\mu$; detailed hypotheses are fixed in the [mathematical contract](docs/contract.md).
+The general-data records below apply to every $\lambda>0$. They assume a global bounded classical solution, $u_0\in BUC(\mathbb R^d)$ and $\inf u_0>0$. The initial deviation is measured in the uniform norm. Each endpoint is an upper bound for $\alpha=\chi/\mu$; detailed hypotheses are fixed in the [mathematical contract](docs/contract.md).
 
 <!-- RESULTS:BEGIN -->
 | Track | Exact endpoint | Decimal | Arithmetic | PDE review |
@@ -39,11 +39,23 @@ The two general-data records below apply to every $\lambda>0$. They assume a glo
 
 These endpoints correspond to $\mu\ge2000\chi/1563$ and $\mu\ge500\chi/403$, respectively. Short-period, slowly varying, small-signal entry and modulated oscillatory data cover $0<\alpha<1$ under their additional hypotheses; see milestones 11–13 for the precise scope.
 
-As of 2026-10-15, the two selected certificates pass 22 continuous-domain inequalities over 392 subdivision rectangles, and all 27 tests pass; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
+### One-dimensional kernel-square track
 
-`algebra-certified` records acceptance of the finite arithmetic conditions in the frozen contract. Reviews of the PDE derivation, solution regularity, localization and large-time limits have their own records; see [verification](docs/verification.md) and the [review rubric](docs/review-rubric.md).
+The [one-dimensional proof](theory/one-dimensional-090.md) uses the exact Bessel kernel to obtain a stronger signal square and comparison rectangle. It applies to the same global bounded classical solution and positive-infimum BUC data class, for every $\lambda>0$.
 
-The [2026-10-15 coefficient search](docs/reviews/alpha-search-20261015.md) records the new exact witnesses and an independent Fraction reconstruction of their complete covers.
+| Track | Exact endpoint | Decimal | Arithmetic | PDE review |
+| --- | --- | --- | --- | --- |
+| Dimension 1, kernel square | 9/10 | 0.9 | algebra-certified | pending |
+
+This gives $\mu\ge10\chi/9$ in dimension one. Its acceptance rules are fixed in the [one-dimensional contract](docs/contract-1d.md).
+
+### Verification progress
+
+As of 2026-10-15, the three selected certificates pass 33 continuous-domain inequalities over 511 subdivision rectangles, and all 27 tests pass; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
+
+`algebra-certified` records acceptance of the finite arithmetic conditions in the corresponding contract. Reviews of the PDE derivation, solution regularity, localization and large-time limits have their own records; see [verification](docs/verification.md) and the [review rubric](docs/review-rubric.md).
+
+The [2026-10-15 coefficient search](docs/reviews/alpha-search-20261015.md) and [one-dimensional review](docs/reviews/one-dimensional-090-20261015.md) record the new exact witnesses and independent Fraction reconstruction of their complete covers.
 
 ## Quick reproduction
 
@@ -57,19 +69,20 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 
 python -m checker --output verification/fresh-report.json
+python -m checker_1d --output verification/fresh-1d-report.json
 python -m unittest discover -s tests -v
 python tools/project_status.py --check --fresh-report verification/fresh-report.json
 python tools/check_import.py
 python tools/check_history.py
 ```
 
-The default checker reconstructs all four retained certificates and prints `ALGEBRA CERTIFIED` with the checked scope. Dependency versions are pinned in [requirements.txt](requirements.txt). The [historical verification record](verification/history/summary.json) lists each earlier stage's own programs; the final checker covers the joint-entropy certificates from milestone 10. The interface between search and acceptance is described in [search/README.md](search/README.md).
+The default checker reconstructs all four retained general-data certificates. The separate `checker_1d` reconstructs the one-dimensional kernel-square witness. Each prints `ALGEBRA CERTIFIED` with the checked scope. Dependency versions are pinned in [requirements.txt](requirements.txt). The [historical verification record](verification/history/summary.json) lists each earlier stage's own programs; the final checker covers the joint-entropy certificates from milestone 10. The interface between search and acceptance is described in [search/README.md](search/README.md).
 
 ## Reading guide
 
 | Reader goal | Starting point |
 | --- | --- |
-| Understand the strongest current results and proof mechanisms | [Current proof supplement](theory/alpha-search-20261015.md), [main proof TeX](theory/refined_stabilization.tex), [PDF](theory/refined_stabilization.pdf), [analytic audit](docs/reviews/pde-20261015.md) |
+| Understand the strongest current results and proof mechanisms | [General-data proof supplement](theory/alpha-search-20261015.md), [one-dimensional proof](theory/one-dimensional-090.md), [main proof TeX](theory/refined_stabilization.tex), [PDF](theory/refined_stabilization.pdf), [analytic audit](docs/reviews/pde-20261015.md) |
 | Identify applicable parameters, dimensions and initial data | [Model](docs/model.md), [mathematical contract](docs/contract.md), statements in each milestone |
 | Trace the discoveries and failure mechanisms from the beginning | History table below, [complete PR sequence](docs/pr-chain.md) |
 | Check acceptance of a fixed candidate | [Verification guide](docs/verification.md), [certificates](certificates/) |
@@ -109,7 +122,9 @@ PRs #1–#15 have been merged into `main` in order. Each milestone preserves its
 | --- | --- |
 | [theory/](theory/) | Proofs and PDF for the two current coefficient records |
 | [certificates/](certificates/) | Fixed rational witnesses and subdivision receipts |
-| [checker/](checker/) | Exact arithmetic acceptance program |
+| [checker/](checker/) | Exact arithmetic acceptance program for the original two dimension tracks |
+| [checker_1d/](checker_1d/) | One-dimensional kernel-square verifier |
+| [certificates-1d/](certificates-1d/) | Fixed one-dimensional kernel-square witness and cover |
 | [milestones/](milestones/) | Statements, original materials and source hashes for each research stage |
 | [history/](history/) | Reconstruction order and provenance index |
 | [counterexamples/](counterexamples/) | Collected nonlocal-entropy counterexamples; other counterexamples accompany their milestones |
