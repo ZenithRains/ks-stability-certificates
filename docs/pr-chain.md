@@ -46,3 +46,7 @@ implementation and witnesses. Coefficient PRs use the checker frozen in their
 base commit. [PR #17](https://github.com/ZenithRains/ks-stability-certificates/pull/17)
 records the AI analytic review; [PR #18](https://github.com/ZenithRains/ks-stability-certificates/pull/18)
 provides the project introduction and contribution entry points.
+
+## Kernel research continuation
+
+[PR #25](https://github.com/ZenithRains/ks-stability-certificates/pull/25) refines the one-dimensional endpoint from `9/10` to `4501/5000` under the established one-dimensional contract. The new coefficient record preserves the earlier witness and supplies a fresh exact cover and a separate standard-library `Fraction` replay.

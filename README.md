@@ -45,13 +45,13 @@ The [one-dimensional proof](theory/one-dimensional-090.md) uses the exact Bessel
 
 | Track | Exact endpoint | Decimal | Arithmetic | PDE review |
 | --- | --- | --- | --- | --- |
-| Dimension 1, kernel square | 9/10 | 0.9 | algebra-certified | pending |
+| Dimension 1, kernel square | 4501/5000 | 0.9002 | algebra-certified | pending |
 
-This gives $\mu\ge10\chi/9$ in dimension one. Its acceptance rules are fixed in the [one-dimensional contract](docs/contract-1d.md).
+This gives $\mu\ge5000\chi/4501$ in dimension one. The [0.9002 refinement](theory/kernel-research-20261015.md) preserves the earlier 0.9 witness and uses the same acceptance rules. Its acceptance rules are fixed in the [one-dimensional contract](docs/contract-1d.md).
 
 ### Verification progress
 
-As of 2026-10-15, the three selected certificates pass 33 continuous-domain inequalities over 511 subdivision rectangles, and all 27 tests pass; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
+As of 2026-10-15, the three selected certificates pass 33 continuous-domain inequalities over 517 subdivision rectangles, and all 27 tests pass; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
 
 `algebra-certified` records acceptance of the finite arithmetic conditions in the corresponding contract. Reviews of the PDE derivation, solution regularity, localization and large-time limits have their own records; see [verification](docs/verification.md) and the [review rubric](docs/review-rubric.md).
 
