@@ -20,3 +20,7 @@ python verification/kernel-research-20261015/review_radial_receipt.py certificat
 ```
 
 The AI reviewers share analytic sources. Their separate arithmetic implementations and analytic reviews have explicit identities; external independent PDE review remains `pending`.
+
+## One-dimensional 0.901 refinement
+
+`one-d-0901-arithmetic.json` records 11 conditions, 277 exact Bernstein leaves and maximum depth 16. `one-d-0901-review.json` records a complete separate Fraction reconstruction and binds the canonical fresh report and matching archived cover. The [fixed statement](../../theory/one-dimensional-0901.md) records parameters and reproduction commands.
