@@ -21,6 +21,7 @@ in the present reconstruction; historical dates are explicit metadata.
 | 08 | [certify Fourier obstructions and second-harmonic feedback](milestones/08-fourier/README.md) | counterexample-and-identity |
 | 09 | [retain the Hessian trace and reach alpha <= 0.80 in d <= 4](milestones/09-trace-080/README.md) | dimension-track-improvement |
 | 10 | [refine the joint certificates to 0.781 and 0.805](milestones/10-refinement/README.md) | coefficient-improvement |
+| 11 | [prove short-period contraction and disprove density-signal cone invariance](milestones/11-frequency-step2/README.md) | restricted-data-and-counterexample |
 
 Use the original script named in the current milestone to reproduce its finite checks. Full PDE review remains separate.
 
