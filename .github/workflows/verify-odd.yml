@@ -1,0 +1,75 @@
+name: Odd-dimensional certificates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  odd-checker:
+    name: Verify using the base odd-dimensional checker
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out trusted base
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: trusted
+          persist-credentials: false
+      - name: Check out candidate data
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: candidate
+          persist-credentials: false
+      - name: Require an established odd-dimensional checker
+        run: |
+          if [ ! -f trusted/checker_odd/__main__.py ]; then
+            echo '::error::The odd infrastructure receives its initial code and analytic review.'
+            exit 1
+          fi
+      - name: Check the frozen odd interface
+        run: |
+          diff -ru trusted/checker_odd candidate/checker_odd
+          cmp trusted/docs/contract-odd.md candidate/docs/contract-odd.md
+          cmp trusted/.github/workflows/verify-odd.yml candidate/.github/workflows/verify-odd.yml
+          cmp trusted/tests/test_checker_odd.py candidate/tests/test_checker_odd.py
+          cmp trusted/requirements.txt candidate/requirements.txt
+          for name in __init__.py inputs.py bernstein.py; do
+            cmp "trusted/checker/$name" "candidate/checker/$name"
+          done
+          shopt -s nullglob
+          for file in trusted/certificates-odd/*/*.json; do
+            relative="${file#trusted/}"
+            cmp "$file" "candidate/$relative"
+          done
+      - name: Install trusted dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ks-odd-venv"
+          "$RUNNER_TEMP/ks-odd-venv/bin/python" -m pip install -r trusted/requirements.txt
+      - name: Verify odd candidate data
+        working-directory: trusted
+        run: |
+          shopt -s nullglob
+          certificates=(../candidate/certificates-odd/*/)
+          if [ "${#certificates[@]}" -gt 0 ]; then
+            "$RUNNER_TEMP/ks-odd-venv/bin/python" -m checker_odd "${certificates[@]}" --output "$RUNNER_TEMP/odd-arithmetic.json"
+          else
+            echo 'The odd verifier is established; the candidate contains zero odd coefficient records.'
+          fi
+      - name: Run trusted odd controls
+        working-directory: trusted
+        run: '"$RUNNER_TEMP/ks-odd-venv/bin/python" -m unittest discover -s tests -p test_checker_odd.py -v'
+      - name: Record commit identities
+        env:
+          TRUSTED_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          echo "Odd contract: ks-joint-entropy-odd-v1" >> "$GITHUB_STEP_SUMMARY"
+          echo "Trusted checker: $TRUSTED_SHA" >> "$GITHUB_STEP_SUMMARY"
+          echo "Candidate data: $CANDIDATE_SHA" >> "$GITHUB_STEP_SUMMARY"
