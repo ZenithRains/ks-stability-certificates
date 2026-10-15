@@ -1,0 +1,21 @@
+{
+  "reviewer": "Codex AI radial-kernel agent; separate derivation of the collaborating positive-potential proposal",
+  "status": "independent sign localization and scaling review passed",
+  "external_pde_review": "pending",
+  "checked_identities": [
+    "positive localized resolvent pair",
+    "potential derivative and commutator sign",
+    "positive cubic joint-dissipation correction",
+    "one-dimensional gradient cancellation",
+    "weighted commutator absorption",
+    "smaller-alpha simultaneous scaling"
+  ],
+  "files_sha256": {
+    "checker_potential_1d/__init__.py": "d4aeaed04c1d19c46082161840883897e2fdd6c3e2614618c43ee48796fda9e2",
+    "checker_potential_1d/__main__.py": "a10f943fcf9c516148765f4a33f436a305234407b9b05dcbaa174efc5c1f536a",
+    "checker_potential_1d/core.py": "204f4867a5f35d466214ba046ed7218866066a20042ea67c43b7957e99861658",
+    "checker_potential_1d/inputs.py": "26ca82d613833072bde16bb39527a926e85f6725776808765e8404b969d985fd",
+    "docs/contract-potential-1d.md": "f74765cc89e5d9a2d212a4aafd6864da8ad7543f36cd2eafa21930930c466c35",
+    "verification/kernel-research-20261015/positive-potential-independent-sign-review.md": "8fe43772cb483d9bb12b21feebaeef7b2ce3f3bcc588a199a0ad08a15d14f374"
+  }
+}
