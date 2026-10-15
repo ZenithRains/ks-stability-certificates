@@ -24,3 +24,12 @@ The AI reviewers share analytic sources. Their separate arithmetic implementatio
 ## One-dimensional 0.901 refinement
 
 `one-d-0901-arithmetic.json` records 11 conditions, 277 exact Bernstein leaves and maximum depth 16. `one-d-0901-review.json` records a complete separate Fraction reconstruction and binds the canonical fresh report and matching archived cover. The [fixed statement](../../theory/one-dimensional-0901.md) records parameters and reproduction commands.
+
+## One-dimensional positive potential
+
+`potential-091-arithmetic.json` records eleven conditions over 196 exact Bernstein rectangles, maximum depth 14, for the new `ks-joint-entropy-potential-1d-v1` contract. `positive-potential-091-review.json` binds the complete separate Fraction reconstruction, canonical source hashes, fresh report and matching archive. The two AI analytic reviews separately derive the reaction sign, one-dimensional cubic cancellation, positive localized energy, elliptic commutator and scaling of both the potential coefficient and signal multiplier.
+
+```sh
+python -m checker_potential_1d certificates-potential-1d/one-d-091 --output verification/kernel-research-20261015/fresh-potential.json
+python verification/kernel-research-20261015/review_positive_potential_receipt.py certificates-potential-1d/one-d-091 --repo . --report verification/kernel-research-20261015/potential-091-arithmetic.json --output verification/kernel-research-20261015/fresh-potential-review.json
+```

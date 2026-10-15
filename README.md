@@ -30,6 +30,17 @@ Each research increment forms an inspectable record: a new parameter range, proo
 
 The general-data records below apply to every $\lambda>0$. They assume a global bounded classical solution, $u_0\in BUC(\mathbb R^d)$ and $\inf u_0>0$. The initial deviation is measured in the uniform norm. Each endpoint is an upper bound for $\alpha=\chi/\mu$; detailed hypotheses are fixed in the [mathematical contract](docs/contract.md).
 
+The strongest certified ranges are:
+
+| Dimension | Endpoint $\alpha$ | Proof mechanism |
+| --- | --- | --- |
+| 1 | 91/100 = 0.91 | [Positive potential](theory/positive-potential-091.md) |
+| 2–3 | 83/100 = 0.83 | [Radial Bessel calibration](theory/radial-calibration-20261015.md) |
+| 4 | 409/500 = 0.818 | [Radial Bessel calibration](theory/radial-calibration-20261015.md) |
+| Every dimension | 1563/2000 = 0.7815 | [Dimension-uniform joint entropy](theory/alpha-search-20261015.md) |
+
+Each row covers every positive $\alpha$ through its listed endpoint. Exact arithmetic and separate AI analytic reviews are complete; external independent PDE review is pending. The original checker preserves these two reference tracks:
+
 <!-- RESULTS:BEGIN -->
 | Track | Exact endpoint | Decimal | Arithmetic | PDE review |
 | --- | --- | --- | --- | --- |
@@ -38,6 +49,10 @@ The general-data records below apply to every $\lambda>0$. They assume a global 
 <!-- RESULTS:END -->
 
 These endpoints correspond to $\mu\ge2000\chi/1563$ and $\mu\ge500\chi/403$, respectively. Short-period, slowly varying, small-signal entry and modulated oscillatory data cover $0<\alpha<1$ under their additional hypotheses; see milestones 11–13 for the precise scope.
+
+### One-dimensional positive-potential track
+
+The [positive-potential proof](theory/positive-potential-091.md) reaches $\alpha\le91/100$, equivalently $\mu\ge100\chi/91$. It adds $\gamma\int(u-1)B(u-1)/2$ to the density entropy and uses the one-dimensional identity $\int u(v')^2=\int v(v')^2$. The new cubic reaction term closes a joint entropy certificate under the [positive-potential contract](docs/contract-potential-1d.md). Its [AI analytic review](docs/reviews/positive-potential-20261015.md) proves whole-space localization and the smaller-parameter extension.
 
 ### One-dimensional kernel-square track
 
@@ -62,7 +77,7 @@ The [radial contract](docs/contract-radial.md) fixes the new rules; the [AI revi
 
 ### Verification progress
 
-As of 2026-10-15, the five selected certificates pass 55 continuous-domain inequalities over 1133 subdivision rectangles, and all 38 tests pass; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
+As of 2026-10-15, the six selected certificates pass 66 continuous-domain inequalities over 1329 subdivision rectangles, and all 46 tests pass; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
 
 `algebra-certified` records acceptance of the finite arithmetic conditions in the corresponding contract. Reviews of the PDE derivation, solution regularity, localization and large-time limits have their own records; see [verification](docs/verification.md) and the [review rubric](docs/review-rubric.md).
 
@@ -84,13 +99,14 @@ python -m pip install -r requirements.txt
 python -m checker --output verification/fresh-report.json
 python -m checker_1d --output verification/fresh-1d-report.json
 python -m checker_radial --output verification/fresh-radial-report.json
+python -m checker_potential_1d --output verification/fresh-potential-report.json
 python -m unittest discover -s tests -v
 python tools/project_status.py --check --fresh-report verification/fresh-report.json
 python tools/check_import.py
 python tools/check_history.py
 ```
 
-The default checker reconstructs all four retained general-data certificates. The separate `checker_1d` reconstructs the retained one-dimensional kernel-square witnesses, and `checker_radial` reconstructs the two radial witnesses. Each prints `ALGEBRA CERTIFIED` with the checked scope. Dependency versions are pinned in [requirements.txt](requirements.txt). The [historical verification record](verification/history/summary.json) lists each earlier stage's own programs; the final checker covers the joint-entropy certificates from milestone 10. The interface between search and acceptance is described in [search/README.md](search/README.md).
+The default checker reconstructs all four retained general-data certificates. The separate `checker_1d` reconstructs the retained one-dimensional kernel-square witnesses, and `checker_radial` reconstructs the two radial witnesses. `checker_potential_1d` reconstructs the positive-potential witness. Each prints `ALGEBRA CERTIFIED` with the checked scope. Dependency versions are pinned in [requirements.txt](requirements.txt). The [historical verification record](verification/history/summary.json) lists each earlier stage's own programs; the final checker covers the joint-entropy certificates from milestone 10. The interface between search and acceptance is described in [search/README.md](search/README.md).
 
 ## Reading guide
 
@@ -137,6 +153,8 @@ PRs #1–#15 have been merged into `main` in order. Each milestone preserves its
 | [theory/](theory/) | Proofs and PDF for the two current coefficient records |
 | [certificates/](certificates/) | Fixed rational witnesses and subdivision receipts |
 | [checker/](checker/) | Exact arithmetic acceptance program for the original two dimension tracks |
+| [checker_potential_1d/](checker_potential_1d/) | One-dimensional positive-potential entropy verifier |
+| [certificates-potential-1d/](certificates-potential-1d/) | Fixed positive-potential witness and exact cover |
 | [checker_radial/](checker_radial/) | Radial Bessel calibration and joint-entropy verifier |
 | [certificates-radial/](certificates-radial/) | Fixed dimension-three and dimension-four radial witnesses |
 | [checker_1d/](checker_1d/) | One-dimensional kernel-square verifier |

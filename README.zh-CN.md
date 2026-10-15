@@ -30,6 +30,17 @@ $$
 
 以下一般初值记录适用于任意 $\lambda>0$。假设解是全局有界经典解，$u_0\in BUC(\mathbb R^d)$，且 $\inf u_0>0$。初始偏差使用一致范数描述。表中端点为 $\alpha=\chi/\mu$ 的上界，详细假设固定在 [数学合同](docs/contract.md) 中。
 
+当前最强的精确参数范围为：
+
+| 维数 | $\alpha$ 端点 | 证明机制 |
+| --- | --- | --- |
+| 一维 | 91/100 = 0.91 | [正势能](theory/positive-potential-091.md) |
+| 二至三维 | 83/100 = 0.83 | [径向 Bessel 校准](theory/radial-calibration-20261015.md) |
+| 四维 | 409/500 = 0.818 | [径向 Bessel 校准](theory/radial-calibration-20261015.md) |
+| 任意维数 | 1563/2000 = 0.7815 | [维数一致联合熵](theory/alpha-search-20261015.md) |
+
+各行覆盖端点及以下的全部正 $\alpha$。精确算术和分别推导的 AI 解析审查均已完成；外部 PDE 独立审查待完成。原验证器保留以下两条参考轨道：
+
 <!-- RESULTS:BEGIN -->
 | 维数范围 | 精确端点 | 小数值 | 算术状态 | PDE 审查 |
 | --- | --- | --- | --- | --- |
@@ -38,6 +49,10 @@ $$
 <!-- RESULTS:END -->
 
 它们分别对应 $\mu\ge2000\chi/1563$ 和 $\mu\ge500\chi/403$。短周期、缓变、小信号入域及调制振荡初值在其附加条件下覆盖 $0<\alpha<1$，具体范围见历史 11–13。
+
+### 一维正势能轨道
+
+[正势能证明](theory/positive-potential-091.md)达到 $\alpha\le91/100$，即 $\mu\ge100\chi/91$。它在密度熵中加入 $\gamma\int(u-1)B(u-1)/2$，并使用一维恒等式 $\int u(v')^2=\int v(v')^2$。新的三次反应项在[正势能合同](docs/contract-potential-1d.md)下闭合联合熵证书；[AI 解析审查](docs/reviews/positive-potential-20261015.md)证明全空间局部化及较小参数延拓。
 
 ### 一维核平方轨道
 
@@ -62,7 +77,7 @@ $$
 
 ### 验证进度
 
-截至 2026-10-15，五条当前选定证书的 55 项连续域不等式、1133 个细分矩形及 38 项测试通过；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md) 完成 PR #1–#15 的解析重推、范围核对与 13 项符号恒等式检查。审查进度：AI 解析复核已完成；外部独立数学审查待审。
+截至 2026-10-15，六条当前选定证书的 66 项连续域不等式、1329 个细分矩形及 46 项测试通过；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md) 完成 PR #1–#15 的解析重推、范围核对与 13 项符号恒等式检查。审查进度：AI 解析复核已完成；外部独立数学审查待审。
 
 `algebra-certified` 表示通过对应合同中的有限算术条件。PDE 推导、解的正则性、局部化和大时间极限的审查另有记录，见 [验证范围](docs/verification.md) 与 [审查标准](docs/review-rubric.md)。
 
@@ -84,13 +99,14 @@ python -m pip install -r requirements.txt
 python -m checker --output verification/fresh-report.json
 python -m checker_1d --output verification/fresh-1d-report.json
 python -m checker_radial --output verification/fresh-radial-report.json
+python -m checker_potential_1d --output verification/fresh-potential-report.json
 python -m unittest discover -s tests -v
 python tools/project_status.py --check --fresh-report verification/fresh-report.json
 python tools/check_import.py
 python tools/check_history.py
 ```
 
-默认 checker 重建原两条维数轨道保留的全部四个证书；独立的 `checker_1d` 重建保留的一维核平方见证，`checker_radial` 重建两组径向见证。各验证器均输出 `ALGEBRA CERTIFIED` 及检查范围。依赖版本固定在 [requirements.txt](requirements.txt)。[历史核验记录](verification/history/summary.json) 列出较早各阶段自己的程序；最终 checker 覆盖历史 10 的联合熵证书。搜索过程与接受条件的接口见 [search/README.md](search/README.md)。
+默认 checker 重建原两条维数轨道保留的全部四个证书；独立的 `checker_1d` 重建保留的一维核平方见证，`checker_radial` 重建两组径向见证，`checker_potential_1d` 重建正势能见证。各验证器均输出 `ALGEBRA CERTIFIED` 及检查范围。依赖版本固定在 [requirements.txt](requirements.txt)。[历史核验记录](verification/history/summary.json) 列出较早各阶段自己的程序；最终 checker 覆盖历史 10 的联合熵证书。搜索过程与接受条件的接口见 [search/README.md](search/README.md)。
 
 ## 如何阅读
 
@@ -137,6 +153,8 @@ PR #1–#15 已按顺序合入 `main`。每个阶段保留当时的结论与假�
 | [theory/](theory/) | 当前两条系数记录的证明与 PDF |
 | [certificates/](certificates/) | 固定有理数见证与细分回执 |
 | [checker/](checker/) | 原两条维数轨道的精确算术接受程序 |
+| [checker_potential_1d/](checker_potential_1d/) | 一维正势能熵验证器 |
+| [certificates-potential-1d/](certificates-potential-1d/) | 固定正势能见证与精确覆盖 |
 | [checker_radial/](checker_radial/) | 径向 Bessel 校准与联合熵验证器 |
 | [certificates-radial/](certificates-radial/) | 三维与四维固定径向见证 |
 | [checker_1d/](checker_1d/) | 一维核平方验证器 |
