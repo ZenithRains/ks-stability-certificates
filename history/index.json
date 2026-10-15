@@ -152,6 +152,61 @@
         ],
         "analytic_review": "pending"
       }
+    },
+    {
+      "id": "03-negative-pairing",
+      "title": "History 03: retain the negative-power pairing and reject ratio monotonicity",
+      "kind": "counterexample-and-identity",
+      "date": "2026-10-14T06:56:25.549147Z",
+      "claim": "Exact localized negative-power entropy identity; nonlinear cross-pairing need not be nonnegative; sup(v/u) can initially increase.",
+      "scope": "The identities use eventual positive upper/lower bounds; the ratio counterexample is a positive periodic trigonometric polynomial.",
+      "mechanism": "Expose the unclosed cross-pairing and certify 8.6 < d_t log(v/u) < 8.61 with exact fractions.",
+      "prior": "Records why several simple closures fail before freezing the first full comparison/entropy proof.",
+      "checks": [
+        "03-negative-pairing"
+      ],
+      "source_files": [
+        {
+          "path": "milestones/03-negative-pairing/source/ks_negative_power_pairing_notes.md",
+          "sha256": "5b2a3105fd16ba1cb9da18e6c71b5a6df61d10100a39918c698f9160d596ffe6",
+          "bytes": 5369
+        },
+        {
+          "path": "milestones/03-negative-pairing/source/ks_ratio_counterexample_exact.py",
+          "sha256": "0a2130c2de5a4c05d2c8412324cfd39dcee37990cabb91fc29b7f5f0288f2466",
+          "bytes": 3548
+        },
+        {
+          "path": "milestones/03-negative-pairing/source/ks_ratio_counterexample_exact.txt",
+          "sha256": "c9d92bc8e207d5da8ec412c6ae9e76ce20f22bca5faa0baf03487c89e28b384b",
+          "bytes": 637
+        }
+      ],
+      "pde_review_status": "pending",
+      "historical_time_basis": "preserved artifact creation timestamp",
+      "reconstruction_date": "2026-10-15",
+      "predecessor": "02-signal-square",
+      "branch": "history/03-negative-pairing",
+      "pull_request": null,
+      "verification": {
+        "replayed": [
+          {
+            "id": "03-negative-pairing",
+            "command": [
+              "python3",
+              "ks_ratio_counterexample_exact.py"
+            ],
+            "scope": "exact rational counterexample",
+            "exit_code": 0,
+            "seconds": 0.051,
+            "script_sha256": "0a2130c2de5a4c05d2c8412324cfd39dcee37990cabb91fc29b7f5f0288f2466",
+            "log_path": "03-negative-pairing.log",
+            "log_sha256": "c9d92bc8e207d5da8ec412c6ae9e76ce20f22bca5faa0baf03487c89e28b384b",
+            "pde_review_status": "pending"
+          }
+        ],
+        "analytic_review": "pending"
+      }
     }
   ]
 }
