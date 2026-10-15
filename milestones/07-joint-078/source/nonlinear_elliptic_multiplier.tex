@@ -1,0 +1,333 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={A nonlinear elliptic multiplier for Keller--Segel stabilization},pdfauthor={Ruiyi Zhang}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[An elliptic multiplier for Keller--Segel stabilization]{A nonlinear elliptic multiplier for Keller--Segel stabilization}
+\author[R. Zhang]{Ruiyi Zhang}
+\date{October 14, 2026}
+\subjclass[2020]{35B40, 35K55, 35Q92, 92C17}
+\keywords{Keller--Segel system, logistic source, elliptic multiplier, relative entropy, exponential stabilization}
+\begin{document}
+\begin{abstract}
+We prove uniform exponential stabilization of bounded classical solutions to the logistic parabolic--elliptic Keller--Segel system on $\mathbb R^d$ under $\mu\ge50\chi/39$, for bounded uniformly continuous initial densities with positive infimum. The coefficient condition is independent of dimension and growth rate. An elliptic square identity supplies eventual upper and lower comparison bounds. We construct a strictly convex density entropy together with an increasing nonlinear multiplier of the signal equation. A joint pointwise inequality then yields density and signal dissipation. The polynomial inequality and all convexity conditions are verified on continuous intervals by exact rational Bernstein certificates. Exponential localization makes the proof applicable to perturbations with no spatial integrability assumption.
+\end{abstract}
+\maketitle
+
+\section{Preliminaries}
+\subsection{Notation and conventions}
+Let $d\ge1$ and $\lambda,\mu,\chi>0$. Consider
+\begin{equation}\label{eq:original}
+\begin{cases}
+ n_t=\Delta n-\chi\nabla\cdot(n\nabla c)+\lambda n-\mu n^2,
+ &x\in\mathbb R^d,\ t>0,\\
+ -\Delta c+c=n,&x\in\mathbb R^d,\ t>0.
+\end{cases}
+\end{equation}
+We work with a global bounded classical solution whose initial density belongs to $BUC(\mathbb R^d)$ and has positive spatial infimum. Here $BUC$ denotes the bounded uniformly continuous functions. Spatial derivatives used below are evaluated at positive times. The boundedness assumption and parabolic and elliptic regularity give the required derivative bounds on time intervals separated from zero, uniformly under spatial translations. All integrals and norms without an indicated domain are over $\mathbb R^d$.
+
+Normalize the unknowns by
+\[
+ u=\frac{\mu n}{\lambda},\qquad v=\frac{\mu c}{\lambda},\qquad
+ \alpha=\frac\chi\mu,\qquad B=(I-\Delta)^{-1}.
+\]
+Then
+\begin{equation}\label{eq:normalized}
+ u_t=\Delta u-\alpha\lambda\nabla\cdot(u\nabla v)+\lambda u(1-u),
+ \qquad v=Bu.
+\end{equation}
+The equilibrium is $(1,1)$. The kernel of $B$ is
+\[
+ K(x)=\int_0^\infty e^{-s}(4\pi s)^{-d/2}e^{-|x|^2/(4s)}\,ds.
+\]
+It satisfies $K\ge0$, $\int K=1$, and $K,\nabla K\in L^1$. In particular, $B$ preserves inequalities, $B\Delta f=Bf-f$ on smooth bounded functions, and $\|\nabla Bf\|_\infty\le\|\nabla K\|_1\|f\|_\infty$.
+
+\subsection{Main result}
+\begin{theorem}\label{thm:main}
+Suppose that the solution of \eqref{eq:original} described above satisfies
+\[
+ \mu\ge\frac{50}{39}\chi.
+\]
+There are $C,\omega>0$ such that
+\begin{equation}\label{eq:conclusion}
+ \left\|n(t)-\frac\lambda\mu\right\|_\infty+
+ \left\|c(t)-\frac\lambda\mu\right\|_{W^{1,\infty}}
+ \le Ce^{-\omega t}\qquad(t\ge1).
+\end{equation}
+The coefficient condition holds for every $d\ge1$ and every $\lambda>0$. The constants may depend on dimension, coefficients, and initial datum.
+\end{theorem}
+\begin{corollary}
+The conclusion holds under the simpler condition $\mu\ge13\chi/10$.
+\end{corollary}
+
+\section{Eventual comparison bounds}
+\begin{lemma}\label{lem:bounds}
+Set
+\begin{equation}\label{eq:parameters}
+ \alpha_0=\frac{39}{50},\qquad
+ a=\frac{183}{1000},\qquad V=\frac{1231}{1000},\qquad M=\frac{23}{5}.
+\end{equation}
+For $0<\alpha\le\alpha_0$, the solution of \eqref{eq:normalized} satisfies
+\begin{equation}\label{eq:box}
+ a\le u(x,t)\le M,\qquad a\le v(x,t)\le V
+\end{equation}
+for all $x$ and all sufficiently large $t$.
+\end{lemma}
+\begin{proof}
+For $u=v-\Delta v$, the product rule gives
+\[
+ B(uv)=\frac12\bigl(v^2+B(v^2)\bigr)+B(|\nabla v|^2).
+\]
+Applying $B$ to the density equation and using
+\[
+ \nabla u\cdot\nabla v=|\nabla v|^2-\frac12\Delta|\nabla v|^2+|D^2v|^2
+\]
+yields
+\begin{equation}\label{eq:signal}
+ v_t=\Delta v+\lambda v-\lambda\mathcal Q_\alpha[u,v],
+\end{equation}
+where
+\begin{equation}\label{eq:Q}
+\begin{aligned}
+ \mathcal Q_\alpha[u,v]={}&(1-\alpha)B(u^2)+\frac\alpha2\bigl(v^2+B(v^2)\bigr)
+ +\frac\alpha2|\nabla v|^2\\
+ &+\frac{3\alpha}{2}B(|\nabla v|^2)+\alpha B(|D^2v|^2).
+\end{aligned}
+\end{equation}
+Let $r>1$ solve $(1-\alpha)r(r-1)=\alpha/2$, and set
+\[
+ \kappa(\alpha)=\frac{1+\sqrt{1-\alpha^2}}2.
+\]
+Expanding the square with the product identity gives
+\begin{equation}\label{eq:square}
+\begin{aligned}
+ \mathcal Q_\alpha[u,v]={}&\kappa v^2+(1-\alpha)B[(u-rv)^2]\\
+ &+(2\kappa+\alpha/2)B(|\nabla v|^2)
+ +\frac\alpha2|\nabla v|^2+\alpha B(|D^2v|^2)\ge\kappa v^2.
+\end{aligned}
+\end{equation}
+Comparison in \eqref{eq:signal} gives $\limsup_{t\to\infty}\|v(t)\|_\infty\le1/\kappa$.
+
+The expanded density equation is
+\begin{equation}\label{eq:expanded}
+ u_t=\Delta u-\alpha\lambda\nabla v\cdot\nabla u
+ +\lambda u[1-(1-\alpha)u-\alpha v].
+\end{equation}
+The comparison with $v\ge0$ gives $\limsup_{t\to\infty}\|u(t)\|_\infty\le1/(1-\alpha)$. Bounded coefficients in \eqref{eq:expanded} preserve a positive spatial infimum on every finite time interval. Once $v\le1/\kappa+\varepsilon$, a spatially constant logistic subsolution gives, for $\alpha<4/5$,
+\[
+ \liminf_{t\to\infty}\inf_x u(x,t)\ge
+ L(\alpha):=\frac{1-\alpha/\kappa(\alpha)}{1-\alpha}.
+\]
+Here the scalar carrying capacity is positive because $\kappa>\alpha$. Letting $\varepsilon\downarrow0$ proves the displayed estimate.
+
+Both $\kappa$ and $L$ decrease on $(0,4/5)$; for the latter,
+\[
+ L'(\alpha)=\frac{1-\kappa^{-1}+\alpha(1-\alpha)\kappa'/\kappa^2}{(1-\alpha)^2}<0.
+\]
+At $\alpha_0=39/50$, exact rational comparisons give
+\[
+ \kappa(\alpha_0)>\frac{1000}{1231},\qquad
+ \kappa(\alpha_0)>\frac{39000}{47987},\qquad
+ \frac1{1-\alpha_0}=\frac{50}{11}<\frac{23}{5}.
+\]
+The first two inequalities follow by squaring their positive required lower bounds for $\sqrt{1-\alpha_0^2}$; the resulting positive gaps are respectively
+\[
+ \frac{5135919}{3788402500},\qquad
+ \frac{2443950951}{5756880422500}.
+\]
+They imply $1/\kappa(\alpha_0)<V$ and $L(\alpha_0)>a$. Finally, $v=Bu\ge a$ whenever $u\ge a$. All inequalities have strict margins, which give \eqref{eq:box} after a finite entry time.
+\end{proof}
+
+\section{A nonlinear multiplier of the elliptic equation}
+\begin{proposition}\label{prop:criterion}
+Suppose that \eqref{eq:box} holds eventually for some $0<a<1<V\le M$. Let $h\in C^2([a,M])$ and $G\in C^1([a,V])$ satisfy
+\[
+ h(1)=h'(1)=0,\qquad h''>0,\qquad G(1)=0,\qquad G'\ge g_0>0.
+\]
+Define
+\[
+ H(s)=s h'(s)-h(s),\qquad R(s)=s(s-1)h'(s).
+\]
+Assume that $\delta>0$ and
+\begin{equation}\label{eq:joint}
+ R(s)-[\alpha H(s)+G(t)](s-t)
+ \ge\delta\bigl[(s-1)^2+(t-1)^2\bigr]
+ \quad\text{on }[a,M]\times[a,V].
+\end{equation}
+Then $\|u(t)-1\|_\infty+\|v(t)-1\|_{W^{1,\infty}}$ decays exponentially.
+\end{proposition}
+\begin{proof}
+Set $q=u-1$ and $z=v-1=Bq$. For $0<\varepsilon<1$ and $y\in\mathbb R^d$, let
+\[
+ \phi(x)=e^{-\varepsilon\sqrt{1+|x-y|^2}},\qquad E_y(t)=\int\phi h(u).
+\]
+The weight satisfies $|\nabla\phi|\le\varepsilon\phi$ and $\Delta\phi\le\varepsilon^2\phi$. Since $H'=s h''$, integration by parts gives
+\begin{equation}\label{eq:entropy}
+\begin{aligned}
+ E_y'={}&-\int\phi h''(u)|\nabla u|^2-\lambda\int\phi R(u)
+ +\alpha\lambda\int\phi H(u)(u-v)\\
+ &+\int(\Delta\phi)h(u)+\alpha\lambda\int h(u)\nabla\phi\cdot\nabla v.
+\end{aligned}
+\end{equation}
+The last term uses $u h'(u)-H(u)=h(u)$. Compactly supported cutoffs justify the integrations first. The positive bounds, positive-time regularity, and exponential decay of $\phi$ then permit their removal.
+
+The elliptic equation gives a second exact identity:
+\begin{equation}\label{eq:elliptic}
+ \int\phi G(v)(u-v)=\int\phi G'(v)|\nabla v|^2+
+ \int G(v)\nabla\phi\cdot\nabla v.
+\end{equation}
+Insert \eqref{eq:joint} and \eqref{eq:elliptic} into \eqref{eq:entropy}. Since $G(1)=0$, there is $C_G$ such that $|G(v)|\le C_G|z|$. Young's inequality bounds the last integral in \eqref{eq:elliptic} in absolute value by
+\[
+ \frac{g_0}{2}\int\phi|\nabla v|^2+
+ \frac{\varepsilon^2 C_G^2}{2g_0}\int\phi z^2.
+\]
+Consequently,
+\begin{equation}\label{eq:weighted-decay}
+\begin{aligned}
+ E_y'\le{}&-\int\phi h''(u)|\nabla u|^2
+ -\frac{\lambda g_0}{2}\int\phi|\nabla v|^2
+ -\lambda\delta\int\phi q^2\\
+ &-\lambda\left(\delta-\frac{\varepsilon^2 C_G^2}{2g_0}\right)\int\phi z^2
+ +(\varepsilon^2+\alpha\lambda\varepsilon K_0)E_y,
+\end{aligned}
+\end{equation}
+where $K_0$ bounds $\|\nabla v\|_\infty$ at large times. Such a bound follows from $v=Bu$ and $\nabla K\in L^1$.
+
+Strict convexity on $[a,M]$ gives constants $c_h,C_h>0$ with
+\[
+ c_h(s-1)^2\le h(s)\le C_h(s-1)^2.
+\]
+Choose $\varepsilon$ so that the coefficient of $\int\phi z^2$ in \eqref{eq:weighted-decay} is negative and
+\[
+ \eta:=\lambda\delta/C_h-\varepsilon^2-\alpha\lambda\varepsilon K_0>0.
+\]
+Then $E_y'\le-\eta E_y$, uniformly in $y$. At the chosen entry time $T$, boundedness of $u(T)$ and integrability of $\phi$ give $\sup_yE_y(T)<\infty$. Therefore
+\begin{equation}\label{eq:energy-uniform}
+ \sup_y E_y(t)\le Ce^{-\eta(t-T)}.
+\end{equation}
+
+The bounded drift and zeroth-order coefficient in \eqref{eq:expanded} yield a spatial $C^\sigma$ bound, uniform for $t\ge T+1$, for some $\sigma\in(0,1)$. If $|q(y,t)|=b$, this bound and positivity of $\phi$ on $B_1(y)$ imply $E_y(t)\ge c b^{2+d/\sigma}$ for small $b$. First the same ball argument shows $\|q(t)\|_\infty\to0$; then \eqref{eq:energy-uniform} gives an exponential rate. The identities $z=K*q$ and $\nabla z=\nabla K*q$ supply the signal norms.
+\end{proof}
+
+The nonlinear multiplier generalizes a quadratic operator estimate. For $G(t)=\alpha(t-1)$, writing $q=s-1$ and $z=t-1$ gives
+\[
+ \sup_{z\in\mathbb R}\alpha[H(s)+z](q-z)
+ =\frac\alpha4[H(s)+q]^2.
+\]
+Condition \eqref{eq:joint} retains the prescribed signal interval and permits an increasing nonlinear $G$.
+
+\section{Rational polynomial construction}\label{sec:certificate}
+Let $P_j$ be the Legendre polynomial normalized by $P_j(1)=1$. Define
+\begin{equation}\label{eq:poly}
+\begin{aligned}
+ A_-(x)=10^{-10}\sum_{j=0}^{18}a_jP_j(2x-1),\\
+ A_+(x)=10^{-10}\sum_{j=0}^{12}b_jP_j(2x-1),\\
+ C(x)=10^{-10}\sum_{j=0}^{12}c_jP_j(2x-1).
+\end{aligned}
+\end{equation}
+where the integer coefficients are listed in Table~\ref{tab:coeffs}. With the constants in \eqref{eq:parameters}, set
+\begin{equation}\label{eq:hG}
+\begin{gathered}
+ h(s)=\begin{cases}
+ (s-1)^2A_-\bigl((1-s)/(1-a)\bigr),&a\le s\le1,\\
+ (s-1)^2A_+\bigl((s-1)/(M-1)\bigr),&1\le s\le M,
+ \end{cases}\\
+ G(t)=(t-1)C\bigl((t-a)/(V-a)\bigr).
+\end{gathered}
+\end{equation}
+\begin{lemma}\label{lem:certificate}
+The functions in \eqref{eq:hG} satisfy $h\in C^2([a,M])$, $h(1)=h'(1)=0$, and $G(1)=0$. Moreover,
+\begin{equation}\label{eq:certified}
+\begin{gathered}
+ h''\ge\frac1{100},\qquad G'\ge\frac1{200},\\
+ R(s)-[\alpha_0 H(s)+G(t)](s-t)
+ \ge\frac{(s-1)^2+(t-1)^2}{20000}.
+\end{gathered}
+\end{equation}
+on the respective intervals in Proposition~\ref{prop:criterion}.
+\end{lemma}
+\begin{proof}
+The coefficients give $A_-(0)=A_+(0)=1/2$ exactly. Thus the two pieces of $h$ match through their second derivatives at $1$, where $h''(1)=1$. The remaining claims are polynomial inequalities with rational coefficients.
+
+For completeness, we describe the finite verification. If $p(x,y)=\sum p_{ij}x^iy^j$ has coordinate degrees $n,m$, its tensor Bernstein coefficients are
+\begin{equation}\label{eq:bernstein}
+ d_{kl}=\sum_{i\le k,\,j\le l}p_{ij}
+ \frac{\binom{k}{i}}{\binom{n}{i}}
+ \frac{\binom{l}{j}}{\binom{m}{j}}.
+\end{equation}
+Nonnegative coefficients imply $p\ge0$ on $[0,1]^2$. Midpoint subdivision replaces each coefficient list by two lists obtained through repeated rational averaging.
+
+Write $q=s-1$ and $z=t-1$. Subtract the asserted lower bound from the joint polynomial in \eqref{eq:certified}. Split its rectangle at $s=t=1$. On each of the four rectangles write $q=\epsilon_1 Qx$, $z=\epsilon_2 Zy$, with $x,y\in[0,1]$, signs $\epsilon_i\in\{-1,1\}$, and the corresponding positive side lengths $Q,Z$. Cover the square by its two triangles using
+\[
+ (x,y)=(\rho,\rho\tau),\qquad (x,y)=(\rho\tau,\rho).
+\]
+Every monomial has total degree at least two. After substitution, divide exactly by $\rho^2$. Formula \eqref{eq:bernstein} and rational subdivision certify the resulting eight polynomials. The same procedure in one variable verifies $h''-1/100$ on both density intervals and $G'-1/200$ on the signal interval. Table~\ref{tab:checks} records the finite certificate sizes. All entries are reconstructed from the displayed integer coefficients by \texttt{certify\_joint.py}; the file \texttt{joint\_certificate.json} records the accepted rational subrectangles and Bernstein lower bounds.
+\end{proof}
+
+\begin{table}[p]
+\centering\small
+\caption{Integer coefficients in \eqref{eq:poly}. Omitted entries are zero.}\label{tab:coeffs}
+\begin{tabular}{@{}rrrr@{}}\toprule
+$j$ & $a_j$ & $b_j$ & $c_j$\\\midrule
+0 & 4131505996 & 29091989959 & 18945401845\\
+1 & 7062756768 & 33918784647 & 24491731812\\
+2 & 8372595344 & 20481878546 & 33918784647\\
+3 & 6661792193 & 18708502210 & 33918784647\\
+4 & 6081684345 & 12708380585 & 16474309161\\
+5 & 3928010175 & 13918935926 & -2629427754\\
+6 & 3402171523 & 11022819413 & -8585831639\\
+7 & 1864986946 & 5097926350 & -8019865186\\
+8 & 1902680691 & 3495928157 & -5212040313\\
+9 & 827793211 & 1875162566 & -504068658\\
+10 & 1021675927 & 550540090 & 3452818224\\
+11 & 360945856 & -3232488893 & 2909085427\\
+12 & 578635325 & -2064713944 & 499195795\\
+13 & 158525623 & \text{--} & \text{--}\\
+14 & 303325654 & \text{--} & \text{--}\\
+15 & 69684411 & \text{--} & \text{--}\\
+16 & 132304195 & \text{--} & \text{--}\\
+17 & 29118764 & \text{--} & \text{--}\\
+18 & 37034947 & \text{--} & \text{--}\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact rational Bernstein certificates. In a joint row, the two signs specify $s-1$ and $t-1$; the final index specifies the triangular substitution.}\label{tab:checks}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Polynomial & Coordinate degrees & Pieces & Maximum depth\\\midrule
+$h''-1/100$, $s\le1$ & $(18,0)$ & 7 & 5\\
+$h''-1/100$, $s\ge1$ & $(12,0)$ & 21 & 9\\
+$G'-1/200$ & $(12,0)$ & 11 & 6\\
+Joint $(-,-),0$ & $(19,14)$ & 22 & 8\\
+Joint $(-,-),1$ & $(19,21)$ & 5 & 3\\
+Joint $(-,+),0$ & $(19,14)$ & 17 & 7\\
+Joint $(-,+),1$ & $(19,21)$ & 3 & 2\\
+Joint $(+,-),0$ & $(13,14)$ & 4 & 2\\
+Joint $(+,-),1$ & $(13,15)$ & 26 & 9\\
+Joint $(+,+),0$ & $(13,14)$ & 4 & 2\\
+Joint $(+,+),1$ & $(13,15)$ & 17 & 8\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exponential convergence}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The assumption gives $0<\alpha\le\alpha_0$. Lemma~\ref{lem:bounds} supplies the rectangle \eqref{eq:box} at all sufficiently large times. Use the functions $h,G$ in \eqref{eq:hG}. For $\theta=\alpha/\alpha_0$, put $G_\alpha=\theta G$. Strict convexity implies $R(s)\ge0$, and the exact identity
+\begin{equation}\label{eq:alpha-interpolation}
+\begin{aligned}
+ R(s)-[\alpha H(s)+G_\alpha(t)](s-t)
+ ={}&(1-\theta)R(s)\\
+ &+\theta\{R(s)-[\alpha_0H(s)+G(t)](s-t)\}
+\end{aligned}
+\end{equation}
+gives \eqref{eq:joint} with $\delta=\theta/20000$. Also $G_\alpha'\ge\theta/200$. Proposition~\ref{prop:criterion} proves exponential convergence of the normalized variables. Rescaling and enlarging the prefactor on the remaining compact time interval $t\ge1$ give \eqref{eq:conclusion}. The corollary follows from $13/10>50/39$.
+\end{proof}
+\end{document}

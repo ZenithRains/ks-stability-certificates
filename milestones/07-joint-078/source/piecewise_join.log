@@ -1,0 +1,4 @@
+lambda 1.0 relative error 0.0 pieces 7
+lambda 37.0 relative error 2.063009717538132e-16 pieces 7
+lambda 10000.0 relative error 0.0 pieces 7
+PIECEWISE JOIN CHECK PASSED

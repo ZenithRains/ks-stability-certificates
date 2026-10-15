@@ -523,6 +523,112 @@
         ],
         "analytic_review": "pending"
       }
+    },
+    {
+      "id": "07-joint-078",
+      "title": "History 07: introduce a nonlinear elliptic multiplier and reach 0.78",
+      "kind": "coefficient-improvement",
+      "date": "2026-10-14T11:34:32.115325Z",
+      "claim": "alpha <= 39/50, equivalently mu >= 50*chi/39.",
+      "scope": "Every d>=1 and lambda>0; same general-data class. Actual witnesses have explicit positive convexity margins.",
+      "mechanism": "Joint density entropy h and increasing nonlinear signal multiplier G; certify a two-variable coercive inequality.",
+      "prior": "Raises 0.753 to 0.78 by changing the analytic closure. The old scalar-method exclusion does not constrain this new criterion.",
+      "checks": [
+        "07-joint-078"
+      ],
+      "package": "ks_nonlinear_multiplier_078_proof_and_certificate",
+      "original_archive": {
+        "name": "ks_nonlinear_multiplier_078_proof_and_certificate.zip",
+        "sha256": "282ace355083a138e18ebec6873460ddc2bd4a612d5183e2b2c1dc3ece4e106a",
+        "bytes": 352313
+      },
+      "source_files": [
+        {
+          "path": "milestones/07-joint-078/source/README.md",
+          "sha256": "8f5551488c85cb97eaecef3a3f92b70d6d2f3a1fd43b5b737247f0910a54e0b9",
+          "bytes": 2214
+        },
+        {
+          "path": "milestones/07-joint-078/source/audit.md",
+          "sha256": "146ce37fb0a7ab5ffdb630ecd81d3e0dba34f253fee4363de06095dfc72df002",
+          "bytes": 4488
+        },
+        {
+          "path": "milestones/07-joint-078/source/certify_joint.py",
+          "sha256": "9d55d293bbcfcc52623021a23ccfc339f4c8feb45a766ed6854e676afba725a3",
+          "bytes": 5330
+        },
+        {
+          "path": "milestones/07-joint-078/source/check_piecewise_join.py",
+          "sha256": "38e855e8ccaa0e1055bd8ba789b520be1b08231601f01ed47bacdb28c42a891c",
+          "bytes": 1338
+        },
+        {
+          "path": "milestones/07-joint-078/source/independent_crosscheck.log",
+          "sha256": "186825e445106195042c9ed4fdd058d0bef3ac1293b639a0757fa1443bf57f57",
+          "bytes": 1347
+        },
+        {
+          "path": "milestones/07-joint-078/source/independent_crosscheck.py",
+          "sha256": "e429c0ce577264fca618690d6061e7f3a5c5b41b110aa862eeebc6a16f574771",
+          "bytes": 2691
+        },
+        {
+          "path": "milestones/07-joint-078/source/joint_certificate.json",
+          "sha256": "13d4ef68dc5e48f877a73af56636177ea0c0d4dedb1b8098a739ba1601fd8947",
+          "bytes": 39443
+        },
+        {
+          "path": "milestones/07-joint-078/source/joint_certificate.log",
+          "sha256": "93ba0e097030e168f9222ab0c47635d7dd6fa637b04fdbc4b9090b99e9385c74",
+          "bytes": 860
+        },
+        {
+          "path": "milestones/07-joint-078/source/joint_coefficients.json",
+          "sha256": "9bc339996e0a8137deb49732fe9c6dcab63a6f6b3ab70f6fbf223d5f848695af",
+          "bytes": 946
+        },
+        {
+          "path": "milestones/07-joint-078/source/nonlinear_elliptic_multiplier.pdf",
+          "sha256": "2bb25df70f0936bc0217966824c2f4a52d07af14f3a32249adf6032a48d6ac91",
+          "bytes": 337023
+        },
+        {
+          "path": "milestones/07-joint-078/source/nonlinear_elliptic_multiplier.tex",
+          "sha256": "b0eace4379a08563e054064b1f9908a89381689c045698737d02affe9d1828fe",
+          "bytes": 16180
+        },
+        {
+          "path": "milestones/07-joint-078/source/piecewise_join.log",
+          "sha256": "9aff16288f331202415ac8bfd051320f5748fea495e2a8f17d5d487034a32bc2",
+          "bytes": 168
+        }
+      ],
+      "pde_review_status": "pending",
+      "historical_time_basis": "preserved artifact creation timestamp",
+      "reconstruction_date": "2026-10-15",
+      "predecessor": "06-feedback",
+      "branch": "history/07-joint-078",
+      "pull_request": null,
+      "verification": {
+        "replayed": [
+          {
+            "id": "07-joint-078",
+            "command": [
+              "python3",
+              "certify_joint.py"
+            ],
+            "scope": "exact continuous-domain Bernstein inequalities",
+            "exit_code": 0,
+            "seconds": 1.571,
+            "script_sha256": "9d55d293bbcfcc52623021a23ccfc339f4c8feb45a766ed6854e676afba725a3",
+            "log_path": "07-joint-078.log",
+            "log_sha256": "945fcc07a26f1c8299c7815b7bf5efbcec4f7b205e968bac2605d42aabad699a",
+            "pde_review_status": "pending"
+          }
+        ],
+        "analytic_review": "pending"
+      }
     }
   ]
 }
