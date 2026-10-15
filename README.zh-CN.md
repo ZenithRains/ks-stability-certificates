@@ -6,7 +6,7 @@
 
 **研究目标：对具有正空间下确界的有界一致连续初值，在全空间、任意维数和正增长率下，建立全局有界经典解在阻尼大于趋化强度 $\mu>\chi$ 时的一致指数稳定性。** 项目沿两条主线推进：一般初值的系数改进，以及针对受限初值、覆盖完整 $\mu>\chi$ 范围的入域与空间尺度判据。
 
-[当前证明](theory/refined_stabilization.tex) · [逐 PR 数学复核](docs/reviews/pde-20261015.md) · [研究历史](docs/pr-chain.md) · [参与研究](CONTRIBUTING.md) · [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)
+[当前端点与证明](theory/alpha-search-20261015.md) · [逐 PR 数学复核](docs/reviews/pde-20261015.md) · [研究历史](docs/pr-chain.md) · [参与研究](CONTRIBUTING.md) · [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)
 
 ## 研究问题
 
@@ -33,15 +33,17 @@ $$
 <!-- RESULTS:BEGIN -->
 | 维数范围 | 精确端点 | 小数值 | 算术状态 | PDE 审查 |
 | --- | --- | --- | --- | --- |
-| 任意维数 | 781/1000 | 0.781 | algebra-certified | pending |
-| 维数 1–4 | 161/200 | 0.805 | algebra-certified | pending |
+| 任意维数 | 1563/2000 | 0.7815 | algebra-certified | pending |
+| 维数 1–4 | 403/500 | 0.806 | algebra-certified | pending |
 <!-- RESULTS:END -->
 
-它们分别对应 $\mu\ge1000\chi/781$ 和 $\mu\ge200\chi/161$。短周期、缓变、小信号入域及调制振荡初值在其附加条件下覆盖 $0<\alpha<1$，具体范围见历史 11–13。
+它们分别对应 $\mu\ge2000\chi/1563$ 和 $\mu\ge500\chi/403$。短周期、缓变、小信号入域及调制振荡初值在其附加条件下覆盖 $0<\alpha<1$，具体范围见历史 11–13。
 
-截至 2026-10-15，两个最终证书的 22 项连续域不等式、390 个细分矩形及 22 项测试通过；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md) 完成 PR #1–#15 的解析重推、范围核对与 13 项符号恒等式检查。审查进度：AI 解析复核已完成；外部独立数学审查待审。
+截至 2026-10-15，两条当前选定证书的 22 项连续域不等式、392 个细分矩形及 22 项测试通过；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md) 完成 PR #1–#15 的解析重推、范围核对与 13 项符号恒等式检查。审查进度：AI 解析复核已完成；外部独立数学审查待审。
 
 `algebra-certified` 表示通过固定合同中的有限算术条件。PDE 推导、解的正则性、局部化和大时间极限的审查另有记录，见 [验证范围](docs/verification.md) 与 [审查标准](docs/review-rubric.md)。
+
+[2026-10-15 系数搜索](docs/reviews/alpha-search-20261015.md)记录新的精确见证，以及采用独立 Fraction 实现对完整覆盖的重建。
 
 ## 快速复现
 
@@ -61,13 +63,13 @@ python tools/check_import.py
 python tools/check_history.py
 ```
 
-默认 checker 重建两个最终证书，输出 `ALGEBRA CERTIFIED` 及检查范围。依赖版本固定在 [requirements.txt](requirements.txt)。[历史核验记录](verification/history/summary.json) 列出较早各阶段自己的程序；最终 checker 覆盖历史 10 的联合熵证书。搜索过程与接受条件的接口见 [search/README.md](search/README.md)。
+默认 checker 重建保留的全部四个证书，输出 `ALGEBRA CERTIFIED` 及检查范围。依赖版本固定在 [requirements.txt](requirements.txt)。[历史核验记录](verification/history/summary.json) 列出较早各阶段自己的程序；最终 checker 覆盖历史 10 的联合熵证书。搜索过程与接受条件的接口见 [search/README.md](search/README.md)。
 
 ## 如何阅读
 
 | 读者目标 | 入口 |
 | --- | --- |
-| 理解当前最强结果及证明机制 | [主证明 TeX](theory/refined_stabilization.tex)、[PDF](theory/refined_stabilization.pdf)、[解析复核](docs/reviews/pde-20261015.md) |
+| 理解当前最强结果及证明机制 | [当前证明补充](theory/alpha-search-20261015.md)、[主证明 TeX](theory/refined_stabilization.tex)、[PDF](theory/refined_stabilization.pdf)、[解析复核](docs/reviews/pde-20261015.md) |
 | 确认适用的参数、维数与初值 | [模型](docs/model.md)、[数学合同](docs/contract.md)、各历史阶段的声明 |
 | 从头追踪发现过程与失败机制 | 下方历史表、[完整 PR 顺序](docs/pr-chain.md) |
 | 检查一个固定候选是否通过 | [验证说明](docs/verification.md)、[证书目录](certificates/) |
