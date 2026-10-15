@@ -35,7 +35,7 @@ $$
 | 维数 | $\alpha$ 端点 | 证明机制 |
 | --- | --- | --- |
 | 一维 | 91/100 = 0.91 | [正势能](theory/positive-potential-091.md) |
-| 二至三维 | 83/100 = 0.83 | [径向 Bessel 校准](theory/radial-calibration-20261015.md) |
+| 二至三维 | 21/25 = 0.84 | [径向 Bessel 校准](theory/radial-calibration-20261015.md) |
 | 四维 | 409/500 = 0.818 | [径向 Bessel 校准](theory/radial-calibration-20261015.md) |
 | 任意维数 | 1563/2000 = 0.7815 | [维数一致联合熵](theory/alpha-search-20261015.md) |
 
@@ -66,18 +66,18 @@ $$
 
 ### 径向 Bessel 校准轨道
 
-[径向证明与固定见证](theory/radial-calibration-20261015.md)通过匹配核权重点值泛函的校准增强信号比较，适用于相同的一般初值类和任意正增长率。
+[0.84 精化记录](theory/radial-refinement-084.md)与[径向证明](theory/radial-calibration-20261015.md)通过匹配核权重点值泛函的校准增强信号比较，适用于相同的一般初值类和任意正增长率。
 
 | 轨道 | 精确端点 | 小数 | 算术状态 | PDE 审查 |
 | --- | --- | --- | --- | --- |
-| 一至三维，径向校准 | 83/100 | 0.83 | algebra-certified | pending |
+| 一至三维，径向校准 | 21/25 | 0.84 | algebra-certified | pending |
 | 一至四维，径向校准 | 409/500 | 0.818 | algebra-certified | pending |
 
 [径向合同](docs/contract-radial.md)固定新规则；[AI 审查](docs/reviews/radial-calibration-20261015.md)核验径向分解、中心边界与精确积分界。
 
 ### 验证进度
 
-截至 2026-10-15，六条当前选定证书的 66 项连续域不等式、1329 个细分矩形及 46 项测试通过；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md) 完成 PR #1–#15 的解析重推、范围核对与 13 项符号恒等式检查。审查进度：AI 解析复核已完成；外部独立数学审查待审。
+截至 2026-10-15，六条当前选定证书的 66 项连续域不等式、1305 个细分矩形及 46 项测试通过；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md) 完成 PR #1–#15 的解析重推、范围核对与 13 项符号恒等式检查。审查进度：AI 解析复核已完成；外部独立数学审查待审。
 
 `algebra-certified` 表示通过对应合同中的有限算术条件。PDE 推导、解的正则性、局部化和大时间极限的审查另有记录，见 [验证范围](docs/verification.md) 与 [审查标准](docs/review-rubric.md)。
 
