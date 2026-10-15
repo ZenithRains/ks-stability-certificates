@@ -1,1 +1,17 @@
-# ks-stability-certificates
+# Keller–Segel stability: a reconstructed research history
+
+本项目从已有的小增长率结果开始，按研究进展逐个提交 PR。每一步保留当时的证明、假设、系数、验证程序和失败机制。
+
+The model and scope are fixed in [docs/model.md](docs/model.md). Start with the
+known alpha^2 lambda < 16 balance, which covers mu>chi when lambda<=16.
+Follow the numbered milestones below. Read [how the chronology was recovered](history/README.md)
+for timestamps and the parallel Fourier thread. All PRs and commits are created
+in the present reconstruction; historical dates are explicit metadata.
+
+| Step | Research increment | Type |
+| --- | --- | --- |
+| 00 | [known small-growth stability under mu > chi](milestones/00-literature-small-growth/README.md) | literature-baseline |
+
+Use the original script named in the current milestone to reproduce its finite checks. Full PDE review remains separate.
+
+[Attribution](ATTRIBUTION.md) · [Notice](NOTICE.md) · [Agent rules](AGENTS.md)
