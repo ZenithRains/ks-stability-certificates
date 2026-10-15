@@ -58,7 +58,7 @@ $$
 
 ### 连续凸熵优化
 
-[连续优化框架](theory/continuum-entropy-optimization.md)研究固定比较矩形上的完整凸熵函数类。完成的 BV 放松存在最优解并具有强值对偶，有限原子上界收敛到该放松的最优值。在给定曲率与 Lipschitz 上界后，有限 LP 的上下界收敛到相应连续问题的最优值。[研究验证接口](docs/contract-continuum-research.md)给出精确曲率核重放方法和独立审查记录。连续正则类与 BV 类的最优值等同，以及比较矩形的联合优化，是下一步确定极限的核心问题。
+[连续优化框架](theory/continuum-entropy-optimization.md)研究固定比较矩形上的完整凸熵函数类。完成的 BV 放松存在最优解并具有强值对偶，有限原子上界收敛到该放松的最优值。在给定曲率与 Lipschitz 上界后，有限 LP 的上下界收敛到相应连续问题的最优值。[研究验证接口](docs/contract-continuum-research.md)给出精确曲率核重放方法和独立审查记录。[耦合预解算子的逼近定理](theory/continuum-regularization-gap.md)证明：对每个固定系数和比较矩形，正则类、绝对连续类与完成的 BV 类最优值相同；任意正余量都能在任意小损失内保留。比较矩形的联合优化和正则最优函数的取到性，分别构成进一步的极限问题。
 
 [全局障碍](theory/continuum-global-obstacles.md)给出每个可行熵都满足的显式负幂下界，以及每条低信号纤维上的伴随约束。[接触分析](theory/continuum-contact-equations.md)推导两条包络、单调选择条件、活跃分支 ODE、真实的局部 Puiseux 接触分支和精确线性尾条件。下一步解析构造由全局接触分支的拼接确定。
 

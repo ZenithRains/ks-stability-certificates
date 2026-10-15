@@ -1,0 +1,46 @@
+{
+  "reviewer": "Codex AI subagent; independent full symbolic rederivation and analytic estimates, sharing the model, environment and prior completed-BV definitions",
+  "status": "full positive-margin regularization theorem and canonical algebra source review passed",
+  "external_independent_PDE_review": "pending",
+  "material_issues": [],
+  "parameter_and_domain_scope": "Every fixed 0<alpha<1 and fixed positive rectangle 0<a<1<V<=M; one-dimensional positive-potential coefficient family with global mass one.",
+  "approved_claims": [
+    "Bounded maximal monotone extensions and completed graphs yield unique coupled resolvents; every old evaluation point stays in the original rectangle and both anchors stay zero.",
+    "The alpha*epsilon versus epsilon resolvent parameters produce the exact positive leading buffer epsilon*(alpha*(1-alpha)*P^2+T^2).",
+    "The full new joint, including its cubic potential term, obeys the displayed exact identities; the new-coordinate s-r convention is correct.",
+    "The explicit near-region radius absorbs entropy errors, and Young inequality absorbs potential errors while preserving a positive epsilon buffer.",
+    "The displayed finite far-region constants control all remaining full-joint terms uniformly using global mass bounds.",
+    "Monotone graph increments imply the variable signal derivative lower bound without differentiability of the old graph; the displayed c_epsilon restores m_epsilon>=0.",
+    "The quadratic norm pullback, c repair and endpoint output-range contraction give margins approaching delta and mass at most 1+C_N*epsilon.",
+    "Every positive completed-BV margin has globally normalized C1,1/Lipschitz approximants with margins approaching it; strict curvature and multiplier margins follow by small constant perturbations.",
+    "P_reg=P_ac=P_BV on every stated fixed rectangle, including zero-valued problems by the previously established zero lower bound.",
+    "The existing finite physical-point dual upper hierarchy therefore converges to the regular optimum on its fixed rectangle."
+  ],
+  "limits_of_claim": [
+    "No regular maximizing entropy is asserted to exist.",
+    "No finite polynomial or finite piecewise-polynomial representation theorem is asserted.",
+    "No new general-data coefficient endpoint follows from regularization alone.",
+    "No uniform-in-alpha or vanishing-margin regularity caps are asserted."
+  ],
+  "independent_exact_validation": {
+    "engine": "SymPy exact symbolic polynomials, separately from the author standard-library monomial engine",
+    "checks": [
+      "full joint epsilon coefficients",
+      "compact full entropy-plus-potential difference",
+      "coupled leading buffer"
+    ],
+    "full_difference_nonzero_monomials": 20,
+    "author_standard_library_replay": "fresh output byte-for-byte equals canonical receipt",
+    "author_finite_step_graph_examples": 36,
+    "author_constant_examples": 3,
+    "metadata_change_review": "canonical renaming, relative references and source self-bindings preserve the reviewed mathematics"
+  },
+  "independent_symbolic_script_SHA256": "5e9aef2c40163330273aa28fd53b8101a622425fd30596dddef8b90ec1e7f95c",
+  "independent_symbolic_receipt_SHA256": "964bf4740c463b30bdaee0356f455adbcd34c06c4122a1e8629ef72c0f9d5246",
+  "canonical_artifacts_SHA256": {
+    "theory/continuum-regularization-gap.md": "4f380656836f3c381b0d9290d5e10c288efb57615382186de9e6d88ab559d512",
+    "verification/continuum-20261015/regularization/verify_resolvent_identities.py": "4fd5699adbb44500b57d0aeffb541ac5f1c5b3e66c5ecc7a02565b15f7332b49",
+    "verification/continuum-20261015/regularization/exact-receipt.json": "e00201c469177e3edd08fa4a5ccc8ab0781a4d5434308bf4cbc4a48a6fd4ea8f",
+    "verification/continuum-20261015/regularization/primary-sources.json": "83a99c5550c8e5afcab0d7d71a146dcd0026c4df1e57213d375abd3c3235f902"
+  }
+}

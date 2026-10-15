@@ -1,0 +1,93 @@
+{
+  "source_bindings": {
+    "path_base": "repository-root",
+    "theory": "theory/continuum-regularization-gap.md",
+    "theory_sha256": "4f380656836f3c381b0d9290d5e10c288efb57615382186de9e6d88ab559d512",
+    "verifier": "verification/continuum-20261015/regularization/verify_resolvent_identities.py",
+    "verifier_sha256": "4fd5699adbb44500b57d0aeffb541ac5f1c5b3e66c5ecc7a02565b15f7332b49"
+  },
+  "status": "exact-coupled-resolvent-identities-passed",
+  "formal": {
+    "formal_variables": [
+      "Q",
+      "Z",
+      "P",
+      "T",
+      "h",
+      "c",
+      "epsilon",
+      "alpha"
+    ],
+    "leading_cancellation": "passed",
+    "full_compact_identity": "passed",
+    "full_epsilon_cubic_expansion": "passed",
+    "quadratic_norm_pullback_identity": "passed",
+    "full_difference_nonzero_monomials": 20
+  },
+  "finite_graphs": {
+    "finite_step_graph_cases": 36,
+    "exact_full_joint_cases": 36,
+    "filled_anchor_graph": [
+      {
+        "input": "-1/100",
+        "old_point": "0",
+        "output": "-1/2"
+      },
+      {
+        "input": "0",
+        "old_point": "0",
+        "output": "0"
+      },
+      {
+        "input": "1/100",
+        "old_point": "0",
+        "output": "1/2"
+      }
+    ]
+  },
+  "constant_examples": [
+    {
+      "alpha": "9/10",
+      "a": "1/2",
+      "M": "6",
+      "V": "11/10",
+      "gamma": "9/100",
+      "b": "9/400",
+      "near_radius": "9/2164",
+      "B_G": "107/80",
+      "epsilon": "1/1000",
+      "old_c": "1/3",
+      "repaired_c": "199465/600198",
+      "c_repair_and_pullback": "passed"
+    },
+    {
+      "alpha": "73/80",
+      "a": "3/5",
+      "M": "6",
+      "V": "21/20",
+      "gamma": "511/6400",
+      "b": "511/25600",
+      "near_radius": "511/140356",
+      "B_G": "323/250",
+      "epsilon": "1/1000",
+      "old_c": "1/3",
+      "repaired_c": "435424/1309509",
+      "c_repair_and_pullback": "passed"
+    },
+    {
+      "alpha": "2/5",
+      "a": "1/4",
+      "M": "3",
+      "V": "5/4",
+      "gamma": "6/25",
+      "b": "3/50",
+      "near_radius": "1/46",
+      "B_G": "19/16",
+      "epsilon": "1/1000",
+      "old_c": "1/3",
+      "repaired_c": "3981/12002",
+      "c_repair_and_pullback": "passed"
+    }
+  ],
+  "scope": "algebra and graph checks; no new fixed endpoint or finite polynomial representation claim"
+}

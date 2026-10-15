@@ -1,0 +1,31 @@
+{
+  "research_date": "2026-10-15",
+  "status": "positive-margin-density-proof-and-exact-identities-independently-reviewed",
+  "scope": "fixed alpha in (0,1), fixed comparison rectangle, one-dimensional positive-potential continuum coefficient criterion",
+  "theorem": "P_reg=P_ac=P_BV; every positive completed-BV margin has normalized C1,1/Lipschitz approximants with arbitrarily small margin loss",
+  "construction": "Moreau h parameter alpha*epsilon; monotone G resolvent epsilon; c_epsilon repaired variable gradient bound; final global-mass renormalization",
+  "preserved_claims": [
+    "same original comparison rectangle",
+    "zero anchors, including old anchor atoms",
+    "nonnegative bounded h curvature and modified G derivative",
+    "joint margin tends to old margin",
+    "strict curvature/derivative margins recoverable by small positive constants"
+  ],
+  "limits": [
+    "no regular optimizer attainment claim",
+    "finite polynomial or finite-piece representation remains separate",
+    "no new fixed general-data alpha endpoint",
+    "external PDE review separate from coefficient-density proof"
+  ],
+  "exact_replay": "python3 verification/continuum-20261015/regularization/verify_resolvent_identities.py",
+  "independent_review": "verification/continuum-20261015/reviews/regularization-independent-review.json",
+  "files": {
+    "theory/continuum-regularization-gap.md": "4f380656836f3c381b0d9290d5e10c288efb57615382186de9e6d88ab559d512",
+    "verification/continuum-20261015/regularization/verify_resolvent_identities.py": "4fd5699adbb44500b57d0aeffb541ac5f1c5b3e66c5ecc7a02565b15f7332b49",
+    "verification/continuum-20261015/regularization/exact-receipt.json": "e00201c469177e3edd08fa4a5ccc8ab0781a4d5434308bf4cbc4a48a6fd4ea8f",
+    "verification/continuum-20261015/regularization/primary-sources.json": "83a99c5550c8e5afcab0d7d71a146dcd0026c4df1e57213d375abd3c3235f902",
+    "verification/continuum-20261015/reviews/regularization-independent-review.json": "8742ba74e14ef1e069b8a82145b75d04544e2648bfce2ab8598d9d70789dc62d"
+  },
+  "path_base": "repository-root",
+  "theory": "theory/continuum-regularization-gap.md"
+}
