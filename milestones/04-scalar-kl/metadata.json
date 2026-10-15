@@ -1,0 +1,77 @@
+{
+  "id": "04-scalar-kl",
+  "title": "History 04: arbitrary-growth stabilization below alpha_* = 0.7199968667...",
+  "kind": "coefficient-improvement",
+  "date": "2026-10-14T07:35:08.400054Z",
+  "claim": "0 < alpha < alpha_*, alpha_* in (0.719996866730983,0.719996866730985); in particular alpha <= 5/7.",
+  "scope": "Every d>=1 and lambda>0; global bounded classical solution, BUC initial density, positive spatial infimum.",
+  "mechanism": "Signal cap -> explicit positive density floor -> translated localized scalar KL entropy.",
+  "prior": "Removes the growth-rate restriction on this parameter interval; alpha_* is the endpoint of this particular proof chain.",
+  "checks": [
+    "04-scalar-kl"
+  ],
+  "package": "dimension_independent_stabilization_source_and_audit",
+  "original_archive": {
+    "name": "dimension_independent_stabilization_source_and_audit.zip",
+    "sha256": "48f031377a4bdbf138c2b2fb51cc34f83ab908484abff59d5dfb4217feb92868",
+    "bytes": 362083
+  },
+  "source_files": [
+    {
+      "path": "milestones/04-scalar-kl/source/README.md",
+      "sha256": "e2d68eef676982ba673392483bf7e38b8e5a7924ce043c2ead2fac9db6244832",
+      "bytes": 1029
+    },
+    {
+      "path": "milestones/04-scalar-kl/source/audit.md",
+      "sha256": "19c98d036975160d64814494151ce32512b9ecfae996ed49619303418f0aaa35",
+      "bytes": 6460
+    },
+    {
+      "path": "milestones/04-scalar-kl/source/dimension_independent_stabilization.pdf",
+      "sha256": "9db6162062f72f33adb89021793c085b835142a4aec4265bdd0da450a6fd320f",
+      "bytes": 395677
+    },
+    {
+      "path": "milestones/04-scalar-kl/source/dimension_independent_stabilization.tex",
+      "sha256": "116b66cb881980e6847760b0466c47e26b69042eee4da79577f14b27ba5f8285",
+      "bytes": 19980
+    },
+    {
+      "path": "milestones/04-scalar-kl/source/verification.txt",
+      "sha256": "12abfb9b867c39040523a45aa40fbdd1f7b3d23159da46eba71b4f8f5a66438b",
+      "bytes": 625
+    },
+    {
+      "path": "milestones/04-scalar-kl/source/verify.py",
+      "sha256": "cd49743a41e8e1970898bc9e561c9de8a0713af68c0295bebde4c20f1f7e7cd0",
+      "bytes": 4715
+    }
+  ],
+  "pde_review_status": "pending",
+  "historical_time_basis": "preserved artifact creation timestamp",
+  "reconstruction_date": "2026-10-15",
+  "predecessor": "03-negative-pairing",
+  "branch": "history/04-scalar-kl",
+  "pull_request": null,
+  "recovered_reply_timestamp": "2026-10-14T07:34:25Z",
+  "verification": {
+    "replayed": [
+      {
+        "id": "04-scalar-kl",
+        "command": [
+          "python3",
+          "verify.py"
+        ],
+        "scope": "exact scalar bracket and identities; Fourier diagnostics",
+        "exit_code": 0,
+        "seconds": 0.741,
+        "script_sha256": "cd49743a41e8e1970898bc9e561c9de8a0713af68c0295bebde4c20f1f7e7cd0",
+        "log_path": "04-scalar-kl.log",
+        "log_sha256": "0d41c947b2008c8fd51abbdcb208e9ed39b7c6d4c89af1df450899da3b1c07fc",
+        "pde_review_status": "pending"
+      }
+    ],
+    "analytic_review": "pending"
+  }
+}

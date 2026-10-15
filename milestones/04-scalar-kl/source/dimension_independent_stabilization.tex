@@ -1,0 +1,376 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Dimension-independent stabilization for Keller--Segel]{Dimension-independent exponential stabilization for a parabolic--elliptic Keller--Segel system}
+\author[R. Zhang]{Ruiyi Zhang}
+\date{October 14, 2026}
+\subjclass[2020]{35B40, 35K55, 35Q92, 92C17}
+\keywords{Keller--Segel system, logistic damping, exponential stabilization, elliptic resolvent, relative entropy, dimension-independent estimate}
+
+\begin{document}
+
+\begin{abstract}
+We study the parabolic--elliptic Keller--Segel system with logistic growth on the whole space for bounded initial densities with a positive infimum. A positive square decomposition of the elliptic signal equation yields a dimension-independent eventual upper bound for the signal. Scalar comparison then supplies an explicit positive lower bound for the density. We combine this lower bound with an exponentially localized relative entropy to prove uniform exponential convergence to the positive equilibrium for every growth rate $\lambda>0$ whenever $\chi/\mu<\alpha_*$, where $\alpha_*=0.7199968667\ldots$ is the unique root of an explicit scalar equation. In particular, the condition $\mu\ge 7\chi/5$ is sufficient in every space dimension. We identify the exact threshold of the stated square-completion and scalar entropy closure.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Consider the parabolic--elliptic Keller--Segel system with a quadratic logistic source
+\begin{equation}\label{eq:original}
+\begin{cases}
+\partial_t n=\Delta n-\chi\nabla\cdot(n\nabla c)+\lambda n-\mu n^2,
+& x\in\mathbb R^d,\ t>0,\\
+-\Delta c+c=n,& x\in\mathbb R^d,\ t>0,
+\end{cases}
+\end{equation}
+where $d\ge1$ and $\lambda,\mu,\chi>0$. The positive constant equilibrium is $(n,c)=(\lambda/\mu,\lambda/\mu)$. Salako and Shen \cite[Theorem~1.8]{SalakoShen2017} established uniform convergence to this equilibrium for strictly positive bounded uniformly continuous data under $\mu>2\chi$. We consider bounded initial densities that remain uniformly positive at spatial infinity; their deviations from equilibrium need not be integrable over $\mathbb R^d$.
+
+The estimate developed here uses the elliptic relation twice. First, an exact square decomposition gives a logistic upper comparison for the signal. Second, positivity of the elliptic resolvent in a weighted quadratic pairing permits an entropy inequality uniform under spatial translations. Both steps preserve their constants in arbitrary dimension. After a normalization, the complete parameter restriction reduces to a scalar inequality whose unique endpoint is determined in Section~\ref{sec:threshold}.
+
+\section{Preliminaries}
+\subsection{Notations and conventions}
+Let $d\ge1$ be an integer. We write $BUC(\mathbb R^d)$ for the bounded uniformly continuous functions, $C_b^\infty(\mathbb R^d)$ for smooth functions with all spatial derivatives bounded, $\|\cdot\|_\infty$ for the essential supremum norm, and $D^2v$ for the spatial Hessian. Set $B=(I-\Delta)^{-1}$ on bounded functions on $\mathbb R^d$. Its Bessel kernel is
+\begin{equation}\label{eq:kernel}
+Bf=K*f,\qquad
+K(x)=\int_0^\infty e^{-s}(4\pi s)^{-d/2}e^{-|x|^2/(4s)}\,ds.
+\end{equation}
+In particular, $K\ge0$, $\int_{\mathbb R^d}K=1$, and $K,\nabla K\in L^1(\mathbb R^d)$. The operator $B$ preserves inequalities, commutes with spatial derivatives on smooth bounded functions, and satisfies $B\Delta f=Bf-f$ whenever both sides are defined. A positive constant $C$ may change between estimates. Its dependence on the equation parameters and the initial bounds is permitted; constants declared uniform in a spatial center never depend on that center.
+
+Normalize the unknowns and coefficients by
+\begin{equation}\label{eq:normalize}
+u=\frac{\mu}{\lambda}n,\qquad
+v=\frac{\mu}{\lambda}c,\qquad
+\alpha=\frac{\chi}{\mu},\qquad
+\beta=1-\alpha.
+\end{equation}
+Throughout the estimates, $0<\alpha<1$. System~\eqref{eq:original} becomes
+\begin{equation}\label{eq:normalized}
+\partial_tu=\Delta u-\alpha\lambda\nabla\cdot(u\nabla v)+\lambda u(1-u),
+\qquad v=Bu.
+\end{equation}
+Its equilibrium is $(u,v)=(1,1)$. We use global bounded classical solutions with $u_0\in BUC(\mathbb R^d)$ and $\inf_{\mathbb R^d}u_0>0$. Positive-time spatial derivatives used below are understood on intervals $t\ge t_0>0$. The scalar comparison for the expanded density equation gives $\|u(t)\|_\infty\le\max\{\|u_0\|_\infty,(1-\alpha)^{-1}\}$. This uniform bound and the standard continuation argument yield a global bounded classical solution for $\alpha<1$; see also \cite{SalakoShen2017}.
+
+Define, for $0<\alpha<1$,
+\begin{equation}\label{eq:kappa-def}
+\kappa(\alpha)=\frac{1+\sqrt{1-\alpha^2}}{2}.
+\end{equation}
+For $0<\alpha<4/5$, set
+\begin{equation}\label{eq:L-def}
+L(\alpha)=\frac{1-\alpha/\kappa(\alpha)}{1-\alpha}.
+\end{equation}
+For $s>0$, define
+\begin{equation}\label{eq:Theta-def}
+\Theta(s)=\begin{cases}\displaystyle\frac{s\log s}{s-1},&s\ne1,\\[1mm]1,&s=1.\end{cases}
+\end{equation}
+Proposition~\ref{prop:threshold} below establishes the existence of a unique $\alpha_*\in(0,4/5)$ satisfying
+\begin{equation}\label{eq:critical-root}
+\Theta(L(\alpha_*))=\alpha_*.
+\end{equation}
+
+\subsection{Main results}
+\begin{theorem}[Dimension-independent stabilization]\label{thm:main}
+Let $d\ge1$, $\lambda,\mu,\chi>0$, and let $n_0\in BUC(\mathbb R^d)$ satisfy
+\[
+0<\inf_{x\in\mathbb R^d}n_0(x)\le\|n_0\|_\infty<\infty.
+\]
+Suppose that $\chi/\mu<\alpha_*$, with $\alpha_*$ defined by \eqref{eq:critical-root}. Then the global classical solution of \eqref{eq:original} satisfies
+\begin{equation}\label{eq:stabilization}
+\left\|n(t)-\frac{\lambda}{\mu}\right\|_\infty
++\left\|c(t)-\frac{\lambda}{\mu}\right\|_{W^{1,\infty}(\mathbb R^d)}
+\le Ce^{-\omega t}\qquad(t\ge1)
+\end{equation}
+for some $C,\omega>0$ that may depend on the coefficients, dimension, and initial datum.
+\end{theorem}
+
+\begin{corollary}\label{cor:rational}
+The conclusion of Theorem~\ref{thm:main} holds in every dimension $d\ge1$ and for every $\lambda>0$ whenever
+\[
+\mu\ge\frac75\chi.
+\]
+\end{corollary}
+
+\section{A dimension-independent upper bound for the signal}\label{sec:signal}
+The next calculation retains the elliptic relation $u=v-\Delta v$ within the quadratic terms produced by the density equation.
+
+\begin{lemma}[Elliptic square decomposition]\label{lem:square}
+Let $0<\alpha<1$ and let $u,v\in C_b^\infty(\mathbb R^d)$ satisfy $u=v-\Delta v$. Define
+\begin{equation}\label{eq:Q-def}
+\begin{aligned}
+\mathcal Q_\alpha[u,v]
+={}&(1-\alpha)B(u^2)
++\frac\alpha2\bigl(v^2+B(v^2)\bigr)
++\frac\alpha2|\nabla v|^2\\
+&+\frac{3\alpha}{2}B(|\nabla v|^2)
++\alpha B(|D^2v|^2).
+\end{aligned}
+\end{equation}
+Put
+\begin{equation}\label{eq:r-def}
+r=\frac{1+\sqrt{1+2\alpha/(1-\alpha)}}2.
+\end{equation}
+Then
+\begin{equation}\label{eq:square}
+\begin{aligned}
+\mathcal Q_\alpha[u,v]
+={}&\kappa(\alpha)v^2
++(1-\alpha)B\bigl[(u-rv)^2\bigr]\\
+&+\left(2\kappa(\alpha)+\frac\alpha2\right)B(|\nabla v|^2)
++\frac\alpha2|\nabla v|^2
++\alpha B(|D^2v|^2).
+\end{aligned}
+\end{equation}
+Consequently, $\mathcal Q_\alpha[u,v]\ge\kappa(\alpha)v^2$ pointwise.
+\end{lemma}
+\begin{proof}
+Applying $I-\Delta$ to $v^2$ and using $u=v-\Delta v$ gives
+\begin{equation}\label{eq:uv-identity}
+B(uv)=\frac12\bigl(v^2+B(v^2)\bigr)+B(|\nabla v|^2).
+\end{equation}
+The definition of $r$ implies
+\[
+(1-\alpha)r(r-1)=\frac\alpha2,
+\qquad
+\frac\alpha2+(1-\alpha)r=\kappa(\alpha).
+\]
+Expanding the square and applying \eqref{eq:uv-identity}, we obtain
+\[
+\begin{aligned}
+(1-\alpha)B[(u-rv)^2]
+={}&(1-\alpha)B(u^2)
+-(1-\alpha)r v^2
++\frac\alpha2B(v^2)\\
+&-2(1-\alpha)rB(|\nabla v|^2).
+\end{aligned}
+\]
+Substitution into the right-hand side of \eqref{eq:square} gives \eqref{eq:Q-def}. Every term following $\kappa(\alpha)v^2$ in \eqref{eq:square} is nonnegative because the kernel of $B$ is nonnegative.
+\end{proof}
+
+\begin{proposition}[Eventual comparison bounds]\label{prop:comparison}
+Let $(u,v)$ solve \eqref{eq:normalized} with $\inf u_0>0$. Then
+\begin{equation}\label{eq:vupper}
+\limsup_{t\to\infty}\|v(t)\|_\infty\le\frac1{\kappa(\alpha)}.
+\end{equation}
+If $0<\alpha<4/5$, then
+\begin{equation}\label{eq:ulower}
+\liminf_{t\to\infty}\inf_{x\in\mathbb R^d}u(x,t)\ge L(\alpha)>0.
+\end{equation}
+In particular, for every $a\in(0,L(\alpha))$, there exists $T_a>0$ such that $u(x,t)\ge a$ for all $x\in\mathbb R^d$ and $t\ge T_a$.
+\end{proposition}
+\begin{proof}
+We first derive the signal equation. Applying $B$ to the density equation gives
+\begin{equation}\label{eq:vt-original}
+v_t=\Delta v+\lambda v-\lambda B(u^2)
+-\alpha\lambda B\nabla\cdot(u\nabla v).
+\end{equation}
+The elliptic identity $u=v-\Delta v$ and the Bochner formula yield
+\[
+\nabla u\cdot\nabla v
+=|\nabla v|^2-\frac12\Delta|\nabla v|^2+|D^2v|^2.
+\]
+Thus, using \eqref{eq:uv-identity} and $B\Delta f=Bf-f$,
+\begin{equation}\label{eq:flux-identity}
+\begin{aligned}
+B\nabla\cdot(u\nabla v)
+={}&-B(u^2)+\frac12\bigl(v^2+B(v^2)\bigr)
++\frac12|\nabla v|^2\\
+&+\frac32B(|\nabla v|^2)+B(|D^2v|^2).
+\end{aligned}
+\end{equation}
+Equations \eqref{eq:vt-original} and \eqref{eq:flux-identity} show that
+\[
+v_t=\Delta v+\lambda v-\lambda\mathcal Q_\alpha[u,v].
+\]
+Lemma~\ref{lem:square} implies
+\begin{equation}\label{eq:signal-logistic}
+v_t\le\Delta v+\lambda v-\lambda\kappa(\alpha)v^2.
+\end{equation}
+Comparison with the scalar logistic equation proves \eqref{eq:vupper}.
+
+Expanding the chemotactic flux in \eqref{eq:normalized} gives
+\begin{equation}\label{eq:density-nondiv}
+u_t=\Delta u-\alpha\lambda\nabla v\cdot\nabla u
++\lambda u\bigl[1-(1-\alpha)u-\alpha v\bigr].
+\end{equation}
+The same comparison applied with $v\ge0$ supplies a finite uniform upper bound for $u$. Since its zeroth-order coefficient is bounded on finite time intervals, comparison for the associated linear equation implies $\inf_xu(x,t)>0$ for every finite $t\ge0$.
+
+An elementary rearrangement of \eqref{eq:kappa-def} gives $\kappa(\alpha)>\alpha$ exactly when $0<\alpha<4/5$. Fix $\delta>0$ so small that $\alpha(\kappa(\alpha)^{-1}+\delta)<1$. Estimate \eqref{eq:vupper} provides $T_\delta>0$ with $v(x,t)\le \kappa(\alpha)^{-1}+\delta$ for $t\ge T_\delta$. The spatially constant solution of
+\[
+y'=\lambda y\left[1-\alpha\bigl(\kappa(\alpha)^{-1}+\delta\bigr)-(1-\alpha)y\right],
+\qquad y(T_\delta)=\inf_xu(x,T_\delta),
+\]
+is a subsolution of \eqref{eq:density-nondiv}. The parabolic comparison principle yields $u(x,t)\ge y(t)$ for $t\ge T_\delta$. Taking the large-time limit and then letting $\delta\downarrow0$ proves \eqref{eq:ulower}.
+\end{proof}
+
+\section{Localized relative entropy and exponential convergence}\label{sec:entropy}
+\begin{lemma}[Entropy criterion]\label{lem:entropy}
+Suppose that a bounded positive solution of \eqref{eq:normalized} satisfies, for some $T>0$ and some $a\in(0,1)$,
+\[
+a\le u(x,t)\le M\qquad(x\in\mathbb R^d,\ t\ge T),
+\]
+where $M\ge1$. If $\Theta(a)>\alpha$, then there exist $C,\omega>0$ such that
+\begin{equation}\label{eq:unifexp}
+\|u(t)-1\|_\infty+\|v(t)-1\|_{W^{1,\infty}(\mathbb R^d)}
+\le Ce^{-\omega(t-T)}\qquad(t\ge T+1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let
+\[
+h(s)=s\log s-s+1,\qquad q=u-1,\qquad z=v-1=Bq.
+\]
+Since $h(1)=h'(1)=0$ and $h''(s)=1/s$, Taylor's formula gives
+\begin{equation}\label{eq:ent-equiv}
+\frac1{2M}(s-1)^2\le h(s)\le\frac1{2a}(s-1)^2
+\qquad(a\le s\le M).
+\end{equation}
+Choose $0<\varepsilon<1$, let $y\in\mathbb R^d$, and set
+\begin{equation}\label{eq:weight}
+\phi_{\varepsilon,y}(x)=\exp\bigl(-\varepsilon\sqrt{1+|x-y|^2}\bigr),
+\qquad E_y(t)=\int_{\mathbb R^d}\phi_{\varepsilon,y}(x)h(u(x,t))\,dx.
+\end{equation}
+The weight satisfies $|\nabla\phi_{\varepsilon,y}|\le\varepsilon\phi_{\varepsilon,y}$ and $\Delta\phi_{\varepsilon,y}\le\varepsilon^2\phi_{\varepsilon,y}$, uniformly in $y$. Testing the first equation in \eqref{eq:normalized} with $\phi_{\varepsilon,y}\log u$ gives
+\begin{equation}\label{eq:entropy-identity}
+\begin{aligned}
+E_y'
+={}&-\int\phi_{\varepsilon,y}\frac{|\nabla u|^2}{u}
+-\lambda\int\phi_{\varepsilon,y}u(u-1)\log u\\
+&+\alpha\lambda\int\phi_{\varepsilon,y}q^2
+-\alpha\lambda\int\phi_{\varepsilon,y}qz\\
+&+\int(\Delta\phi_{\varepsilon,y})h(u)
++\alpha\lambda\int h(u)\nabla\phi_{\varepsilon,y}\cdot\nabla v.
+\end{aligned}
+\end{equation}
+All unlabelled integrals in this proof are over $\mathbb R^d$. The identity follows first with compactly supported cutoffs and then by dominated convergence, using the positive lower and uniform upper bounds, positive-time regularity, and exponential decay of the weight.
+
+The elliptic equation for $z$ yields
+\begin{equation}\label{eq:elliptic-pairing}
+\begin{aligned}
+\int\phi_{\varepsilon,y}qz
+={}&\int\phi_{\varepsilon,y}\bigl(z^2+|\nabla z|^2\bigr)
++\int z\nabla\phi_{\varepsilon,y}\cdot\nabla z\\
+\ge{}&\left(1-\frac\varepsilon2\right)
+\int\phi_{\varepsilon,y}\bigl(z^2+|\nabla z|^2\bigr)\ge0.
+\end{aligned}
+\end{equation}
+For $s>0$, the function $\Theta$ satisfies
+\[
+\Theta'(s)=\frac{s-1-\log s}{(s-1)^2}\ge0\quad(s\ne1).
+\]
+Consequently,
+\begin{equation}\label{eq:theta-bound}
+u(u-1)\log u=\Theta(u)(u-1)^2
+\ge\Theta(a)q^2.
+\end{equation}
+Moreover, $\|\nabla v(t)\|_\infty\le\|\nabla K\|_1\|u(t)\|_\infty$, so there is $K_0>0$, independent of $y$, such that $\|\nabla v(t)\|_\infty\le K_0$ for $t\ge T$. Combining \eqref{eq:entropy-identity}--\eqref{eq:theta-bound} gives
+\[
+E_y'\le-\lambda\bigl(\Theta(a)-\alpha\bigr)
+\int\phi_{\varepsilon,y}q^2
++\bigl(\varepsilon^2+\alpha\lambda\varepsilon K_0\bigr)E_y.
+\]
+Using \eqref{eq:ent-equiv}, we obtain
+\begin{equation}\label{eq:entropy-decay}
+E_y'\le-\left[2a\lambda\bigl(\Theta(a)-\alpha\bigr)
+-\varepsilon^2-\alpha\lambda\varepsilon K_0\right]E_y.
+\end{equation}
+Choose $\varepsilon$ so that the bracket is a positive number $\gamma$. Since the integral of $\phi_{\varepsilon,y}$ is independent of $y$ and $u(T)$ is bounded,
+\begin{equation}\label{eq:uniform-E}
+\sup_{y\in\mathbb R^d}E_y(t)\le
+\sup_{y\in\mathbb R^d}E_y(T)e^{-\gamma(t-T)}
+\le Ce^{-\gamma(t-T)}.
+\end{equation}
+
+In \eqref{eq:density-nondiv}, the drift $-\alpha\lambda\nabla v$ and the zeroth-order coefficient $\lambda[1-(1-\alpha)u-\alpha v]$ are bounded uniformly for $t\ge T$. Interior parabolic H\"older estimates on translated unit cylinders therefore give $\sigma\in(0,1)$ and $H\ge1$ such that $[u(t)]_{C^\sigma(\mathbb R^d)}\le H$ for $t\ge T+1$. For a point $y$ with $|q(y,t)|=b>0$, the H\"older estimate implies $|q(x,t)|\ge b/2$ on $B_{\min\{1,(b/(2H))^{1/\sigma}\}}(y)$. The lower bound in \eqref{eq:ent-equiv} and the positive minimum of $\phi_{\varepsilon,y}$ on $B_1(y)$ then imply, for sufficiently large $t$,
+\[
+E_y(t)\ge c\,b^{2+d/\sigma}.
+\]
+Together with \eqref{eq:uniform-E}, this proves exponential decay of $\|u(t)-1\|_\infty$. The convolution identity $z=K*q$ and $K,\nabla K\in L^1$ give the remaining norms in \eqref{eq:unifexp}.
+\end{proof}
+
+
+
+\section{Optimization of the dimension-independent estimate}\label{sec:threshold}
+\begin{proposition}[Endpoint of the scalar closure]\label{prop:threshold}
+The equation \eqref{eq:critical-root} has exactly one solution $\alpha_*\in(0,4/5)$. Moreover,
+\begin{equation}\label{eq:rootnumeric}
+\alpha_*=0.7199968667309839\ldots,
+\qquad \alpha_*^{-1}=1.3888949330298058\ldots.
+\end{equation}
+The strict inequality $\Theta(L(\alpha))>\alpha$ holds precisely for $0<\alpha<\alpha_*$. Thus $\alpha_*$ is the endpoint of the scalar comparison and localized relative-entropy criterion obtained by combining \eqref{eq:vupper}, \eqref{eq:ulower}, and Lemma~\ref{lem:entropy}.
+\end{proposition}
+\begin{proof}
+The derivative $\kappa'(\alpha)=-\alpha/(2\sqrt{1-\alpha^2})$ is negative on $(0,1)$, and $\kappa(\alpha)<1$ there. From \eqref{eq:L-def},
+\[
+L'(\alpha)
+=\frac{1-\kappa(\alpha)^{-1}
++\alpha(1-\alpha)\kappa'(\alpha)/\kappa(\alpha)^2}
+{(1-\alpha)^2}<0
+\qquad(0<\alpha<4/5).
+\]
+The function $L$ extends continuously to $[0,4/5]$ with $L(0)=1$ and $L(4/5)=0$. The function $\Theta$ is strictly increasing, $\Theta(1)=1$, and $\lim_{s\downarrow0}\Theta(s)=0$. Therefore $\Theta(L(\alpha))-\alpha$ decreases strictly from $1$ to $-4/5$ as $\alpha$ ranges from $0$ to $4/5$. This proves existence, uniqueness, and the sign assertion. Formula \eqref{eq:rootnumeric} gives numerical approximations to the uniquely specified endpoint.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\alpha=\chi/\mu<\alpha_*$. Proposition~\ref{prop:threshold} yields $\alpha<4/5$ and $\Theta(L(\alpha))>\alpha$. Choose $a\in(0,L(\alpha))$ sufficiently close to $L(\alpha)$ that $\Theta(a)>\alpha$. Proposition~\ref{prop:comparison} supplies $u(x,t)\ge a$ for sufficiently large $t$, and the standard logistic upper comparison supplies an eventual upper bound. Lemma~\ref{lem:entropy} proves the normalized version of \eqref{eq:stabilization}. Rescaling according to \eqref{eq:normalize} and increasing $C$ over the finite initial time interval $1\le t\le T+1$ give \eqref{eq:stabilization}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rational}]
+For $\alpha=5/7$, formula \eqref{eq:kappa-def} gives
+\[
+\kappa(5/7)=\frac12+\frac{\sqrt6}{7}>\frac{45}{53}.
+\]
+Consequently, $L(5/7)>5/9$. Using
+\[
+\log x>2\left(\frac{x-1}{x+1}
++\frac13\left(\frac{x-1}{x+1}\right)^3\right)
+\qquad(x>1),
+\]
+we obtain
+\[
+\Theta(5/9)=\frac54\log(9/5)>
+\frac{755}{1029}>\frac57.
+\]
+The monotonicity established in Proposition~\ref{prop:threshold} gives $\Theta(L(\alpha))>\alpha$ for every $0<\alpha\le5/7$. Theorem~\ref{thm:main} applies.
+\end{proof}
+
+\begin{remark}[Limit of the square-completion procedure]\label{rem:method-limit}
+The coefficient $\kappa(\alpha)$ is optimal within the following one-parameter pointwise completion, which uses \eqref{eq:uv-identity} and discards nonnegative squares and derivative terms. For $s\ge0$, direct expansion gives
+\begin{equation}\label{eq:parameter-square}
+\begin{aligned}
+\mathcal Q_\alpha[u,v]
+={}&\left(\frac\alpha2+(1-\alpha)s\right)v^2
++(1-\alpha)B[(u-sv)^2]\\
+&+\left(\frac\alpha2-(1-\alpha)s(s-1)\right)B(v^2)\\
+&+\left(\frac{3\alpha}{2}+2(1-\alpha)s\right)B(|\nabla v|^2)
++\frac\alpha2|\nabla v|^2+\alpha B(|D^2v|^2).
+\end{aligned}
+\end{equation}
+All retained coefficients are nonnegative when $0\le s\le r$, where $r$ is given by \eqref{eq:r-def}. The coefficient of $v^2$ is largest at $s=r$, and equals $\kappa(\alpha)$. The subsequent scalar comparisons guarantee $\liminf_{t\to\infty}\inf_xu(x,t)\ge L(\alpha)$. When $\alpha\ge\alpha_*$, this information no longer meets the sufficient condition $\Theta(a)>\alpha$ for $a\le L(\alpha)$. The threshold $\alpha_*$ is the endpoint of this scalar proof chain. For $\alpha\ge4/5$, the signal comparison gives $\kappa(\alpha)\le\alpha$ and hence supplies no positive asymptotic density lower bound. Stronger coupled estimates may avoid both losses.
+\end{remark}
+
+\begin{remark}[Loss at the homogeneous state]\label{rem:constant-loss}
+For $u=v=1$, the derivative terms in \eqref{eq:square} vanish, while
+\[
+(1-\alpha)(1-r)^2=1-\kappa(\alpha)>0.
+\]
+Thus the square discarded in the signal comparison remains positive at the equilibrium. Retaining this term in a coupled estimate may yield stronger bounds than the scalar comparison used above.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{SalakoShen2017}
+R.~B. Salako and W. Shen, \emph{Global existence and asymptotic behavior of classical solutions to a parabolic--elliptic chemotaxis system with logistic source on $\mathbb R^N$}, J. Differential Equations \textbf{262} (2017), 5635--5690, \href{https://doi.org/10.1016/j.jde.2017.02.011}{doi:10.1016/j.jde.2017.02.011}.
+\end{thebibliography}
+
+\end{document}

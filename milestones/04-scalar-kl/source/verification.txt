@@ -1,0 +1,10 @@
+PYTHON 3.13.5 SymPy 1.14.0 mpmath 1.3.0 NumPy 2.3.5
+PASS symbolic all-parameter square decomposition and kappa
+PASS 1D Fourier Q vs squares: 4.44e-16; B(u_t) vs signal equation: 1.24e-15
+PASS 2D Fourier Q vs squares: 8.88e-16; B(u_t) vs signal equation: 3.16e-15
+PASS certified endpoint bracket:
+   lower: 0.719996866730983 F(lower) in 3.966337659006104e-15 3.966337659006104e-15
+   upper: 0.719996866730985 F(upper) in -4.211087276967094e-15 -4.211087276967094e-15
+alpha*= 0.719996866730983970070086869979096827668742101
+1/alpha*= 1.38889493302980581007646375232326931679269142
+PASS exact rational mu >= 7 chi / 5 corollary

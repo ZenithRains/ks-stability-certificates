@@ -14,6 +14,7 @@ in the present reconstruction; historical dates are explicit metadata.
 | 01 | [test six KL entropies against an explicit positive state](milestones/01-kl-obstructions/README.md) | counterexample |
 | 02 | [discover the signal square and dimension-sensitive comparison](milestones/02-signal-square/README.md) | analytic-identity |
 | 03 | [retain the negative-power pairing and reject ratio monotonicity](milestones/03-negative-pairing/README.md) | counterexample-and-identity |
+| 04 | [arbitrary-growth stabilization below alpha_* = 0.7199968667...](milestones/04-scalar-kl/README.md) | coefficient-improvement |
 
 Use the original script named in the current milestone to reproduce its finite checks. Full PDE review remains separate.
 
