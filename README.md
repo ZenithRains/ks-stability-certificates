@@ -12,6 +12,7 @@ in the present reconstruction; historical dates are explicit metadata.
 | --- | --- | --- |
 | 00 | [known small-growth stability under mu > chi](milestones/00-literature-small-growth/README.md) | literature-baseline |
 | 01 | [test six KL entropies against an explicit positive state](milestones/01-kl-obstructions/README.md) | counterexample |
+| 02 | [discover the signal square and dimension-sensitive comparison](milestones/02-signal-square/README.md) | analytic-identity |
 
 Use the original script named in the current milestone to reproduce its finite checks. Full PDE review remains separate.
 
