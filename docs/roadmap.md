@@ -49,3 +49,5 @@ for an obstruction. State the claim, scope, key estimate and decisive next check
 Proof repairs add a current proof or correction linked to the archived
 milestone and state the effect on existing results. Follow the
 [contribution guide](contributing.md) and [review rubric](review-rubric.md).
+
+The [static density-floor barrier](../theory/density-floor-capacity-barrier.md) fixes the all-floor limit near `0.95315084229844` for pointwise signal-capacity to scalar-density feedback. Spatial correlations, trajectory estimates and additional joint dissipation provide distinct directions beyond that mechanism. The [primary-source comparison](floor-piecewise-literature.md) attributes the established constructive tools and the model-specific formulas.

@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "exact_polynomial_checks": [
+    "trial gap modulo alpha W+(1-alpha)a=1",
+    "cleared sharp crossing polynomial",
+    "cubic derivative factorization"
+  ],
+  "exact_rational_checks": {
+    "branch_test": "-221/22500",
+    "discriminant_lower": "203/7500",
+    "alpha_at_endpoint_lower": "1162/1125",
+    "cubic_left": "12/125",
+    "cubic_right": "-13/64"
+  },
+  "root_isolation_iterations": 100,
+  "alpha_lower": "38291358760171578426622735137095610040893813897401217180398391/40173451106474756888549052308529065063055074844569820882534400",
+  "alpha_upper": "612661740162745254825963762193540735803965760576537806841222279/642775217703596110216784836936465041008881197513117134120550400",
+  "alpha_decimal": "0.9531508422984392",
+  "relative_links_checked": 11,
+  "smooth_approximation": "manually reviewed using positive heat mollification and anchored normalization",
+  "scope": "static pointwise signal-capacity to scalar density-floor feedback only",
+  "reviewer": "Codex AI independent Fraction audit and analytic trial/smoothing review; shared sources",
+  "external_PDE_review": "pending",
+  "files_SHA256": {
+    "docs/floor-piecewise-literature.md": "d3ad99e5215cf303326e2f9c5d256724d827a346477db34808cb73be913565e9",
+    "theory/density-floor-capacity-barrier.md": "6343cc6e42c8773b97fdaacc66bf3e6856b651dbcd586205a4578d49d0586074",
+    "verification/continuation-20261015/audit_density_floor_barrier.py": "3fa09ff85f9ed94169e49cab718182e525bf805e6af97b0cd2ac4249de5920d8"
+  }
+}

@@ -35,7 +35,7 @@ The strongest certified ranges are:
 | Dimension | Endpoint $\alpha$ | Proof mechanism |
 | --- | --- | --- |
 | 1 | 73/80 = 0.9125 | [Density-floor feedback and piecewise entropy](theory/piecewise-floor-09125.md) |
-| 2–3 | 169/200 = 0.845 | [Radial Bessel calibration](theory/radial-calibration-20261015.md) |
+| 2–3 | 169/200 = 0.845 | [Radial Bessel calibration](theory/radial-refinement-0845.md) |
 | 4–5 | 33/40 = 0.825 | [Odd-dimensional Bessel calibration](theory/odd-calibrations-20261015.md) |
 | 6–7 | 81/100 = 0.81 | [Odd-dimensional Bessel calibration](theory/odd-calibrations-20261015.md) |
 | 8–9 | 403/500 = 0.806 | [Odd-dimensional Bessel calibration](theory/odd-calibrations-20261015.md) |
@@ -128,7 +128,7 @@ The default checker reconstructs all four retained general-data certificates. Th
 | Check acceptance of a fixed candidate | [Verification guide](docs/verification.md), [certificates](certificates/) |
 | Improve a result, repair a proof or contribute a counterexample | [Contribution guide](CONTRIBUTING.md), [research priorities](docs/roadmap.md) |
 
-The [literature and method review](docs/literature-and-methods.md) identifies the exact model and theorem scope of prior results. The [positive-potential review](docs/positive-potential-literature.md) attributes established inverse-elliptic energy methods and states the model-specific combination developed here.
+The [literature and method review](docs/literature-and-methods.md) identifies the exact model and theorem scope of prior results. The [positive-potential review](docs/positive-potential-literature.md) attributes established inverse-elliptic energy methods and states the model-specific combination developed here. The [density-floor and piecewise-entropy review](docs/floor-piecewise-literature.md) identifies the primary obstacle-duality, Hilbert-space and polynomial-entropy precedents. The [static density-floor barrier](theory/density-floor-capacity-barrier.md) proves the exact mechanism threshold near 0.95315084229844.
 
 ## Sources and research sequence
 
