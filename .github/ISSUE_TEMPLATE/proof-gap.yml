@@ -1,0 +1,23 @@
+name: Proof gap
+description: Report a broken mathematical step or certificate condition.
+title: "[Gap] "
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: Affected claim
+      description: Link a file, equation, certificate, or commit and state its scope.
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: Broken step and evidence
+      description: Give the exact inference that fails and a calculation, example, or reproduction command.
+    validations:
+      required: true
+  - type: textarea
+    id: consequence
+    attributes:
+      label: Consequence or possible repair
+      description: Identify affected conclusions and any proposed repair; leave uncertainty explicit.

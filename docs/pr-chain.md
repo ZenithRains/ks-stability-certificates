@@ -1,0 +1,45 @@
+# Pull request history
+
+Read and review these PRs from top to bottom. Each targets the branch immediately
+before it. All are drafts; none has been merged. After merging a predecessor,
+retarget the next PR to main as needed. The ordering and evidence policy is in
+[history/README.md](../history/README.md).
+
+| Step | Pull request | Research increment |
+| --- | --- | --- |
+| 00 | [PR #1](https://github.com/ZenithRains/ks-stability-certificates/pull/1) | known small-growth stability under mu > chi |
+| 01 | [PR #2](https://github.com/ZenithRains/ks-stability-certificates/pull/2) | test six KL entropies against an explicit positive state |
+| 02 | [PR #3](https://github.com/ZenithRains/ks-stability-certificates/pull/3) | discover the signal square and dimension-sensitive comparison |
+| 03 | [PR #4](https://github.com/ZenithRains/ks-stability-certificates/pull/4) | retain the negative-power pairing and reject ratio monotonicity |
+| 04 | [PR #5](https://github.com/ZenithRains/ks-stability-certificates/pull/5) | arbitrary-growth stabilization below alpha_* = 0.7199968667... |
+| 05 | [PR #6](https://github.com/ZenithRains/ks-stability-certificates/pull/6) | optimize the scalar entropy to alpha <= 3/4 |
+| 06 | [PR #7](https://github.com/ZenithRains/ks-stability-certificates/pull/7) | feed the density floor back into the signal and reach 0.753 |
+| 07 | [PR #8](https://github.com/ZenithRains/ks-stability-certificates/pull/8) | introduce a nonlinear elliptic multiplier and reach 0.78 |
+| 08 | [PR #9](https://github.com/ZenithRains/ks-stability-certificates/pull/9) | certify Fourier obstructions and second-harmonic feedback |
+| 09 | [PR #10](https://github.com/ZenithRains/ks-stability-certificates/pull/10) | retain the Hessian trace and reach alpha <= 0.80 in d <= 4 |
+| 10 | [PR #11](https://github.com/ZenithRains/ks-stability-certificates/pull/11) | refine the joint certificates to 0.781 and 0.805 |
+| 11 | [PR #12](https://github.com/ZenithRains/ks-stability-certificates/pull/12) | prove short-period contraction and disprove density-signal cone invariance |
+| 12 | [PR #13](https://github.com/ZenithRains/ks-stability-certificates/pull/13) | prove finite-time entry for arbitrary-amplitude slowly varying data |
+| 13 | [PR #14](https://github.com/ZenithRains/ks-stability-certificates/pull/14) | enter from a small signal and admit large fine oscillations |
+| 14 | To be created | freeze the checker after reconstructing the research history |
+
+The Fourier branch is interleaved by preserved artifact time; a total dialogue
+message order between parallel conversations is not claimed. The core coefficient
+thread is alpha_* near 0.7199969 -> 0.75 -> 0.753 -> 0.78 -> 0.781. The separate
+d<=4 track is 0.80 -> 0.805. Later alpha<1 results have scale or entry hypotheses.
+
+The original bulk-upload commit 10bbe3b7a06a94237e08dab4961daef0679485e7 is
+retained in ancestry. PR #1's current diff contains the literature starting point.
+No research progress has been given an artificial historical Git author date.
+
+## Verification status
+
+The 16 historical replay checks and 22 tests passed locally. The consolidated
+checker certifies 22 continuous-domain inequalities on 390 subrectangles for
+the two strongest coefficient witnesses. All 112 original source hashes match.
+These arithmetic and provenance checks leave independent PDE review pending.
+
+The final infrastructure PR introduces the first consolidated frozen checker
+to its base. A trusted-base CI job cannot certify this initial trusted core
+because its base branch does not yet contain checker/. That initialization
+review is explicit; a bootstrap self-check is not labelled independent acceptance.

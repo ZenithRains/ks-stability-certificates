@@ -1,0 +1,22 @@
+{
+  "id": "14-verifier-infrastructure",
+  "title": "Infrastructure: freeze the checker after reconstructing the research history",
+  "kind": "infrastructure-and-proof-clarification",
+  "date": "2026-10-15",
+  "claim": "Separate exact arithmetic acceptance, analytic proof review, historical provenance, and result scopes.",
+  "scope": "The frozen joint-entropy checker covers the two History 10 witnesses; earlier mechanisms retain their own archived checkers.",
+  "mechanism": "Exact checker, rejection controls, source hashes, CI, and the explicit uniform-convexity correction.",
+  "prior": "Consolidates the previously uploaded bootstrap at the end of the chronology; introduces no new coefficient.",
+  "checks": [],
+  "source_files": [],
+  "pde_review_status": "pending",
+  "historical_time_basis": "current reconstruction",
+  "reconstruction_date": "2026-10-15",
+  "predecessor": "13-oscillatory",
+  "branch": "history/14-verifier-infrastructure",
+  "pull_request": null,
+  "verification": {
+    "replayed": [],
+    "analytic_review": "pending"
+  }
+}
