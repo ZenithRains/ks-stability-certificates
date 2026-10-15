@@ -25,7 +25,8 @@ ai-assisted-research
 
 | Field | Publication status on 2026-10-15 |
 | --- | --- |
-| README introduction | Published |
+| English README | Published as the default entry point in [README.md](../README.md) |
+| Simplified Chinese README | Published in [README.zh-CN.md](../README.zh-CN.md) |
 | About description and topics | Prepared for repository settings |
 
 ## Authorship and citation
@@ -50,7 +51,8 @@ Repository visibility: private.
 
 | Information | Source to maintain |
 | --- | --- |
-| Current endpoints, scope and arithmetic bindings | [Result registry](../results/registry.json); regenerate the README table with `python tools/project_status.py` |
+| English and Chinese project introductions | [README.md](../README.md) and [README.zh-CN.md](../README.zh-CN.md); update both versions together |
+| Current endpoints, scope and arithmetic bindings | [Result registry](../results/registry.json); regenerate the English README table with `python tools/project_status.py` and update the Chinese table from the same registry |
 | Analytic reviews and proof supplements | Dated records in [docs/reviews/](reviews/), linked from the README |
 | Original chronology and source bytes | [History index](../history/index.json) and preserved milestones |
 | Published versions | Release notes and [CITATION.cff](../CITATION.cff), anchored to a commit |
