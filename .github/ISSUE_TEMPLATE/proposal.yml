@@ -1,0 +1,23 @@
+name: Mathematical proposal
+description: Propose a mechanism, proof repair, or coefficient improvement.
+title: "[Proposal] "
+body:
+  - type: textarea
+    id: statement
+    attributes:
+      label: Target statement and scope
+      description: State the dimension, parameter range, initial-data class, and intended improvement.
+    validations:
+      required: true
+  - type: textarea
+    id: mechanism
+    attributes:
+      label: Mechanism and current evidence
+      description: Give the key estimate and distinguish proved steps, numerical evidence, and conjectures.
+    validations:
+      required: true
+  - type: textarea
+    id: next-check
+    attributes:
+      label: Decisive next check
+      description: State the calculation, proof, or counterexample test that would support or reject this proposal.
