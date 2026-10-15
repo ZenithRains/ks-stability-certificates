@@ -35,7 +35,7 @@ $$
 | 维数 | $\alpha$ 端点 | 证明机制 |
 | --- | --- | --- |
 | 一维 | 73/80 = 0.9125 | [密度下界反馈与分段凸熵](theory/piecewise-floor-09125.md) |
-| 二至三维 | 21/25 = 0.84 | [径向 Bessel 校准](theory/radial-calibration-20261015.md) |
+| 二至三维 | 169/200 = 0.845 | [径向 Bessel 校准](theory/radial-calibration-20261015.md) |
 | 四至五维 | 33/40 = 0.825 | [奇数维 Bessel 校准](theory/odd-calibrations-20261015.md) |
 | 六至七维 | 81/100 = 0.81 | [奇数维 Bessel 校准](theory/odd-calibrations-20261015.md) |
 | 八至九维 | 403/500 = 0.806 | [奇数维 Bessel 校准](theory/odd-calibrations-20261015.md) |
@@ -76,7 +76,7 @@ $$
 
 | 轨道 | 精确端点 | 小数 | 算术状态 | PDE 审查 |
 | --- | --- | --- | --- | --- |
-| 一至三维，径向校准 | 21/25 | 0.84 | algebra-certified | pending |
+| 一至三维，径向校准 | 169/200 | 0.845 | algebra-certified | pending |
 | 一至四维，径向校准 | 409/500 | 0.818 | algebra-certified | pending |
 
 [径向合同](docs/contract-radial.md)固定新规则；[AI 审查](docs/reviews/radial-calibration-20261015.md)核验径向分解、中心边界与精确积分界。
