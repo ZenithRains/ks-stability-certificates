@@ -1,0 +1,35 @@
+{
+  "reviewer": "Codex AI subagent; independent contact differentiation, flat-strip envelope and sign proofs, with shared SymPy dependency and model equations",
+  "status": "conditional contact switch, weak strip and negative-power hinge results independently passed",
+  "external_independent_PDE_review": "pending",
+  "material_issues": [],
+  "parameter_and_domain_scope": "0<alpha<1; delta=0 and c>0; positive density and signal coordinates. The central-strip theorem uses 0<a<b<1<V and alpha<b.",
+  "approved_claims": [
+    "Keeping hprime/c fixed before differentiation gives the displayed modified-slope formula at the nondegenerate m=0,k=0 contact junction.",
+    "On 1/2<s<1 the necessary switch cut is strictly stronger than the density-square condition; it is only a necessary junction condition.",
+    "The flat-density upper-signal envelope is attained at sigma=r-sqrt(r(r-1)); substituting it gives the exact nonnegative density square.",
+    "The modified derivative has exactly one zero at sigma_t=1/(2-alpha^(1/3)); the subsequent quadratic baseline continuation is tangent and dominates the envelope.",
+    "The linear lower multiplier with 0<=eta<=b-alpha satisfies m>=0, the entire lower strip, and the lower-adjoint necessary inequality.",
+    "Combining these multipliers gives a continuous Lipschitz G and nonnegative joint on the entire stated central strip, including the one-sided contact signs at r=1.",
+    "The negative-power hinge is convex C1 and satisfies the complete r=1 lower-density zero-margin axis condition when gamma>=alpha/(1-alpha).",
+    "For integer hinge powers and a piecewise-polynomial proposed G, positive s-powers clear the density denominators and permit polynomial Bernstein verification after interval splitting."
+  ],
+  "scope_limits": [
+    "The strip and axis blocks have zero margin and do not establish a strict whole-rectangle entropy witness.",
+    "The low-density and above-equilibrium extensions are separate construction requirements.",
+    "The analytic square-root signal envelope requires its own verification and is not polynomialized by density denominator clearing.",
+    "No general-data alpha endpoint or PDE-instability claim follows from this package."
+  ],
+  "source_validation": {
+    "exact_symbolic_identities": 15,
+    "fresh_replay": "run from /tmp with an alternate output path; receipt byte-for-byte matches archive",
+    "source_path_portability": "repository inferred from the verifier path; metadata uses repository-relative paths",
+    "local_links_resolved": 5,
+    "final_scope_revision": "explicit piecewise-polynomial G condition and separate square-root envelope verification reviewed"
+  },
+  "canonical_artifacts_SHA256": {
+    "theory/continuum-contact-detachment.md": "d172c4b3c2b17638ab915b7cd08b76482f746fc772644d804fe94bd2470ef0c3",
+    "verification/continuum-20261015/contact-detachment/verify_contact_detachment.py": "c2a180099e17f3503801ebdafe5238ecba19548e4e6c181fa16cc37cbe6482e1",
+    "verification/continuum-20261015/contact-detachment/contact-detachment-receipt.json": "e84f0860c5d4e2d5d43b9ca38efd15d9bd51e8e8ffe1be6db24381cca1891f70"
+  }
+}

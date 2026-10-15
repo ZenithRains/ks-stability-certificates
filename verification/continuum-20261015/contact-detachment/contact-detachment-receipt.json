@@ -1,0 +1,31 @@
+{
+  "status": "PASS exact algebra for conditional bridge and switch results",
+  "checks": {
+    "k0_m0_junction_modified_slope": "exact symbolic zero",
+    "switch_cut_stronger_than_square": "exact symbolic zero",
+    "flat_entropy_envelope_value": "exact symbolic zero",
+    "flat_entropy_envelope_signal_derivative": "exact symbolic zero",
+    "flat_envelope_modified_slope": "exact symbolic zero",
+    "flat_entropy_full_density_square": "exact symbolic zero",
+    "flat_envelope_turn_modified_slope": "exact symbolic zero",
+    "detached_quadratic_offset": "exact symbolic zero",
+    "linear_lower_modified_derivative": "exact symbolic zero",
+    "flat_bridge_lower_signal_factor": "exact symbolic zero",
+    "flat_bridge_lower_density_monotonicity": "exact symbolic zero",
+    "negative_power_hinge_axis": "exact symbolic zero",
+    "negative_power_hinge_value_at_b": "exact symbolic zero",
+    "negative_power_hinge_slope_at_b": "exact symbolic zero",
+    "negative_power_hinge_curvature": "exact symbolic zero"
+  },
+  "sympy_version": "1.14.0",
+  "script_sha256": "c2a180099e17f3503801ebdafe5238ecba19548e4e6c181fa16cc37cbe6482e1",
+  "scope": "delta=0 local/strip constructions; full comparison-rectangle candidate is separate",
+  "verification_source": {
+    "path": "verification/continuum-20261015/contact-detachment/verify_contact_detachment.py",
+    "sha256": "c2a180099e17f3503801ebdafe5238ecba19548e4e6c181fa16cc37cbe6482e1"
+  },
+  "theory_note": {
+    "path": "theory/continuum-contact-detachment.md",
+    "sha256": "d172c4b3c2b17638ab915b7cd08b76482f746fc772644d804fe94bd2470ef0c3"
+  }
+}
