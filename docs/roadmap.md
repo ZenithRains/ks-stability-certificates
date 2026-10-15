@@ -61,3 +61,5 @@ The [contact equations](../theory/continuum-contact-equations.md) now provide re
 The [fixed optimization bounds](../theory/continuum-margin-bounds.md) bracket the regular optimum at `73/80` and sharply constrain the margin on the selected `183/200` rectangle. The [180-state exact certificate](../theory/positive-potential-0915-obstruction.md) now proves a zero optimum on the selected `183/200` rectangle. Establishing an alpha ceiling requires covering the admissible comparison constructions as well as resolving the regular-to-relaxed relation.
 
 The [one-dimensional `4563/5000` record](../theory/piecewise-floor-09126.md) uses the established comparison and coefficient contract. The next coefficient search can combine sharper floor calibration with the global contact blocks and continuous optimum theory.
+
+The [central-strip detachment block](../theory/continuum-contact-detachment.md) gives an explicit contact-to-detached continuation and a lower multiplier compatible with the adjoint constraint. Its remaining construction tasks are the lower-density and above-equilibrium density extensions and a strict positive margin across the full rectangle.
