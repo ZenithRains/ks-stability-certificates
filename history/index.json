@@ -32,7 +32,7 @@
       "reconstruction_date": "2026-10-15",
       "predecessor": null,
       "branch": "bootstrap/baseline-certificates",
-      "pull_request": null,
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/1",
       "verification": {
         "replayed": [
           {
@@ -82,7 +82,7 @@
       "reconstruction_date": "2026-10-15",
       "predecessor": "00-literature-small-growth",
       "branch": "history/01-kl-obstructions",
-      "pull_request": null,
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/2",
       "verification": {
         "replayed": [
           {
@@ -132,7 +132,7 @@
       "reconstruction_date": "2026-10-15",
       "predecessor": "01-kl-obstructions",
       "branch": "history/02-signal-square",
-      "pull_request": null,
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/3",
       "verification": {
         "replayed": [
           {
@@ -187,7 +187,7 @@
       "reconstruction_date": "2026-10-15",
       "predecessor": "02-signal-square",
       "branch": "history/03-negative-pairing",
-      "pull_request": null,
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/4",
       "verification": {
         "replayed": [
           {
@@ -263,7 +263,7 @@
       "reconstruction_date": "2026-10-15",
       "predecessor": "03-negative-pairing",
       "branch": "history/04-scalar-kl",
-      "pull_request": null,
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/5",
       "recovered_reply_timestamp": "2026-10-14T07:34:25Z",
       "verification": {
         "replayed": [
@@ -365,7 +365,7 @@
       "reconstruction_date": "2026-10-15",
       "predecessor": "04-scalar-kl",
       "branch": "history/05-four-thirds",
-      "pull_request": null,
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/6",
       "recovered_reply_timestamp": "2026-10-14T09:32:58Z",
       "verification": {
         "replayed": [
@@ -488,7 +488,7 @@
       "reconstruction_date": "2026-10-15",
       "predecessor": "05-four-thirds",
       "branch": "history/06-feedback",
-      "pull_request": null,
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/7",
       "recovered_reply_timestamp": "2026-10-14T11:02:44Z",
       "verification": {
         "replayed": [
@@ -609,7 +609,7 @@
       "reconstruction_date": "2026-10-15",
       "predecessor": "06-feedback",
       "branch": "history/07-joint-078",
-      "pull_request": null,
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/8",
       "verification": {
         "replayed": [
           {
@@ -680,7 +680,7 @@
       "reconstruction_date": "2026-10-15",
       "predecessor": "07-joint-078",
       "branch": "history/08-fourier",
-      "pull_request": null,
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/9",
       "verification": {
         "replayed": [
           {
@@ -792,7 +792,7 @@
       "reconstruction_date": "2026-10-15",
       "predecessor": "08-fourier",
       "branch": "history/09-trace-080",
-      "pull_request": null,
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/10",
       "verification": {
         "replayed": [
           {
@@ -930,7 +930,7 @@
       "reconstruction_date": "2026-10-15",
       "predecessor": "09-trace-080",
       "branch": "history/10-refinement",
-      "pull_request": null,
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/11",
       "verification": {
         "replayed": [
           {
@@ -1010,7 +1010,7 @@
       "reconstruction_date": "2026-10-15",
       "predecessor": "10-refinement",
       "branch": "history/11-frequency-step2",
-      "pull_request": null,
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/12",
       "verification": {
         "replayed": [
           {
@@ -1111,7 +1111,7 @@
       "reconstruction_date": "2026-10-15",
       "predecessor": "11-frequency-step2",
       "branch": "history/12-finite-time-entry",
-      "pull_request": null,
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/13",
       "verification": {
         "replayed": [
           {
@@ -1197,7 +1197,7 @@
       "reconstruction_date": "2026-10-15",
       "predecessor": "12-finite-time-entry",
       "branch": "history/13-oscillatory",
-      "pull_request": null,
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/14",
       "verification": {
         "replayed": [
           {
@@ -1215,6 +1215,28 @@
             "pde_review_status": "pending"
           }
         ],
+        "analytic_review": "pending"
+      }
+    },
+    {
+      "id": "14-verifier-infrastructure",
+      "title": "Infrastructure: freeze the checker after reconstructing the research history",
+      "kind": "infrastructure-and-proof-clarification",
+      "date": "2026-10-15",
+      "claim": "Separate exact arithmetic acceptance, analytic proof review, historical provenance, and result scopes.",
+      "scope": "The frozen joint-entropy checker covers the two History 10 witnesses; earlier mechanisms retain their own archived checkers.",
+      "mechanism": "Exact checker, rejection controls, source hashes, CI, and the explicit uniform-convexity correction.",
+      "prior": "Consolidates the previously uploaded bootstrap at the end of the chronology; introduces no new coefficient.",
+      "checks": [],
+      "source_files": [],
+      "pde_review_status": "pending",
+      "historical_time_basis": "current reconstruction",
+      "reconstruction_date": "2026-10-15",
+      "predecessor": "13-oscillatory",
+      "branch": "history/14-verifier-infrastructure",
+      "pull_request": "https://github.com/ZenithRains/ks-stability-certificates/pull/15",
+      "verification": {
+        "replayed": [],
         "analytic_review": "pending"
       }
     }

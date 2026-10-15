@@ -1,0 +1,137 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Initial growth of a mass-normalized nonlocal entropy under logistic evolution},pdfauthor={Ruiyi Zhang}}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Growth of a normalized nonlocal entropy]{Initial growth of a mass-normalized nonlocal entropy under logistic evolution}
+\author[R. Zhang]{Ruiyi Zhang}
+\date{October 15, 2026}
+\subjclass[2020]{35B40,35K55,35Q92}
+\keywords{Keller--Segel system, logistic reaction, nonlocal entropy, Fisher information, long-wave expansion}
+\begin{document}
+\begin{abstract}
+We study a nonlocal entropy built from an elliptic resolvent and negative powers of the density. The functional is homogeneous of degree one. A long-wave expansion identifies its leading term as Fisher information. For an explicit smooth positive periodic density of mean one, the derivative of the functional divided by the mean density is positive along the logistic Keller--Segel equation on every sufficiently long circle. The leading positive coefficient is rational and independent of the chemotactic coefficient. Diffusion and chemotaxis contribute only at the next order in this calculation. Thus mass normalization alone does not give a Lyapunov functional on the class of all positive bounded states.
+\end{abstract}
+\maketitle
+
+\section{Preliminaries}
+\subsection{Notation and conventions}
+Write $\langle f\rangle=(2\pi)^{-1}\int_0^{2\pi}f(y)\,dy$. For $k>0$, set $B_k=(I-k^2\partial_y^2)^{-1}$ on the circle. This is the original elliptic resolvent on a circle of length $2\pi/k$, expressed in the coordinate $y=kx$. Consider
+\begin{equation}\label{eq:pde}
+ u_t=k^2u_{yy}-\alpha\lambda k^2\partial_y(u\partial_yv)
+ +\lambda u(1-u),\qquad v=B_ku,
+\end{equation}
+with fixed $0<\alpha<1$ and $\lambda>0$. Smooth strictly positive data give a classical solution on an initial time interval, which suffices for all derivatives below.
+
+For fixed $p>0$, define
+\begin{equation}\label{eq:entropy}
+ \mathcal D_{p,k}(u)=\left\langle (B_ku)^{p+1}B_k(u^{-p})\right\rangle-\langle u\rangle,
+ \qquad \mathcal S_{p,k}(u)=\frac{\mathcal D_{p,k}(u)}{\langle u\rangle}.
+\end{equation}
+Jensen's inequality gives $\mathcal D_{p,k}\ge0$, and every positive constant makes both functionals zero. The first functional is homogeneous of degree one, while $\mathcal S_{p,k}$ is invariant under positive constant scaling.
+
+\begin{theorem}\label{thm:growth}
+Let
+\begin{equation}\label{eq:f}
+ f(y)=\frac{10001-9999\cos y}{91(101-99\cos y)}.
+\end{equation}
+Then $\langle f\rangle=1$ and $1/91\le f\le100/91$. For every fixed $p>0$, $0<\alpha<1$, and $\lambda>0$, the solution of \eqref{eq:pde} starting from $f$ satisfies
+\begin{equation}\label{eq:positive}
+ \left.\frac d{dt}\mathcal S_{p,k}(u(t))\right|_{t=0}
+ =\lambda p(p+1)\frac{127975383}{120571360}\,k^2+O(k^4).
+\end{equation}
+In particular, the derivative is strictly positive for all sufficiently small $k>0$. This applies in particular to $p=\alpha/(1-\alpha)$.
+\end{theorem}
+
+\section{The long-wave calculation}
+For a positive smooth periodic function $f$, let
+\[
+ m=\langle f\rangle,\qquad M_2=\langle f^2\rangle,
+ \qquad I(f)=\left\langle\frac{f_y^2}{f}\right\rangle,
+ \qquad J(f)=\langle f_y^2\rangle.
+\]
+\begin{lemma}\label{lem:expansion}
+For every fixed positive smooth $f$,
+\begin{equation}\label{eq:expansion}
+ \mathcal D_{p,k}(f)=p(p+1)k^2 I(f)+O(k^4).
+\end{equation}
+The expansion can be differentiated once with respect to $f$ on a sufficiently small positive smooth neighborhood of that function.
+\end{lemma}
+\begin{proof}
+The exact resolvent identity
+\[
+ B_kg=g+k^2g_{yy}+k^4B_kg_{yyyy}
+\]
+and the contraction of $B_k$ on bounded functions give an expansion in every fixed smooth norm, with two additional derivatives per order. Applying it to $f$ and $f^{-p}$ gives
+\[
+\begin{aligned}
+ (B_kf)^{p+1}B_k(f^{-p})
+ =f+k^2\bigl[(p+1)f_{yy}+f^{p+1}(f^{-p})_{yy}\bigr]+O(k^4).
+\end{aligned}
+\]
+Since
+\[
+ f^{p+1}(f^{-p})_{yy}=-p f_{yy}+p(p+1)\frac{f_y^2}{f},
+\]
+periodic integration proves \eqref{eq:expansion}. The functions are bounded away from zero on the chosen neighborhood. Differentiating the resolvent identity and the power maps therefore gives the same order of remainder for the first variation.
+\end{proof}
+
+\begin{lemma}\label{lem:variation}
+If $\langle f\rangle=1$, the solution of \eqref{eq:pde} with initial value $f$ satisfies
+\begin{equation}\label{eq:variation}
+ \left.\frac d{dt}\mathcal S_{p,k}(u(t))\right|_{t=0}
+ =\lambda p(p+1)k^2\bigl[M_2 I(f)-3J(f)\bigr]+O(k^4).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At the initial state, the diffusion and chemotaxis terms in \eqref{eq:pde} are $O(k^2)$ in each required fixed smooth norm. The leading contribution to the differentiated \eqref{eq:expansion} comes from the logistic vector field $\lambda f(1-f)$. Its first variation of Fisher information is
+\[
+\begin{aligned}
+ DI(f)[\lambda f(1-f)]
+ &=\lambda\left\langle (1-3f)\frac{f_y^2}{f}\right\rangle
+ =\lambda[I(f)-3J(f)].
+\end{aligned}
+\]
+Consequently,
+\[
+ \left.\frac d{dt}\mathcal D_{p,k}(u(t))\right|_{t=0}
+ =\lambda p(p+1)k^2[I(f)-3J(f)]+O(k^4).
+\]
+The exact mean equation gives $m'(0)=\lambda(1-M_2)$. Differentiating $\mathcal D_{p,k}/m$, using $m(0)=1$ and \eqref{eq:expansion}, proves \eqref{eq:variation}.
+\end{proof}
+
+\section{Exact moments of the initial density}
+For the function \eqref{eq:f}, direct rational integration gives
+\begin{equation}\label{eq:moments}
+ \langle f\rangle=1,\qquad
+ M_2=\frac{8686}{8281},\qquad
+ I(f)=\frac{22923}{7280},\qquad
+ J(f)=\frac{989901}{1324960}.
+\end{equation}
+For completeness, these integrals can be checked by partial fractions in $z=\cos y$. The derivative is
+\[
+ f_y=\frac{19800\sin y}{91(101-99\cos y)^2}.
+\]
+The denominators in the partial fractions are powers of $101-99z$ and $10001-9999z$. The identity
+\[
+ \left\langle(A-C\cos y)^{-n}\right\rangle
+ =(A^2-C^2)^{-n/2}P_{n-1}\left(\frac{A}{\sqrt{A^2-C^2}}\right),
+ \qquad A>|C|,
+\]
+follows by differentiating the case $n=1$, which is obtained by the tangent half-angle substitution. Here $P_j$ denotes the Legendre polynomial. The relevant square roots are $20$ and $200$, so all resulting moments are rational. The accompanying program \texttt{verify\_shape\_moments.py} reconstructs \eqref{eq:moments} by these exact operations.
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+The extrema of \eqref{eq:f} occur at $\cos y=\pm1$ and give the stated positive bounds. Equation~\eqref{eq:moments} yields
+\[
+ M_2I(f)-3J(f)=\frac{127975383}{120571360}>0.
+\]
+Lemma~\ref{lem:variation} gives \eqref{eq:positive}. The remainder is $O(k^4)$ for the fixed parameters and profile, so the $k^2$ term determines the sign for sufficiently small $k$.
+\end{proof}
+
+The same profile also makes the unnormalized functional increase for sufficiently small $k$, because $I(f)-3J(f)>0$. The sign in \eqref{eq:positive} arises from the logistic reaction; diffusion and chemotaxis enter at order $k^4$ in this expansion. The conclusion excludes monotonicity of these particular functionals on all smooth positive bounded states. It places no restriction on eventual convergence of solutions or on energies with additional state variables.
+\end{document}

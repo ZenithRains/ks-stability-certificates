@@ -1,0 +1,29 @@
+Historical reconstruction validation; PDE review remains pending.
+
+python3 tools/check_history.py
+PASS 15 ordered milestones, 112 source byte hashes, 16 replay records
+Source provenance and local replay only; PDE review remains pending.
+
+
+python3 -m checker --output verification/reconstruction-fresh-report.json
+Checking all-d-0781...
+ALGEBRA CERTIFIED all-d-0781: alpha <= 781/1000, dimension=all, 11 checks, 227 subrectangles, depth 13
+Checking d-le-4-0805...
+ALGEBRA CERTIFIED d-le-4-0805: alpha <= 161/200, dimension=4, 11 checks, 163 subrectangles, depth 12
+PDE proof review is separate and is not certified by this checker.
+
+
+python3 tools/project_status.py --check --fresh-report verification/reconstruction-fresh-report.json
+PASS result tracks, witness/contract hashes, fresh arithmetic report, and README table
+
+
+python3 tools/check_import.py
+PASS 20 imported file hashes and both source-TeX coefficient tables
+PDF visual comparison and full PDE review are outside this check.
+
+
+python3 tools/pr_policy.py . .
+PASS unchanged trusted core, retained imports/witnesses/results, and new PDE-review states
+
+
+The 22-test suite passed in the preceding run, including two added historical-manifest/old-proof mutation attacks.

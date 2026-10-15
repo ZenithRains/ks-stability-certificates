@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "contract_id": "ks-joint-entropy-v1",
+  "selected": {
+    "all": "all-d-0781",
+    "4": "d-le-4-0805"
+  },
+  "results": [
+    {
+      "id": "all-d-0781",
+      "track": "all",
+      "alpha_max": "781/1000",
+      "coefficient_path": "certificates/all-d-0781/coefficients.json",
+      "coefficients_sha256": "52b3b2db95df0dc0f3d403bedcd3db80540fd3cad0a85ce4cf749d09e771690a",
+      "contract_id": "ks-joint-entropy-v1",
+      "lambda_range": "lambda > 0",
+      "initial_data": "BUC(R^d), positive spatial infimum",
+      "solution_class": "global bounded classical solution",
+      "arithmetic_status": "algebra-certified",
+      "pde_review_status": "pending",
+      "pde_review_record": "docs/import-audit.md",
+      "receipt_path": "verification/baseline-report.json",
+      "origin": "imported baseline, 2026-10-15"
+    },
+    {
+      "id": "d-le-4-0805",
+      "track": "4",
+      "alpha_max": "161/200",
+      "coefficient_path": "certificates/d-le-4-0805/coefficients.json",
+      "coefficients_sha256": "557e0b5f40ea3ec1c597e5415e283bbc6d9fe4f2daf87f76319d34ca96242b64",
+      "contract_id": "ks-joint-entropy-v1",
+      "lambda_range": "lambda > 0",
+      "initial_data": "BUC(R^d), positive spatial infimum",
+      "solution_class": "global bounded classical solution",
+      "arithmetic_status": "algebra-certified",
+      "pde_review_status": "pending",
+      "pde_review_record": "docs/import-audit.md",
+      "receipt_path": "verification/baseline-report.json",
+      "origin": "imported baseline, 2026-10-15"
+    }
+  ],
+  "contract_sha256": "99b120d42741d31f91c0f95611f131d696cf096e83df448a4df29589cea421db"
+}
