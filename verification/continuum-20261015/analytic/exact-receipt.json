@@ -1,0 +1,175 @@
+{
+  "schema": "continuum-global-obstacles-exact-receipt-v1",
+  "status": "EXACT PASS",
+  "arithmetic": "Python standard-library Fraction and integer arithmetic",
+  "scope": "Polynomial identities and rational normalized-margin bounds; the proof supplies positive integration, convexity, and the stated conditional entropy-family scope.",
+  "inputs_sha256": {
+    "theory/continuum-global-obstacles.md": "90ff36c40f8c43f6a551929ea328e661302785faec6f2d5d0564b625f5161d36",
+    "verification/continuum-20261015/analytic/verify_global_obstacles.py": "b52835a71bd492f38246a3ad06f7d0c2499ba10dc83071ad5023b216651e1fcc",
+    "verification/continuum-20261015/analytic/boxes.json": "6a8d73b220c535793da7e3025e640d44aa3bd840a3289975e141c7cb01b2fc0c"
+  },
+  "polynomial_identities": [
+    {
+      "identity": "adjoint_partial_fractions_after_clearing_denominators",
+      "rational_coefficients_after_reduction": 0,
+      "status": "PASS"
+    },
+    {
+      "identity": "linear_entropy_moment",
+      "rational_coefficients_after_reduction": 0,
+      "status": "PASS"
+    },
+    {
+      "identity": "affine_density_curvature_kernel",
+      "rational_coefficients_after_reduction": 0,
+      "status": "PASS"
+    },
+    {
+      "identity": "cumulative_potential_coefficient",
+      "rational_coefficients_after_reduction": 0,
+      "status": "PASS"
+    },
+    {
+      "identity": "axis_negative_power_obstacle",
+      "rational_coefficients_after_reduction": 0,
+      "status": "PASS"
+    },
+    {
+      "identity": "quadratic_cross_coefficient_cancellation",
+      "rational_coefficients_after_reduction": 0,
+      "status": "PASS"
+    },
+    {
+      "identity": "quadratic_signal_coefficient",
+      "rational_coefficients_after_reduction": 0,
+      "status": "PASS"
+    },
+    {
+      "identity": "quadratic_characteristic_restriction_after_clearing_alpha_squared",
+      "rational_coefficients_after_reduction": 0,
+      "status": "PASS"
+    },
+    {
+      "identity": "first_upper_signal_adjoint_resonance",
+      "rational_coefficients_after_reduction": 0,
+      "status": "PASS"
+    },
+    {
+      "identity": "rational_positive_integrand_lower_bound_SOS",
+      "rational_coefficients_after_reduction": 0,
+      "status": "PASS"
+    },
+    {
+      "identity": "right_density_convexity_coefficient",
+      "rational_coefficients_after_reduction": 0,
+      "status": "PASS"
+    }
+  ],
+  "rational_bounds": [
+    {
+      "tag": "09125",
+      "alpha": "73/80",
+      "a": "2688938413/5000000000",
+      "V": "10443217281/10000000000",
+      "M": "14550535443/2500000000",
+      "characteristic_at_a": "203707495851/35000000000",
+      "all_lower_signal_fibers_covered": true,
+      "power_p": 80,
+      "power_q": 7,
+      "power_lower": "2397524904733/2000000000",
+      "power_upper": "5993812261833/5000000000",
+      "power_enclosure_acceptance": "a^p lower^q < 1 <= a^p upper^q",
+      "right_curvature_coefficient": "12050535443/12269285443",
+      "rational_N_lower": "2311061587/6250000000",
+      "normalized_margin_denominator_lower": "735613838416062012167303/613464272150000000000",
+      "normalized_potential_mass_coefficient": "4389893413100207975537/4000000000000000000000",
+      "normalized_margin_upper": "613464272150000000000/735613838416062012167303",
+      "normalized_margin_upper_decimal_rounded_up": "0.000833948793",
+      "status": "EXACT PASS"
+    },
+    {
+      "tag": "0913",
+      "alpha": "913/1000",
+      "a": "106810687/200000000",
+      "V": "5222000823/5000000000",
+      "M": "58897610887/10000000000",
+      "characteristic_at_a": "102481842769/17400000000",
+      "all_lower_signal_fibers_covered": true,
+      "power_p": 1000,
+      "power_q": 87,
+      "power_lower": "6763635616439/5000000000",
+      "power_upper": "13527271232879/10000000000",
+      "power_enclosure_acceptance": "a^p lower^q < 1 <= a^p upper^q",
+      "right_curvature_coefficient": "16299203629/16589203629",
+      "rational_N_lower": "93189313/250000000",
+      "normalized_margin_denominator_lower": "112232797243251583194671/82946018145000000000",
+      "normalized_potential_mass_coefficient": "87928718476417127697/80000000000000000000",
+      "normalized_margin_upper": "82946018145000000000/112232797243251583194671",
+      "normalized_margin_upper_decimal_rounded_up": "0.000739053291",
+      "status": "EXACT PASS"
+    },
+    {
+      "tag": "09135",
+      "alpha": "1827/2000",
+      "a": "5302897779/10000000000",
+      "V": "5222386061/5000000000",
+      "M": "2980232883/500000000",
+      "characteristic_at_a": "10311605757767/1730000000000",
+      "all_lower_signal_fibers_covered": true,
+      "power_p": 2000,
+      "power_q": 173,
+      "power_lower": "7652227256901/5000000000",
+      "power_upper": "15304454513803/10000000000",
+      "power_enclosure_acceptance": "a^p lower^q < 1 <= a^p upper^q",
+      "right_curvature_coefficient": "2480232883/2523482883",
+      "rational_N_lower": "4697102221/12500000000",
+      "normalized_margin_denominator_lower": "96573947362187375194201/63087072075000000000",
+      "normalized_potential_mass_coefficient": "440308679464553763700507/400000000000000000000000",
+      "normalized_margin_upper": "63087072075000000000/96573947362187375194201",
+      "normalized_margin_upper_decimal_rounded_up": "0.000653251460",
+      "status": "EXACT PASS"
+    },
+    {
+      "tag": "0914",
+      "alpha": "457/500",
+      "a": "5264838527/10000000000",
+      "V": "2611385087/2500000000",
+      "M": "12064971151/2000000000",
+      "characteristic_at_a": "2593968793161/430000000000",
+      "all_lower_signal_fibers_covered": true,
+      "power_p": 500,
+      "power_q": 43,
+      "power_lower": "3473270824049/2000000000",
+      "power_upper": "8683177060123/5000000000",
+      "power_enclosure_acceptance": "a^p lower^q < 1 <= a^p upper^q",
+      "right_curvature_coefficient": "10064971151/10236971151",
+      "rational_N_lower": "4735161473/12500000000",
+      "normalized_margin_denominator_lower": "889079625480567960921667/511848557550000000000",
+      "normalized_potential_mass_coefficient": "110246741658150273086153/100000000000000000000000",
+      "normalized_margin_upper": "511848557550000000000/889079625480567960921667",
+      "normalized_margin_upper_decimal_rounded_up": "0.000575706093",
+      "status": "EXACT PASS"
+    },
+    {
+      "tag": "0915",
+      "alpha": "183/200",
+      "a": "5187367273/10000000000",
+      "V": "5223537581/5000000000",
+      "M": "30903287963/5000000000",
+      "characteristic_at_a": "1050711789041/170000000000",
+      "all_lower_signal_fibers_covered": true,
+      "power_p": 200,
+      "power_q": 17,
+      "power_lower": "5642931014693/2500000000",
+      "power_upper": "22571724058773/10000000000",
+      "power_enclosure_acceptance": "a^p lower^q < 1 <= a^p upper^q",
+      "right_curvature_coefficient": "25903287963/26328287963",
+      "rational_N_lower": "4812632727/12500000000",
+      "normalized_margin_denominator_lower": "46435309964450128385431/20568974971093750000",
+      "normalized_potential_mass_coefficient": "44238542378993436544807/40000000000000000000000",
+      "normalized_margin_upper": "20568974971093750000/46435309964450128385431",
+      "normalized_margin_upper_decimal_rounded_up": "0.000442959787",
+      "status": "EXACT PASS"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "reviewer": "Codex AI subagent; independent contact algebra, formal series, analytic contraction and envelope/tail derivations with shared sources/tools",
+  "status": "contact analysis exact algebra and conditional local analytic construction review passed",
+  "external_PDE_review": "pending",
+  "checked_claims": [
+    "Full G envelope plus monotone/Lipschitz selector conditions",
+    "Interior contact elimination and boundary/interface signs",
+    "Degenerate D line, exceptional point and quadrant copositivity",
+    "Active m=0 rational branch ODE and cubic double-contact factor",
+    "Failure of ordinary non-diagonal Taylor expansion",
+    "Both lower-density real Puiseux branches and absence of the stated upper-density real ansatz",
+    "Desingularized F0/Fx/Fy and local holomorphic contraction",
+    "Anchored actual contact closure from derivative of P/d",
+    "Affine-density square factor and lower-boundary tail relations",
+    "Whole affine-tail reduction under b>=V+sqrt(V(V-1))",
+    "Finite-trace lower m plateau obstruction and broader adjoint scope distinction"
+  ],
+  "key_scope": [
+    "c>0, delta=0 and m=0 are explicit active-branch assumptions.",
+    "ODE divisions exclude their zero denominators; singular points are treated separately.",
+    "Cubic nonnegativity is restricted to the interval carrying the quadratic G branch.",
+    "No finite active-set, global concatenation or coefficient optimum is established.",
+    "Floating shooting/contact locations remain proposals."
+  ],
+  "research_note_SHA256": "db9d7f8b93577ea1ab0e8aefd10770bcfad59f5bb519d3960d03a97cfd7f74c3",
+  "research_algebra_source_SHA256": "f3c87cf70ceb7980ed7519c5b61e78aac208ccebafba379d496da62bdd365c28",
+  "canonical_artifacts_SHA256": {
+    "theory/continuum-contact-equations.md": "26f71cee95ec69f663ae65ef1e798e398d389ecf5c50493fc6ba3b15b5cb234c",
+    "verification/continuum-20261015/contact/verify_contact_algebra.py": "e12472bf3019bf7dfa49911a6f3e32edaed5423a83a038b2804e244a5a87873c",
+    "verification/continuum-20261015/contact/contact-algebra-receipt.json": "e039f641eb6390827e22d15e5b69a7db1da1b0f3c6c7cf9853646bcfaa744815",
+    "certificates-piecewise-1d/one-d-09125/coefficients.json": "ade2fcedefc72d1ce7918063b15cb470fad1696f50bc2c1ef70c24086b3313e0"
+  },
+  "canonical_metadata_review": {
+    "note_cleanup": "Portable links, explicit scopes and exact diagnostics retained; floating proposals excluded",
+    "verifier_changes": "Relative repository lookup, argparse/output path and SHA binding only",
+    "fresh_replay_from_unrelated_cwd_matches_archive_bytes": true,
+    "symbolic_identities": 26,
+    "exact_equilibrium_quadrants": 4,
+    "accepted_witness_tail_diagnostics": "exact rational Legendre zeroth/first moments"
+  }
+}

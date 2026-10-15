@@ -1,0 +1,106 @@
+{
+  "status": "PASS exact symbolic identities and one-sided local conditions",
+  "sympy_version": "1.14.0",
+  "checks": {
+    "density_derivative": "exact symbolic zero",
+    "signal_derivative": "exact symbolic zero",
+    "density_contact_elimination": "exact symbolic zero",
+    "signal_contact_elimination": "exact symbolic zero",
+    "hessian_ss": "exact symbolic zero",
+    "hessian_sr": "exact symbolic zero",
+    "hessian_rr": "exact symbolic zero",
+    "D_line": "exact symbolic zero",
+    "D_line_T": "exact symbolic zero",
+    "D_line_E1": "exact symbolic zero",
+    "active_m_zero_branch_ODE": "exact symbolic zero",
+    "cubic_double_contact_factorization": "exact symbolic zero",
+    "zero_curvature_square_factorization": "exact symbolic zero",
+    "lower_signal_linear_tail": "exact symbolic zero",
+    "tail_ratio_derivative": "exact symbolic zero",
+    "ordinary_tangent_coefficient": "exact symbolic zero",
+    "ordinary_second_order_obstruction": "exact symbolic zero",
+    "Puiseux_side_-1_leading": "exact symbolic zero",
+    "Puiseux_second_coefficient": "exact symbolic zero",
+    "Puiseux_side_1_leading": "exact symbolic zero",
+    "Briot_Bouquet_F0": "exact symbolic zero",
+    "Briot_Bouquet_Fx0": "exact symbolic zero",
+    "Briot_Bouquet_linearization": "exact symbolic zero",
+    "m_zero_left_plateau_cubic_obstruction": "exact symbolic zero",
+    "positive_m_curvature_interval": "exact symbolic zero",
+    "equilibrium_D_zero_trace_bound": "exact symbolic zero"
+  },
+  "source": "certificates-piecewise-1d/one-d-09125/coefficients.json",
+  "source_sha256": "ade2fcedefc72d1ce7918063b15cb470fad1696f50bc2c1ef70c24086b3313e0",
+  "near_equilibrium_exact": [
+    {
+      "quadrant": "--",
+      "curvature": "1606258602959749/1000000000000000",
+      "Gprime": "16685627378184387/40000000000000000",
+      "Pdelta_A": "11243802220718243/80000000000000000",
+      "Pdelta_B": "107692065054191943/80000000000000000",
+      "Pdelta_C": "16685623378184387/40000000000000000",
+      "determinant": "-10096702082086726760505705256738921/25600000000000000000000000000000000",
+      "exact_quadrant_positive": true
+    },
+    {
+      "quadrant": "-+",
+      "curvature": "1606258602959749/1000000000000000",
+      "Gprime": "40393543847205107/40000000000000000",
+      "Pdelta_A": "11243802220718243/80000000000000000",
+      "Pdelta_B": "60276232116150503/80000000000000000",
+      "Pdelta_C": "40393539847205107/40000000000000000",
+      "determinant": "191626173351615998978074182999/25600000000000000000000000000000000",
+      "exact_quadrant_positive": true
+    },
+    {
+      "quadrant": "+-",
+      "curvature": "393741397040251/1000000000000000",
+      "Gprime": "16685627378184387/40000000000000000",
+      "Pdelta_A": "2756181779281757/80000000000000000",
+      "Pdelta_B": "19178309022068589/80000000000000000",
+      "Pdelta_C": "16685623378184387/40000000000000000",
+      "determinant": "101352101318759343787950172751/25600000000000000000000000000000000",
+      "exact_quadrant_positive": true
+    },
+    {
+      "quadrant": "++",
+      "curvature": "393741397040251/1000000000000000",
+      "Gprime": "40393543847205107/40000000000000000",
+      "Pdelta_A": "2756181779281757/80000000000000000",
+      "Pdelta_B": "-28237523915972851/80000000000000000",
+      "Pdelta_C": "40393539847205107/40000000000000000",
+      "determinant": "93297751315327846784584809595791/25600000000000000000000000000000000",
+      "exact_quadrant_positive": true
+    }
+  ],
+  "linear_tail_exact": {
+    "hprime_3": "137554532869219391/1000000000000000000",
+    "linear_intercept_at_3": "-1255563960768272987143/6000000000000000000000",
+    "c_times_1_minus_a": "343863457215112995327353/2500000000000000000000000",
+    "G_a_over_alpha": "-381890349744971859152054901365687597/1825000000000000000000000000000000000",
+    "slope_difference": "22874957935482172647/2500000000000000000000000",
+    "intercept_difference": "-31064966133523311822795902937209/5475000000000000000000000000000000000"
+  },
+  "Puiseux": {
+    "-1": {
+      "coefficient_x4": "(2*alpha**3*u**2 + alpha - 1)/alpha**2",
+      "coefficient_x5": "u*(2*alpha**3*u**2 + 5*alpha**2*v + 3*alpha - 1)/alpha"
+    },
+    "1": {
+      "coefficient_x4": "-(2*alpha**3*u**2 - alpha + 1)/alpha**2",
+      "coefficient_x5": "u*(2*alpha**3*u**2 - 5*alpha**2*v - 3*alpha + 1)/alpha"
+    }
+  },
+  "desingularized_F_numerator": "-5*alpha**3*x**5*y**3 + 4*alpha**3*y**2 + 4*alpha**2*x*y + 2*alpha + x**4*(4*alpha**3*y**2 - 3*alpha**2*y**2) + x**3*(7*alpha**3*y**3 - 4*alpha**2*y + 6*alpha*y) + x**2*(-8*alpha**3*y**2 + 9*alpha**2*y**2 - 2*alpha + 4) - 2",
+  "desingularized_F_denominator": "alpha**2*y*(x - 1)*(x + 1)*(3*alpha*x**3*y - 2*alpha*x**2 + 2*alpha + 3*x**2)",
+  "F0": "-(2*alpha**3*y**2 + alpha - 1)/(alpha**3*y)",
+  "Fx0": "-2/alpha",
+  "verification_source": {
+    "path": "verification/continuum-20261015/contact/verify_contact_algebra.py",
+    "sha256": "e12472bf3019bf7dfa49911a6f3e32edaed5423a83a038b2804e244a5a87873c"
+  },
+  "theory_note": {
+    "path": "theory/continuum-contact-equations.md",
+    "sha256": "26f71cee95ec69f663ae65ef1e798e398d389ecf5c50493fc6ba3b15b5cb234c"
+  }
+}
