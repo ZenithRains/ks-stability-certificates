@@ -3,3 +3,5 @@
 `d3-084-arithmetic.json` records the established radial checker acceptance of `alpha=21/25` for dimensions at most three: eleven conditions, 199 exact Bernstein leaves, depth 13. `d3-084-review.json` records a separate keyed-polynomial Fraction reconstruction of the moments, comparison margins, full cover and provenance. Both records use the unchanged radial contract and shared arithmetic sources. External independent PDE review remains pending.
 
 Reproduction commands are in [the refinement statement](../../theory/radial-refinement-084.md).
+
+The odd-dimensional arithmetic receipt reconstructs all three new records: 33 conditions, 514 leaves and maximum depth 13. The infrastructure review freezes the source and contract hashes. The scalar calibration review and three full-receipt reviews use separate standard-library Fraction programs, including every entropy polynomial and covering leaf. Reproduction commands appear in [the odd-dimensional proof](../../theory/odd-calibrations-20261015.md).
