@@ -60,7 +60,7 @@ $$
 
 [连续优化框架](theory/continuum-entropy-optimization.md)研究固定比较矩形上的完整凸熵函数类。完成的 BV 放松存在最优解并具有强值对偶，有限原子上界收敛到该放松的最优值。在给定曲率与 Lipschitz 上界后，有限 LP 的上下界收敛到相应连续问题的最优值。[研究验证接口](docs/contract-continuum-research.md)给出精确曲率核重放方法和独立审查记录。[耦合预解算子的逼近定理](theory/continuum-regularization-gap.md)证明：对每个固定系数和比较矩形，正则类、绝对连续类与完成的 BV 类最优值相同；任意正余量都能在任意小损失内保留。比较矩形的联合优化和正则最优函数的取到性，分别构成进一步的极限问题。
 
-[全局障碍](theory/continuum-global-obstacles.md)给出每个可行熵都满足的显式负幂下界，以及每条低信号纤维上的伴随约束。[接触分析](theory/continuum-contact-equations.md)推导两条包络、单调选择条件、活跃分支 ODE、真实的局部 Puiseux 接触分支和精确线性尾条件。[接触脱离构造](theory/continuum-contact-detachment.md)在中央密度条带上给出覆盖整个信号区间的精确零余量块：先沿零曲率包络接触，再脱离为二次乘子；下侧乘子满足伴随必要界。向其余密度区间延伸这个构造，是下一步解析拼接任务。
+[全局障碍](theory/continuum-global-obstacles.md)给出每个可行熵都满足的显式负幂下界，以及每条低信号纤维上的伴随约束。[高信号分类与增强包络](theory/continuum-upper-signal-envelope.md)确定正权单纤维组合的精确能力，利用轴障碍加强信号约束，并将标量极值归约为有限个可认证候选。[接触分析](theory/continuum-contact-equations.md)推导两条包络、单调选择条件、活跃分支 ODE、真实的局部 Puiseux 接触分支和精确线性尾条件。[接触脱离构造](theory/continuum-contact-detachment.md)在中央密度条带上给出覆盖整个信号区间的精确零余量块：先沿零曲率包络接触，再脱离为二次乘子；下侧乘子满足伴随必要界。向其余密度区间延伸这个构造，是下一步解析拼接任务。
 
 [连续函数优化的精确界](theory/continuum-margin-bounds.md)在已建立的 `alpha=0.9125` 矩形上给出 `0.0000595277 <= P_reg <= 0.000346185406203`。本轮选定的 `alpha=0.915` 矩形上，[180 状态精确零证书](theory/positive-potential-0915-obstruction.md)证明正则类、绝对连续类和完成的 BV 类最优值均为零。对包含其列明支撑点的矩形，该障碍延伸到更大的系数。完整有理数覆盖和独立曲率核扫描认证这些界。系数纪录推进到 `4563/5000`；对可用比较矩形的联合优化决定更广泛的方法极限。
 
@@ -179,7 +179,7 @@ PR #1–#15 已按顺序合入 `main`。每个阶段保留当时的结论与假�
 | [checker/](checker/) | 原两条维数轨道的精确算术接受程序 |
 | [checker_potential_1d/](checker_potential_1d/) | 一维正势能熵验证器 |
 | [checker_piecewise_1d/](checker_piecewise_1d/) | 正密度下界与分段凸熵验证器 |
-| [certificates-piecewise-1d/](certificates-piecewise-1d/) | 一维 0.9125 固定见证与完整覆盖 |
+| [certificates-piecewise-1d/](certificates-piecewise-1d/) | 一维分段凸熵固定见证与完整覆盖 |
 | [certificates-potential-1d/](certificates-potential-1d/) | 固定正势能见证与精确覆盖 |
 | [checker_radial/](checker_radial/) | 径向 Bessel 校准与联合熵验证器 |
 | [checker_odd/](checker_odd/) | 奇数维精确核校准验证器 |

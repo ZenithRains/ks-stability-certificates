@@ -1,0 +1,14 @@
+{
+  "schema": "continuum-upper-signal-sha256-manifest-v1",
+  "algorithm": "SHA256",
+  "scope": "Canonical upper-signal proof, portable standard-library verifier, explicit rational inputs, mathematical provenance, replay notes and exact receipt. The independent review binds this manifest hash.",
+  "files_sha256": {
+    "theory/continuum-upper-signal-envelope.md": "9bc255d3a3f7706e27bfb5f81edd75ad8ccba6319de2f6be46d31c7f94bb3fca",
+    "verification/continuum-20261015/upper-signal/verify_upper_signal.py": "8c92ebe5b62ca5601f3d9db983169654f42733bc92101b04e5700f893f17f8d2",
+    "verification/continuum-20261015/upper-signal/boxes.json": "6a8d73b220c535793da7e3025e640d44aa3bd840a3289975e141c7cb01b2fc0c",
+    "verification/continuum-20261015/upper-signal/maximum-brackets.json": "b347b6f9feb8aee5dc306dd8cb417b48ebd23369f490f1b9172845aaa540f128",
+    "verification/continuum-20261015/upper-signal/provenance.json": "e22b1448499aca3a6216ae739711b3c06ec9fa3a3bdc94be7405521283d77e62",
+    "verification/continuum-20261015/upper-signal/verification-notes.md": "553f7332e6b1c3b6663048e0ab610729b4a903f050284418c2765f4ac4b7fcc4",
+    "verification/continuum-20261015/upper-signal/exact-receipt.json": "c8e34c2df082dffd64c638a3a16d6cf473cd9a9c001923c69f25d93810d20dab"
+  }
+}
