@@ -284,6 +284,108 @@
         ],
         "analytic_review": "pending"
       }
+    },
+    {
+      "id": "05-four-thirds",
+      "title": "History 05: optimize the scalar entropy to alpha <= 3/4",
+      "kind": "coefficient-improvement",
+      "date": "2026-10-14T09:33:04.381108Z",
+      "claim": "alpha <= 3/4, equivalently mu >= 4*chi/3.",
+      "scope": "Every d>=1 and lambda>0; same bounded classical BUC positive-infimum class.",
+      "mechanism": "Replace the fixed scalar KL entropy with a frozen piecewise optimized convex entropy; retain an exact gamma=751/1000 margin.",
+      "prior": "Raises the all-dimension endpoint from the scalar-KL root near 0.7199969 to 0.75.",
+      "checks": [
+        "05-four-thirds"
+      ],
+      "package": "ks_four_thirds_proof_and_certificate",
+      "original_archive": {
+        "name": "ks_four_thirds_proof_and_certificate.zip",
+        "sha256": "3e2d1e8e158fe73ceab0aca2ad9ea02994a05f33b1409d0ff6b00651f8b310a5",
+        "bytes": 353832
+      },
+      "source_files": [
+        {
+          "path": "milestones/05-four-thirds/source/README.md",
+          "sha256": "317fabe3e64f701b2c2a2b9190daa7a31e2890a0408a46ee7181f82bdfb327c4",
+          "bytes": 1018
+        },
+        {
+          "path": "milestones/05-four-thirds/source/audit.md",
+          "sha256": "342e7038b51e92f158a71a92620af16775348bb13e33f94fea9559487fd4ee53",
+          "bytes": 3511
+        },
+        {
+          "path": "milestones/05-four-thirds/source/bernstein_witness.json",
+          "sha256": "cabfedc8135164c2f1b88410991d888e11f0de668804dcbdadb1dabdb552fb08",
+          "bytes": 39551
+        },
+        {
+          "path": "milestones/05-four-thirds/source/certify_entropy.py",
+          "sha256": "92f80ed193246fe4ca26be462ef8013d66765a7ef49e4f58a84de481aef7f234",
+          "bytes": 4795
+        },
+        {
+          "path": "milestones/05-four-thirds/source/crosscheck_periodic.py",
+          "sha256": "4c951ea26f1f4f619afc6f6b715394d6f41d19fd08bb1cfd793b410109ea0afd",
+          "bytes": 2404
+        },
+        {
+          "path": "milestones/05-four-thirds/source/crosscheck_periodic.txt",
+          "sha256": "9ca78d25044015e0b71cffda8a5999bc2429799adef0f26bcad922a788697a58",
+          "bytes": 411
+        },
+        {
+          "path": "milestones/05-four-thirds/source/entropy_certificate.json",
+          "sha256": "d51503c4c182c7b18147f04d978afa43ccbf0e24a52157c64d550f036df08dc8",
+          "bytes": 677
+        },
+        {
+          "path": "milestones/05-four-thirds/source/entropy_certificate.txt",
+          "sha256": "d5f0f888735badcf2b5b8b36e0b5b73bd699c909d5524da09686628eee342272",
+          "bytes": 742
+        },
+        {
+          "path": "milestones/05-four-thirds/source/research_notes.md",
+          "sha256": "16d80b79718734e8cfa29ecbe10a07de3ce79a155a5042cc39a7a3b4681b254f",
+          "bytes": 3510
+        },
+        {
+          "path": "milestones/05-four-thirds/source/scalar_entropy_stabilization.pdf",
+          "sha256": "6018d39cb4141d53daf36355ceeefeb1e4c1427d73a45bfe73b96115db9592d3",
+          "bytes": 332904
+        },
+        {
+          "path": "milestones/05-four-thirds/source/scalar_entropy_stabilization.tex",
+          "sha256": "1754599958a475baf913bf1c9f58e1b16e4ceb73d742f7b99979f6ce305a3eb6",
+          "bytes": 16813
+        }
+      ],
+      "pde_review_status": "pending",
+      "historical_time_basis": "preserved artifact creation timestamp",
+      "reconstruction_date": "2026-10-15",
+      "predecessor": "04-scalar-kl",
+      "branch": "history/05-four-thirds",
+      "pull_request": null,
+      "recovered_reply_timestamp": "2026-10-14T09:32:58Z",
+      "verification": {
+        "replayed": [
+          {
+            "id": "05-four-thirds",
+            "command": [
+              "python3",
+              "certify_entropy.py"
+            ],
+            "scope": "exact Bernstein inequalities",
+            "exit_code": 0,
+            "seconds": 0.673,
+            "script_sha256": "92f80ed193246fe4ca26be462ef8013d66765a7ef49e4f58a84de481aef7f234",
+            "log_path": "05-four-thirds.log",
+            "log_sha256": "d5f0f888735badcf2b5b8b36e0b5b73bd699c909d5524da09686628eee342272",
+            "pde_review_status": "pending"
+          }
+        ],
+        "analytic_review": "pending"
+      }
     }
   ]
 }

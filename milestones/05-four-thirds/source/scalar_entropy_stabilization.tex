@@ -1,0 +1,328 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={A scalar entropy construction for dimension-independent Keller--Segel stabilization},pdfauthor={Ruiyi Zhang}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title[A scalar entropy for Keller--Segel stabilization]{A scalar entropy construction for dimension-independent Keller--Segel stabilization}
+\author[R. Zhang]{Ruiyi Zhang}
+\date{October 14, 2026}
+\subjclass[2020]{35B40, 35K55, 35Q92, 92C17}
+\keywords{Keller--Segel system, logistic damping, relative entropy, elliptic resolvent, polynomial certificate}
+\begin{document}
+\begin{abstract}
+We study a logistic parabolic--elliptic Keller--Segel system on $\mathbb R^d$. We consider global bounded classical solutions starting from bounded uniformly continuous densities with positive infimum. We prove uniform exponential convergence to the positive equilibrium when $\mu\ge4\chi/3$, for every growth rate and every spatial dimension. An elliptic square identity supplies an eventual density lower bound. We then construct a convex density entropy whose reaction term dominates the quadratic expression associated with the elliptic resolvent. The entropy is a polynomial of degree twelve below the equilibrium and a multiple of the reverse logarithmic entropy above it. Two polynomial inequalities are verified by an exact rational Bernstein certificate. Exponentially localized estimates yield convergence for bounded perturbations without spatial integrability assumptions.
+\end{abstract}
+\maketitle
+
+\section{Preliminaries}
+\subsection{Notation and conventions}
+Let $d\ge1$ and $\lambda,\mu,\chi>0$. Consider
+\begin{equation}\label{eq:original}
+\begin{cases}
+n_t=\Delta n-\chi\nabla\cdot(n\nabla c)+\lambda n-\mu n^2,
+&x\in\mathbb R^d,\ t>0,\\
+-\Delta c+c=n,&x\in\mathbb R^d,\ t>0.
+\end{cases}
+\end{equation}
+Write $BUC(\mathbb R^d)$ for the bounded uniformly continuous functions and $\|\cdot\|_\infty$ for the supremum norm. We work with a given global bounded classical solution of \eqref{eq:original} whose initial density belongs to $BUC(\mathbb R^d)$ and has positive infimum. The estimates use spatial derivatives at positive times, supplied by parabolic and elliptic regularity. Constants in translated weighted estimates are independent of the translation center; their dependence on $d$, the equation coefficients, and the initial datum is permitted.
+
+Set
+\begin{equation}\label{eq:normalization}
+u=\frac{\mu n}{\lambda},\qquad v=\frac{\mu c}{\lambda},\qquad
+\alpha=\frac\chi\mu,\qquad B=(I-\Delta)^{-1}.
+\end{equation}
+Then
+\begin{equation}\label{eq:normalized}
+u_t=\Delta u-\alpha\lambda\nabla\cdot(u\nabla v)+\lambda u(1-u),
+\qquad v=Bu.
+\end{equation}
+Throughout the proof $0<\alpha<1$. The Bessel kernel $K$ of $B$ satisfies
+\[
+K\ge0,\qquad \int_{\mathbb R^d}K=1,\qquad K,\nabla K\in L^1(\mathbb R^d).
+\]
+Thus $B$ preserves inequalities and $\|\nabla Bf\|_\infty\le\|\nabla K\|_1\|f\|_\infty$. Define
+\begin{equation}\label{eq:cap}
+\kappa(\alpha)=\frac{1+\sqrt{1-\alpha^2}}2,
+\qquad L(\alpha)=\frac{1-\alpha/\kappa(\alpha)}{1-\alpha}
+\quad(0<\alpha<4/5).
+\end{equation}
+
+\subsection{Main result}
+\begin{theorem}\label{thm:main}
+Let $(n,c)$ be the global bounded classical solution described above. If $\mu\ge4\chi/3$, then there exist $C,\omega>0$ such that
+\begin{equation}\label{eq:conclusion}
+\left\|n(t)-\frac\lambda\mu\right\|_\infty
++\left\|c(t)-\frac\lambda\mu\right\|_{W^{1,\infty}(\mathbb R^d)}
+\le Ce^{-\omega t}\qquad(t\ge1).
+\end{equation}
+The condition on $\mu/\chi$ is independent of $d$ and $\lambda$.
+\end{theorem}
+The proof combines the lower bound $L(\alpha)$ with a scalar entropy inequality on $[31/80,\infty)$. The coefficients of this entropy are fixed rational numbers. Its verification is stated in Section~\ref{sec:construction} and reproduced by the accompanying script \texttt{certify\_entropy.py}.
+
+\section{The eventual density lower bound}
+\begin{lemma}\label{lem:floor}
+Every solution of \eqref{eq:normalized} with $\inf u_0>0$ satisfies
+\[
+\limsup_{t\to\infty}\|v(t)\|_\infty\le\kappa(\alpha)^{-1}.
+\]
+For $0<\alpha<4/5$,
+\begin{equation}\label{eq:floor}
+\liminf_{t\to\infty}\inf_x u(x,t)\ge L(\alpha).
+\end{equation}
+Consequently, if $\alpha\le3/4$, then $u(x,t)\ge31/80$ for all sufficiently large $t$, uniformly in $x$.
+\end{lemma}
+\begin{proof}
+The product identity
+\begin{equation}\label{eq:product}
+B(uv)=\tfrac12\bigl(v^2+B(v^2)\bigr)+B(|\nabla v|^2)
+\end{equation}
+follows by applying $B$ to $(I-\Delta)v^2=2uv-v^2-2|\nabla v|^2$. Applying $B$ to the density equation and using the Bochner identity gives
+\begin{equation}\label{eq:signal}
+v_t=\Delta v+\lambda v-\lambda\mathcal Q_\alpha[u,v],
+\end{equation}
+where
+\[
+\begin{aligned}
+\mathcal Q_\alpha[u,v]={}&(1-\alpha)B(u^2)
++\tfrac\alpha2\bigl(v^2+B(v^2)\bigr)
++\tfrac\alpha2|\nabla v|^2\\
+&+\tfrac{3\alpha}2B(|\nabla v|^2)+\alpha B(|D^2v|^2).
+\end{aligned}
+\]
+Indeed, $u=v-\Delta v$ yields
+\[
+\nabla u\cdot\nabla v=|\nabla v|^2-\tfrac12\Delta|\nabla v|^2+|D^2v|^2,
+\]
+which, together with \eqref{eq:product} and $B\Delta f=Bf-f$, expands $B\nabla\cdot(u\nabla v)$ in \eqref{eq:signal}.
+
+Put $r=(1+\sqrt{1+2\alpha/(1-\alpha)})/2$. Since $(1-\alpha)r(r-1)=\alpha/2$ and $(1-\alpha)r+\alpha/2=\kappa(\alpha)$, expansion using \eqref{eq:product} gives
+\begin{equation}\label{eq:square}
+\begin{aligned}
+\mathcal Q_\alpha[u,v]={}&\kappa(\alpha)v^2+(1-\alpha)B[(u-rv)^2]\\
+&+\bigl(2\kappa(\alpha)+\alpha/2\bigr)B(|\nabla v|^2)
++\tfrac\alpha2|\nabla v|^2+\alpha B(|D^2v|^2).
+\end{aligned}
+\end{equation}
+Thus $v_t\le\Delta v+\lambda v-\lambda\kappa(\alpha)v^2$. Comparison with the scalar logistic equation proves the asserted signal bound.
+
+The expanded density equation is
+\begin{equation}\label{eq:expanded}
+u_t=\Delta u-\alpha\lambda\nabla v\cdot\nabla u
++\lambda u[1-(1-\alpha)u-\alpha v].
+\end{equation}
+Its bounded drift and zeroth-order coefficient preserve a positive spatial infimum on each finite time interval. If $\kappa(\alpha)>\alpha$, the eventual signal bound permits comparison from below with
+\[
+y'=\lambda y[1-\alpha(\kappa(\alpha)^{-1}+\delta)-(1-\alpha)y]
+\]
+for sufficiently small $\delta>0$. Taking the large-time limit and then $\delta\downarrow0$ proves \eqref{eq:floor}. The inequality $\kappa(\alpha)>\alpha$ holds for $0<\alpha<4/5$.
+
+The function $L$ is strictly decreasing on $(0,4/5)$: differentiation gives
+\[
+L'(\alpha)=\frac{1-\kappa^{-1}+\alpha(1-\alpha)\kappa'/\kappa^2}{(1-\alpha)^2}<0.
+\]
+At $\alpha=3/4$,
+\begin{equation}\label{eq:rational-floor}
+L(3/4)=4-\frac{24}{4+\sqrt7}>\frac{31}{80}.
+\end{equation}
+The last inequality is equivalent to $289\sqrt7>764$, and $7\cdot289^2-764^2=951>0$. The strict gap in \eqref{eq:rational-floor} and \eqref{eq:floor} imply the eventual bound $u\ge31/80$.
+\end{proof}
+
+\section{A scalar entropy criterion}
+\subsection{The elliptic quadratic estimate}
+For $0<\varepsilon\le1/2$ and $y\in\mathbb R^d$, set
+\[
+\phi(x)=\phi_{\varepsilon,y}(x)=e^{-\varepsilon\sqrt{1+|x-y|^2}},
+\qquad \|f\|_\phi^2=\int_{\mathbb R^d}\phi f^2.
+\]
+Then $|\nabla\phi|\le\varepsilon\phi$ and $\Delta\phi\le\varepsilon^2\phi$.
+\begin{lemma}\label{lem:operator}
+Let $q$ be smooth and bounded, and let $z=Bq$. For every bounded function $F$,
+\begin{equation}\label{eq:operator}
+\int\phi F(q-z)\le\frac14\int\phi(F+q)^2
++\frac{\varepsilon^2}{2}\int\phi(F^2+q^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The elliptic equation yields
+\[
+\int\phi qz=\|z\|_\phi^2+\|\nabla z\|_\phi^2+\int z\nabla\phi\cdot\nabla z
+\ge(1-\varepsilon^2/2)\|z\|_\phi^2+\tfrac12\|\nabla z\|_\phi^2.
+\]
+Cauchy--Schwarz therefore gives $\|z\|_\phi\le(1-\varepsilon^2/2)^{-1}\|q\|_\phi$. Consequently,
+\[
+\begin{aligned}
+\|q/2-z\|_\phi^2
+&=\tfrac14\|q\|_\phi^2-\int\phi qz+\|z\|_\phi^2\\
+&\le\left[\tfrac14+\frac{\varepsilon^2}{2(1-\varepsilon^2/2)^2}\right]\|q\|_\phi^2.
+\end{aligned}
+\]
+For $\varepsilon\le1/2$, taking square roots gives $\|q/2-z\|_\phi\le(1/2+\varepsilon^2)\|q\|_\phi$. Hence
+\[
+\begin{aligned}
+\int\phi F(q-z)
+&\le\tfrac12\int\phi Fq+(1/2+\varepsilon^2)\|F\|_\phi\|q\|_\phi\\
+&\le\tfrac14\|F+q\|_\phi^2+\tfrac{\varepsilon^2}{2}(\|F\|_\phi^2+\|q\|_\phi^2).
+\end{aligned}
+\]
+All integrations follow first with compact cutoffs; their limits are justified by boundedness, positive-time regularity, and the exponential weight.
+\end{proof}
+
+For unweighted $L^2$ functions, \eqref{eq:operator} holds with zero error. Equivalently, writing $T=I-B$, the operators $B$ and $T$ are positive self-adjoint contractions and
+\[
+\tfrac14\|F+q\|_2^2-\langle F,Tq\rangle
+=\tfrac14\langle F-q,T(F-q)\rangle
++\tfrac14\langle F+q,B(F+q)\rangle\ge0.
+\]
+
+\subsection{The general criterion}
+\begin{proposition}\label{prop:entropy}
+Suppose that $a\le u(x,t)\le M$ for all $x$ and $t\ge T_0$, with $0<a<1<M$. Let $h\in C^2([a,M])$ satisfy $h(1)=h'(1)=0$ and $h''>0$. Define
+\begin{equation}\label{eq:H-R}
+H(s)=s h'(s)-h(s),\qquad R(s)=s(s-1)h'(s).
+\end{equation}
+If there is $\gamma>\alpha$ such that
+\begin{equation}\label{eq:scalar}
+R(s)\ge\frac\gamma4\bigl(H(s)+s-1\bigr)^2
+\qquad(a\le s\le M),
+\end{equation}
+then $u$ converges uniformly and exponentially to $1$, and $v$ converges to $1$ exponentially in $W^{1,\infty}(\mathbb R^d)$.
+\end{proposition}
+\begin{proof}
+Let $q=u-1$, $z=v-1=Bq$, and $E_y(t)=\int\phi_{\varepsilon,y}h(u)$. Since $H'(s)=s h''(s)$, testing the density equation with $\phi h'(u)$ gives the exact identity
+\begin{equation}\label{eq:general-identity}
+\begin{aligned}
+E_y'={}&-\int\phi h''(u)|\nabla u|^2-\lambda\int\phi R(u)
++\alpha\lambda\int\phi H(u)(q-z)\\
+&+\int(\Delta\phi)h(u)+\alpha\lambda\int h(u)\nabla\phi\cdot\nabla v.
+\end{aligned}
+\end{equation}
+The weight term in the chemotactic flux follows from $u h'(u)-H(u)=h(u)$. Thus it vanishes to second order at the equilibrium.
+
+Apply Lemma~\ref{lem:operator} with $F=H(u)$ and then \eqref{eq:scalar}. Set
+\[
+c_0=\min_{s\in[a,M]}\frac{R(s)}{h(s)}>0,
+\qquad c_1=\max_{s\in[a,M]}\frac{H(s)^2+(s-1)^2}{h(s)}<\infty.
+\]
+The quotients are extended continuously at $s=1$; the first has value $2$ there. Convexity and compactness establish the asserted bounds. With $K_0=\sup_{t\ge T_0}\|\nabla v(t)\|_\infty<\infty$, \eqref{eq:general-identity} yields
+\begin{equation}\label{eq:energy-decay}
+E_y'\le\left[-\lambda c_0(1-\alpha/\gamma)
++\varepsilon^2\left(1+\frac{\alpha\lambda c_1}{2}\right)
++\alpha\lambda\varepsilon K_0\right]E_y.
+\end{equation}
+Choose $\varepsilon>0$ so that the bracket is a negative number $-\eta$. This choice is independent of $y$. Since $u(T_0)$ is bounded and $\int\phi_{\varepsilon,y}$ is independent of $y$,
+\[
+\sup_y E_y(t)\le Ce^{-\eta(t-T_0)}.
+\]
+On $[a,M]$, the functions $h(s)$ and $(s-1)^2$ are comparable. Uniform interior parabolic estimates applied to \eqref{eq:expanded} provide a spatial H\"older exponent $\sigma\in(0,1)$ and a uniform seminorm bound for $t\ge T_0+1$. If $|q(y,t)|=b$, then $|q(x,t)|\ge b/2$ on a ball of radius comparable to $b^{1/\sigma}$ for sufficiently small $b$. Hence $E_y(t)\ge c b^{2+d/\sigma}$, which proves exponential decay of $\|q(t)\|_\infty$. Finally $z=Bq$ and $K,\nabla K\in L^1$ give exponential decay of $\|z(t)\|_{W^{1,\infty}}$.
+\end{proof}
+
+\section{An explicit entropy and its rational certificate}\label{sec:construction}
+Let $P_j$ denote the Legendre polynomial normalized by $P_j(1)=1$. Thus $P_0(t)=1$, $P_1(t)=t$, and
+\[
+(j+1)P_{j+1}(t)=(2j+1)tP_j(t)-jP_{j-1}(t).
+\]
+Set $b=49/80$, $\gamma=751/1000$, and
+\begin{equation}\label{eq:A}
+A(y)=10^{-8}\sum_{j=0}^{10}d_jP_j(2y-1),
+\end{equation}
+where the integers $d_j$ are
+
+\begin{equation}\label{eq:coefficients}
+\begin{aligned}
+(d_0,\ldots,d_{10})=(&27576657,13836311,7402028,1310198,2552803,\\
+&-533312,1367457,-520675,700922,-211218,236565).
+\end{aligned}
+\end{equation}
+Define
+\begin{equation}\label{eq:entropy}
+h(s)=\begin{cases}
+(1-s)^2 A\bigl((1-s)/b\bigr),&31/80\le s\le1,\\
+c(s-1-\log s),&s\ge1,
+\end{cases}
+\qquad c=2A(0)=\frac{3244391}{6250000}.
+\end{equation}
+
+\begin{lemma}\label{lem:certificate}
+The function $h$ in \eqref{eq:entropy} belongs to $C^2([31/80,\infty))$, satisfies $h(1)=h'(1)=0$ and $h''>0$, and obeys \eqref{eq:scalar} for every $s\ge31/80$ with $\gamma=751/1000$.
+\end{lemma}
+\begin{proof}
+For $0\le y\le1$, define the polynomials
+\begin{equation}\label{eq:cert-polynomials}
+\begin{aligned}
+Z(y)&=(1-by)\bigl(2A(y)+yA'(y)\bigr),\\
+W(y)&=Z(y)+byA(y)+1,\\
+F(y)&=4Z(y)-\gamma W(y)^2,\\
+C(y)&=2A(y)+4yA'(y)+y^2A''(y).
+\end{aligned}
+\end{equation}
+Exact rational arithmetic gives
+\begin{equation}\label{eq:polynomial-positivity}
+F(y)\ge\frac1{2000},\qquad C(y)\ge\frac1{1000}
+\qquad(0\le y\le1).
+\end{equation}
+The finite certificate for these inequalities is specified below. For $x=1-s=by$, differentiation gives
+\[
+h''(s)=C(y),\qquad
+4R(s)-\gamma\bigl(H(s)+s-1\bigr)^2=x^2F(y).
+\]
+Thus \eqref{eq:polynomial-positivity} proves the assertions for $31/80\le s\le1$. The values of $h,h'$, and $h''$ at $1$ match those of the upper branch in \eqref{eq:entropy}.
+
+For $s\ge1$, one has $R(s)=c(s-1)^2$ and $H(s)=c\log s$. The inequality $0\le\log s\le s-1$ and the exact identity
+\begin{equation}\label{eq:upper-certificate}
+4c-\gamma(1+c)^2
+=\frac{13412036193878369}{39062500000000000}>0
+\end{equation}
+prove \eqref{eq:scalar} on $[1,\infty)$. Also $h''(s)=c/s^2>0$ there.
+\end{proof}
+
+\subsection{Rational verification}
+For a polynomial $p(y)=\sum_{j=0}^n a_jy^j$, its Bernstein coefficients on $[0,1]$ are
+\begin{equation}\label{eq:bernstein}
+\beta_k=\sum_{j=0}^k a_j\frac{\binom{k}{j}}{\binom{n}{j}},
+\qquad
+p(y)=\sum_{k=0}^n\beta_k\binom nk y^k(1-y)^{n-k}.
+\end{equation}
+A lower bound for all $\beta_k$ is therefore a lower bound for $p$. Midpoint subdivision uses only the averaging recurrence $\beta_i^{(j+1)}=(\beta_i^{(j)}+\beta_{i+1}^{(j)})/2$ and preserves rational arithmetic.
+
+For the rational coefficients \eqref{eq:coefficients}, the resulting certificates are
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Polynomial & Degree & Dyadic pieces & Bernstein lower bound\\
+\midrule
+$F$ &22&16&$1/2000$\\
+$C$ &10&4&$1/1000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All Bernstein coefficients on these pieces are recorded in \path{bernstein_witness.json}. The script \texttt{certify\_entropy.py} independently reconstructs the polynomials from \eqref{eq:coefficients} and proves \eqref{eq:polynomial-positivity} by exact rational subdivision. Floating-point optimization proposed the coefficients, which were then rounded to the fixed rationals in \eqref{eq:coefficients}. Acceptance uses the exact rational certificate \eqref{eq:polynomial-positivity}.
+
+\section{Proof of the stabilization theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Normalize the equation by \eqref{eq:normalization}. The assumption $\mu\ge4\chi/3$ gives $\alpha\le3/4$. Lemma~\ref{lem:floor} supplies $u\ge31/80$ for all sufficiently large times. A uniform upper bound is part of the solution hypothesis; it also follows from scalar comparison in \eqref{eq:expanded}.
+
+Take the fixed entropy \eqref{eq:entropy}. Lemma~\ref{lem:certificate} gives the scalar criterion with $\gamma=751/1000$. The coefficient gap satisfies
+\[
+1-\frac\alpha\gamma\ge1-\frac{750}{751}=\frac1{751}.
+\]
+Proposition~\ref{prop:entropy} yields uniform exponential stabilization of $(u,v)$ to $(1,1)$. Rescaling and increasing the prefactor over the remaining finite interval $t\ge1$ prove \eqref{eq:conclusion}.
+\end{proof}
+
+\section{How the scalar construction is obtained}
+The criterion \eqref{eq:scalar} determines a one-dimensional design problem. Below equilibrium put $x=1-s$ and write $h(s)=p(x)$, with $p(0)=p'(0)=0$. Since $s h'(s)=-(1-x)p'(x)$, \eqref{eq:scalar} becomes
+\begin{equation}\label{eq:design}
+4x(1-x)p'(x)\ge\gamma\bigl((1-x)p'(x)+p(x)+x\bigr)^2.
+\end{equation}
+The left side is linear in the coefficients of $p$, and the right side is the square of an affine expression. Convexity requires $p''>0$. Searching for a polynomial subject to these scalar inequalities produces a candidate, after which rational rounding and the independent Bernstein certificate determine acceptance. The construction above uses the same signal bound as Lemma~\ref{lem:floor}; the improvement comes from matching the entropy to the quadratic resolvent estimate \eqref{eq:operator}.
+
+The theorem establishes the coefficient range $\mu\ge4\chi/3$. Further variation of the entropy and joint improvements of the density and signal bounds remain available.
+\end{document}

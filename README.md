@@ -15,6 +15,7 @@ in the present reconstruction; historical dates are explicit metadata.
 | 02 | [discover the signal square and dimension-sensitive comparison](milestones/02-signal-square/README.md) | analytic-identity |
 | 03 | [retain the negative-power pairing and reject ratio monotonicity](milestones/03-negative-pairing/README.md) | counterexample-and-identity |
 | 04 | [arbitrary-growth stabilization below alpha_* = 0.7199968667...](milestones/04-scalar-kl/README.md) | coefficient-improvement |
+| 05 | [optimize the scalar entropy to alpha <= 3/4](milestones/05-four-thirds/README.md) | coefficient-improvement |
 
 Use the original script named in the current milestone to reproduce its finite checks. Full PDE review remains separate.
 
