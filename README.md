@@ -39,7 +39,7 @@ The two general-data records below apply to every $\lambda>0$. They assume a glo
 
 These endpoints correspond to $\mu\ge2000\chi/1563$ and $\mu\ge500\chi/403$, respectively. Short-period, slowly varying, small-signal entry and modulated oscillatory data cover $0<\alpha<1$ under their additional hypotheses; see milestones 11–13 for the precise scope.
 
-As of 2026-10-15, the two selected certificates pass 22 continuous-domain inequalities over 392 subdivision rectangles, and all 22 tests pass; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
+As of 2026-10-15, the two selected certificates pass 22 continuous-domain inequalities over 392 subdivision rectangles, and all 27 tests pass; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
 
 `algebra-certified` records acceptance of the finite arithmetic conditions in the frozen contract. Reviews of the PDE derivation, solution regularity, localization and large-time limits have their own records; see [verification](docs/verification.md) and the [review rubric](docs/review-rubric.md).
 
