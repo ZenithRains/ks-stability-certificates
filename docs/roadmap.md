@@ -3,8 +3,9 @@
 The target is uniform exponential stabilization for global bounded classical
 solutions with bounded uniformly continuous whole-space initial density and
 positive spatial infimum, throughout `0 < alpha = chi/mu < 1` and `lambda > 0`.
-Current general-data certificates reach `781/1000` in all dimensions and
-`161/200` in dimensions one through four. Short-period, slow-variation and
+Current general-data certificates reach `1563/2000` in all dimensions,
+`403/500` in dimensions one through four, and `9/10` in dimension one using
+the kernel-compatible signal square. Short-period, slow-variation and
 oscillatory-perturbation results provide additional stabilization criteria
 throughout `alpha < 1` under their stated data conditions.
 
@@ -22,13 +23,21 @@ mathematical review has status `pending`.
 | Priority | Research task | Deliverable |
 | --- | --- | --- |
 | 1 | Review the analytic proof and checker interpretation independently | A commit-anchored review identifying the reviewer, assumptions, equations checked, shared tools and findings. |
-| 2 | Improve the general-data coefficient or simplify its witness | A fixed rational witness accepted by the base checker under the same hypothesis track. |
-| 3 | Close the general-data range throughout `alpha < 1` | A coercive estimate or finite-time contraction controlling density–signal correlations or the nonlinear frequency-transfer remainder. |
+| 2 | Extend the one-dimensional kernel-compatible square to higher dimensions | A stronger signal comparison retaining the compatibility of resolvent and derivative terms. |
+| 3 | Advance the one-dimensional endpoint or close the full `alpha < 1` range | A coercive estimate or finite-time contraction controlling density–signal correlations or the nonlinear frequency-transfer remainder. |
 | 4 | Sharpen entry thresholds and spatial-scale criteria | A proved improvement to a signal threshold, gradient threshold or period condition, with its initial-data class specified. |
 
 Certificate contributions supply data against the frozen base. New mechanisms
 introduce their mathematical contract and acceptance rules in a separate
 proposal. Each earlier method retains its verification program.
+
+The [exact mechanism ceilings](../counterexamples/joint-entropy-ceilings/README.md)
+exclude endpoints at or above `0.79` on the frozen all-dimension line and `0.81`
+on the frozen dimension-at-most-four line, for arbitrary convex density entropy
+and arbitrary signal multiplier. Further gains beyond these values use a
+stronger comparison rectangle or additional spatial/gradient information in
+dissipation. The [one-dimensional result](../theory/one-dimensional-090.md)
+provides a concrete kernel-compatible comparison mechanism.
 
 ## Start a contribution
 

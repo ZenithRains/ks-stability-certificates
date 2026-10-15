@@ -1,0 +1,6 @@
+{
+  "normal_replay_status": "both exact certificates accepted",
+  "optimized_python_status": "rejected before certificate processing",
+  "optimized_exit_code": 1,
+  "script_sha256": "6a698c265bc1348612db7d870c39151838acb1147c370b739d3e74859cec0696"
+}

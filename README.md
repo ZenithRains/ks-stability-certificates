@@ -57,6 +57,8 @@ As of 2026-10-15, the three selected certificates pass 33 continuous-domain ineq
 
 The [2026-10-15 coefficient search](docs/reviews/alpha-search-20261015.md) and [one-dimensional review](docs/reviews/one-dimensional-090-20261015.md) record the new exact witnesses and independent Fraction reconstruction of their complete covers.
 
+For the original comparison-rectangle and pointwise joint-entropy mechanism, [exact finite-function certificates](counterexamples/joint-entropy-ceilings/README.md) exclude endpoints $\alpha\ge79/100$ in all dimensions and $\alpha\ge81/100$ in dimensions at most four, across arbitrary convex density entropies and signal multipliers. The one-dimensional kernel square provides a stronger comparison mechanism.
+
 ## Quick reproduction
 
 Run in a Python virtual environment on macOS or Linux:

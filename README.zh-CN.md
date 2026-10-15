@@ -57,6 +57,8 @@ $$
 
 [2026-10-15 系数搜索](docs/reviews/alpha-search-20261015.md)与[一维审查](docs/reviews/one-dimensional-090-20261015.md)记录新的精确见证，以及采用独立 Fraction 实现对完整覆盖的重建。
 
+对于原比较矩形与点态联合熵机制，[精确有限函数证书](counterexamples/joint-entropy-ceilings/README.md)排除了任意维数下 $\alpha\ge79/100$、四维及以下 $\alpha\ge81/100$ 的端点，结论覆盖任意凸密度熵与信号乘子。一维核平方提供了更强的比较机制。
+
 ## 快速复现
 
 在 macOS 或 Linux 的 Python 虚拟环境中运行：
