@@ -1,0 +1,13 @@
+EXACT RATIONAL CERTIFICATE: initial maximum v/u increases
+alpha=99/100, lambda=10000, a=9/10, k^2=2/5
+v(0)=1, u(0)=9/10, f(0)=0: EXACT
+u=a*v+f, (1-d_xx)v=u: EXACT
+max_x v/u=10/9, by positivity and f>=0.
+Q0(0)=B(u^2)(0): 1.01720301854425
+Q1(0)=B(u*v+u_x*v_x)(0): 0.997839485278201
+Diffusion contribution to d_t log(v/u)(0): -1.06795321554856
+Reaction/chemotaxis contribution divided by lambda: 0.000966879389138924
+d_t log(v/u)(0): 8.60084067584068
+Verified with exact fractions: 8.6 < d_t log(v/u)(0) < 8.61.
+This is a counterexample to instantaneous ratio monotonicity,
+not a counterexample to eventual convergence of the PDE solution.

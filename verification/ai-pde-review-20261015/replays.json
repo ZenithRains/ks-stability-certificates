@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "reviewed_commit": "c6682bc437e8813558d99f66b755888eb36c5853",
+  "review_date": "2026-10-15",
+  "reviewer": {
+    "type": "AI assistant",
+    "new_language_model_subagents": 0,
+    "shared_tools": [
+      "Python",
+      "SymPy 1.14.0",
+      "mpmath 1.3.0",
+      "archived verification scripts",
+      "frozen checker"
+    ]
+  },
+  "scope": "Fresh arithmetic/provenance replay; analytic reasoning is in docs/reviews/pde-20261015.md. This receipt is not independent mathematical review.",
+  "records": [
+    {
+      "id": "00-baseline",
+      "milestone": "00-literature-small-growth",
+      "command": [
+        "python",
+        "verify.py"
+      ],
+      "source_script": "milestones/00-literature-small-growth/verify.py",
+      "source_sha256": "6c57ca9e1463e717795ecc3d1e93fb9bcbcdb6b9c823411186b47d4646bbfb0d",
+      "exit_code": 0,
+      "seconds": 0.269,
+      "log_path": "verification/ai-pde-review-20261015/00-baseline.log",
+      "log_sha256": "6c3c1198f807de23d855655670cd46411d824719aabe8844309a494f7e8e7b1a",
+      "scope": "exact multiplier and weighted scalar square algebra; conditional PDE bridge stated separately"
+    },
+    {
+      "id": "01-kl-obstructions",
+      "milestone": "01-kl-obstructions",
+      "command": [
+        "python",
+        "ks_entropy_obstruction_check.py"
+      ],
+      "source_script": "milestones/01-kl-obstructions/source/ks_entropy_obstruction_check.py",
+      "source_sha256": "6b623a8ea75567dbc9fad2a6ce08590a580ce2c23aa515d5b88bc8eb739785bf",
+      "exit_code": 0,
+      "seconds": 0.041,
+      "log_path": "verification/ai-pde-review-20261015/01-kl-obstructions.log",
+      "log_sha256": "7f744c6de5998c7fe9a81d7e6a62882ef1bb6ac8c050558046a65c5777fad2bc",
+      "scope": "interval enclosure"
+    },
+    {
+      "id": "02-signal-square",
+      "milestone": "02-signal-square",
+      "command": [
+        "python",
+        "ks_signal_square_check.py"
+      ],
+      "source_script": "milestones/02-signal-square/source/ks_signal_square_check.py",
+      "source_sha256": "61d5621f1f168d54ad844b24e621504ae247e5b713f94c7c0488567e8e9ead77",
+      "exit_code": 0,
+      "seconds": 0.462,
+      "log_path": "verification/ai-pde-review-20261015/02-signal-square.log",
+      "log_sha256": "295a805703336a0923daa982ba5c8fe0617b5f9c886c8da0f530af3b81b164ce",
+      "scope": "symbolic identities; numerical root diagnostics"
+    },
+    {
+      "id": "03-negative-pairing",
+      "milestone": "03-negative-pairing",
+      "command": [
+        "python",
+        "ks_ratio_counterexample_exact.py"
+      ],
+      "source_script": "milestones/03-negative-pairing/source/ks_ratio_counterexample_exact.py",
+      "source_sha256": "0a2130c2de5a4c05d2c8412324cfd39dcee37990cabb91fc29b7f5f0288f2466",
+      "exit_code": 0,
+      "seconds": 0.043,
+      "log_path": "verification/ai-pde-review-20261015/03-negative-pairing.log",
+      "log_sha256": "c9d92bc8e207d5da8ec412c6ae9e76ce20f22bca5faa0baf03487c89e28b384b",
+      "scope": "exact rational counterexample"
+    },
+    {
+      "id": "04-scalar-kl",
+      "milestone": "04-scalar-kl",
+      "command": [
+        "python",
+        "verify.py"
+      ],
+      "source_script": "milestones/04-scalar-kl/source/verify.py",
+      "source_sha256": "cd49743a41e8e1970898bc9e561c9de8a0713af68c0295bebde4c20f1f7e7cd0",
+      "exit_code": 0,
+      "seconds": 0.536,
+      "log_path": "verification/ai-pde-review-20261015/04-scalar-kl.log",
+      "log_sha256": "0d41c947b2008c8fd51abbdcb208e9ed39b7c6d4c89af1df450899da3b1c07fc",
+      "scope": "exact scalar bracket and identities; Fourier diagnostics"
+    },
+    {
+      "id": "05-four-thirds",
+      "milestone": "05-four-thirds",
+      "command": [
+        "python",
+        "certify_entropy.py"
+      ],
+      "source_script": "milestones/05-four-thirds/source/certify_entropy.py",
+      "source_sha256": "92f80ed193246fe4ca26be462ef8013d66765a7ef49e4f58a84de481aef7f234",
+      "exit_code": 0,
+      "seconds": 0.548,
+      "log_path": "verification/ai-pde-review-20261015/05-four-thirds.log",
+      "log_sha256": "d5f0f888735badcf2b5b8b36e0b5b73bd699c909d5524da09686628eee342272",
+      "scope": "exact Bernstein inequalities"
+    },
+    {
+      "id": "06-feedback",
+      "milestone": "06-feedback",
+      "command": [
+        "python",
+        "certify_stabilization.py"
+      ],
+      "source_script": "milestones/06-feedback/source/certify_stabilization.py",
+      "source_sha256": "f97d577fb923d3cbd7d3d35f637d2d0bd1b26ed15eca3f0fa95c3110f6299fd4",
+      "exit_code": 0,
+      "seconds": 0.58,
+      "log_path": "verification/ai-pde-review-20261015/06-feedback.log",
+      "log_sha256": "c98aa3c94392505627d62f10f4d45091b7affa7cd61567d16a42840c459487a5",
+      "scope": "exact Bernstein inequalities and comparison ladder"
+    },
+    {
+      "id": "06-feedback-ceiling",
+      "milestone": "06-feedback",
+      "command": [
+        "python",
+        "certify_ceiling.py"
+      ],
+      "source_script": "milestones/06-feedback/source/certify_ceiling.py",
+      "source_sha256": "ecd031ff653ce8b3906e5dbdc96d4ff2992cdac2d3ee4e6077183f966f265be2",
+      "exit_code": 0,
+      "seconds": 2.11,
+      "log_path": "verification/ai-pde-review-20261015/06-feedback-ceiling.log",
+      "log_sha256": "b4c5d0eedc9c43a6abaf50bcf9b7b9e5db78d6b3a281d54977fdc5efbd0f358e",
+      "scope": "exact method obstruction"
+    },
+    {
+      "id": "07-joint-078",
+      "milestone": "07-joint-078",
+      "command": [
+        "python",
+        "certify_joint.py"
+      ],
+      "source_script": "milestones/07-joint-078/source/certify_joint.py",
+      "source_sha256": "9d55d293bbcfcc52623021a23ccfc339f4c8feb45a766ed6854e676afba725a3",
+      "exit_code": 0,
+      "seconds": 1.56,
+      "log_path": "verification/ai-pde-review-20261015/07-joint-078.log",
+      "log_sha256": "9d17e6ea134906ae78f2a7eac4e8e9432dd2e9939bf79753c4bec142106d701f",
+      "scope": "exact continuous-domain Bernstein inequalities"
+    },
+    {
+      "id": "08-fourier",
+      "milestone": "08-fourier",
+      "command": [
+        "python",
+        "key_results.py"
+      ],
+      "source_script": "milestones/08-fourier/source/key_results.py",
+      "source_sha256": "01042debf4a23668dbbf9d0d9f66194064a2ddc6656273df4f3a21c22169c999",
+      "exit_code": 0,
+      "seconds": 0.025,
+      "log_path": "verification/ai-pde-review-20261015/08-fourier.log",
+      "log_sha256": "430adf052848999634bb3ed1b3b2630b660336f42d68f5270a165f8cf07b0547",
+      "scope": "exact rational Fourier identities"
+    },
+    {
+      "id": "09-trace-080",
+      "milestone": "09-trace-080",
+      "command": [
+        "python",
+        "certify_joint.py"
+      ],
+      "source_script": "milestones/09-trace-080/source/certify_joint.py",
+      "source_sha256": "931e9bb6c6d97b8f139de3c05accf5f314358e9e49ad870abf6fbaa81540d5c8",
+      "exit_code": 0,
+      "seconds": 1.217,
+      "log_path": "verification/ai-pde-review-20261015/09-trace-080.log",
+      "log_sha256": "0747f541a262eb74c288118bda3f05b103654a4884c664ba57a9f5ffd3f763f1",
+      "scope": "exact continuous-domain Bernstein inequalities"
+    },
+    {
+      "id": "10-nonlocal-counterexample",
+      "milestone": "10-refinement",
+      "command": [
+        "python",
+        "verify_shape_moments.py"
+      ],
+      "source_script": "milestones/10-refinement/source/verify_shape_moments.py",
+      "source_sha256": "a93304d07b3e71bbd2b13863a4c102b9d4bdfd4ffe4088c00bbf8d690ecef695",
+      "exit_code": 0,
+      "seconds": 0.335,
+      "log_path": "verification/ai-pde-review-20261015/10-nonlocal-counterexample.log",
+      "log_sha256": "6ab82cef6bb73ce3c3444e0fe33481c15fe2fda2e31cb0f74630ef318e118c6a",
+      "scope": "exact rational moments"
+    },
+    {
+      "id": "10-refinement",
+      "milestone": "10-refinement",
+      "command": [
+        "python",
+        "verify_all.py"
+      ],
+      "source_script": "milestones/10-refinement/source/verify_all.py",
+      "source_sha256": "9b0345fd2bfe317256a9253f388747d320a3a1c41c3a8333b271d0ebef1831f4",
+      "exit_code": 0,
+      "seconds": 5.56,
+      "log_path": "verification/ai-pde-review-20261015/10-refinement.log",
+      "log_sha256": "08dffc4024adde977e20edce5a333bb746a91763d3811b4f9dc7499ee723212d",
+      "scope": "exact continuous-domain Bernstein inequalities"
+    },
+    {
+      "id": "11-frequency-step2",
+      "milestone": "11-frequency-step2",
+      "command": [
+        "python",
+        "verify_cone.py"
+      ],
+      "source_script": "milestones/11-frequency-step2/source/verify_cone.py",
+      "source_sha256": "80633f0e1f699efea0f8a0abd8056d55e003b4f4fcdff6e44c87354969899aed",
+      "exit_code": 0,
+      "seconds": 0.049,
+      "log_path": "verification/ai-pde-review-20261015/11-frequency-step2.log",
+      "log_sha256": "9260b3e18d255865236b3c12853f0f61d7aa69f452e78d90d9fdf94aaf26df02",
+      "scope": "exact dyadic cone counterexample"
+    },
+    {
+      "id": "12-finite-time-entry",
+      "milestone": "12-finite-time-entry",
+      "command": [
+        "python",
+        "check_identities.py"
+      ],
+      "source_script": "milestones/12-finite-time-entry/source/check_identities.py",
+      "source_sha256": "82cce1478ad127725cd514cd5bdc55850a072755e635ce06a5b5b80f18835bd9",
+      "exit_code": 0,
+      "seconds": 0.832,
+      "log_path": "verification/ai-pde-review-20261015/12-finite-time-entry.log",
+      "log_sha256": "8c8b565139fc38fb6e94467fe3e2dba4bbdd268a13fff702c69fe5c29ce95275",
+      "scope": "symbolic identities and numerical diagnostics"
+    },
+    {
+      "id": "13-oscillatory",
+      "milestone": "13-oscillatory",
+      "command": [
+        "python",
+        "verify.py"
+      ],
+      "source_script": "milestones/13-oscillatory/source/verify.py",
+      "source_sha256": "f4f8a8f2ab5ed19c9c72bfcf5d9fc28083e78125f5ec220ea1c65e60d9de6eb1",
+      "exit_code": 0,
+      "seconds": 1.329,
+      "log_path": "verification/ai-pde-review-20261015/13-oscillatory.log",
+      "log_sha256": "228d22da46c051ef24159ececb63b0c80a1336e8906693c1808c765898f77a24",
+      "scope": "exact Fourier moment checks; numerical Bessel diagnostics"
+    },
+    {
+      "id": "exact-checker",
+      "command": [
+        "python",
+        "-m",
+        "checker",
+        "--output",
+        "verification/ai-pde-review-20261015/fresh-arithmetic.json"
+      ],
+      "exit_code": 0,
+      "seconds": 6.472,
+      "log_path": "verification/ai-pde-review-20261015/exact-checker.log",
+      "log_sha256": "594a8077a0796e8614d4741ba548a2b7628a08c20fc138b221d1e8bc3bc10881"
+    },
+    {
+      "id": "test-suite",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 9.803,
+      "log_path": "verification/ai-pde-review-20261015/test-suite.log",
+      "log_sha256": "82d0a4f99bd5f77e6908afdddcd1fd71ec79fb728f4c17f0f3bf2a09d1a4a46f"
+    },
+    {
+      "id": "metadata",
+      "command": [
+        "python",
+        "tools/project_status.py",
+        "--check",
+        "--fresh-report",
+        "verification/ai-pde-review-20261015/fresh-arithmetic.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.041,
+      "log_path": "verification/ai-pde-review-20261015/metadata.log",
+      "log_sha256": "deba457fddf0a1d10921e6ef5610a703567d9efb0547352f9bdda08ee9da171d"
+    },
+    {
+      "id": "import",
+      "command": [
+        "python",
+        "tools/check_import.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.035,
+      "log_path": "verification/ai-pde-review-20261015/import.log",
+      "log_sha256": "85abef2c80b50c103c9f921369f36332241db09c07af1049ba6882d1d4ccf438"
+    },
+    {
+      "id": "history",
+      "command": [
+        "python",
+        "tools/check_history.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.04,
+      "log_path": "verification/ai-pde-review-20261015/history.log",
+      "log_sha256": "44669ccea0594108cd7024b697fdeb65069bd74e342eb542aa598ec97bafea27"
+    }
+  ],
+  "all_pass": true,
+  "fresh_report_byte_identical_to": "verification/baseline-report.json",
+  "fresh_report_sha256": "adee321dd7da1682448d26bd505e6b7d7f7da5731ff2a1a4361e2d502704ede2"
+}

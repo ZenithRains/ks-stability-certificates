@@ -1,0 +1,13 @@
+PASS signal_HJ >= 1/100000000: degree=28, pieces=15, depth=7
+PASS signal_convexity >= 1/1000: degree=14, pieces=5, depth=3
+PASS signal_positive >= 1/10: degree=14, pieces=5, depth=4
+PASS signal_upper >= 1/100000000: degree=14, pieces=2, depth=1
+PASS signal_cap_increasing >= 1/10: degree=14, pieces=2, depth=1
+PASS entropy_dissipation >= 1/10000: degree=34, pieces=9, depth=5
+PASS entropy_convexity >= 1/10000: degree=16, pieces=4, depth=2
+PASS upper entropy branch; c= 455700829/1000000000
+PASS original floor > 371/1000
+PASS comparison 371/1000 -> 773/2000 margin= 2.016229164036667e-05
+PASS comparison 773/2000 -> 3887/10000 margin= 1.6034147904141286e-05
+PASS comparison 3887/10000 -> 389/1000 margin= 2.311981799105334e-05
+ALL EXACT CHECKS PASSED

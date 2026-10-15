@@ -51,6 +51,14 @@ This checker covers the two History 10 witnesses under [its contract](docs/contr
 Historical mechanisms retain their own scripts. A submitted passing report is
 never a substitute for a fresh checker run. PDE review remains separate.
 
+[2026-10-15 AI PDE review of PR #1–#15](docs/reviews/pde-20261015.md)
+rederives the analytic bridge and audits the restricted-data results and
+counterexamples. No blocking gap was found in their stated scopes. The review
+also clarifies E001: the full joint criterion already supplies the quadratic
+entropy lower bound. Fresh historical replays, the 22-test suite, and 13 additional
+symbolic identities passed. This is a disclosed AI review; independent
+mathematical review remains pending in the result registry.
+
 [Attribution](ATTRIBUTION.md) · [Notice](NOTICE.md) · [Agent rules](AGENTS.md)
 
 ## Pull request chain

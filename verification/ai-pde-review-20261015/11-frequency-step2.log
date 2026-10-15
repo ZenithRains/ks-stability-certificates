@@ -1,0 +1,21 @@
+{
+  "N": 80,
+  "fourier_degree": 161,
+  "alpha": "9/10",
+  "a": "47/50",
+  "dyadic_bits": 80,
+  "S_interval_rational": [
+    "-15764719/20000000000",
+    "-788235949/1000000000000"
+  ],
+  "S_interval_decimal": [
+    -0.00078823595,
+    -0.000788235949
+  ],
+  "internal_enclosure_radius_upper_bound": 1.549952217933864e-20,
+  "V_at_contact_approx": 0.8729225951136621,
+  "cone_derivative_divided_by_lambda_approx": -0.0007409417924567264,
+  "ratio_derivative_divided_by_lambda_approx": -0.0008488058352530665,
+  "diffusion_contact_contribution_exact": 0,
+  "description": "S = K[beta*U^2+alpha*(U*V+U_x*V_x)](0) - (beta*a+alpha)*V(0)^2. Certified S<0. Thus (U-aV)_t(0)=lambda*a*S<0 for any lambda>0."
+}
