@@ -1,0 +1,17 @@
+d=1, N=512, above=False: elliptic identity error=1.897e-19; sampled joint minimum=0.0306203
+ lambda=1: weighted entropy relative error=1.908e-17; derivative=-0.012209795
+ lambda=37: weighted entropy relative error=5.551e-17; derivative=-0.25671016
+ lambda=10000: weighted entropy relative error=0.000e+00; derivative=-67.922187
+d=1, N=512, above=True: elliptic identity error=2.602e-18; sampled joint minimum=0.0397266
+ lambda=1: weighted entropy relative error=6.939e-18; derivative=-0.037276602
+ lambda=37: weighted entropy relative error=0.000e+00; derivative=-0.47852589
+ lambda=10000: weighted entropy relative error=0.000e+00; derivative=-122.59427
+d=2, N=256, above=False: elliptic identity error=0.000e+00; sampled joint minimum=0.0244024
+ lambda=1: weighted entropy relative error=2.429e-17; derivative=-0.01264511
+ lambda=37: weighted entropy relative error=5.551e-17; derivative=-0.25827804
+ lambda=10000: weighted entropy relative error=2.083e-16; derivative=-68.237191
+d=2, N=256, above=True: elliptic identity error=5.204e-18; sampled joint minimum=0.0360242
+ lambda=1: weighted entropy relative error=6.939e-18; derivative=-0.039334659
+ lambda=37: weighted entropy relative error=0.000e+00; derivative=-0.48926936
+ lambda=10000: weighted entropy relative error=1.137e-16; derivative=-125.0087
+ALL INDEPENDENT IDENTITY CHECKS PASSED
