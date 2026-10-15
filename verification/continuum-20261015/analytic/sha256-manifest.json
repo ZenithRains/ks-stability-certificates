@@ -1,0 +1,13 @@
+{
+  "schema": "continuum-global-obstacles-sha256-manifest-v1",
+  "algorithm": "SHA256",
+  "scope": "Proof, portable verifier, fixed comparison inputs, exact receipt, and optional numerical diagnostic receipt. Independent review binds this manifest hash.",
+  "files_sha256": {
+    "theory/continuum-global-obstacles.md": "90ff36c40f8c43f6a551929ea328e661302785faec6f2d5d0564b625f5161d36",
+    "verification/continuum-20261015/analytic/README.md": "38463324ff74c813e061c4baafeef54c3c5dbadd5d14c0d32e14e6b524ad813b",
+    "verification/continuum-20261015/analytic/verify_global_obstacles.py": "b52835a71bd492f38246a3ad06f7d0c2499ba10dc83071ad5023b216651e1fcc",
+    "verification/continuum-20261015/analytic/boxes.json": "6a8d73b220c535793da7e3025e640d44aa3bd840a3289975e141c7cb01b2fc0c",
+    "verification/continuum-20261015/analytic/exact-receipt.json": "6647884318833d4fc9c76b89c8a1cfc9126f43fee8926c3eda724d6e4048a600",
+    "verification/continuum-20261015/analytic/diagnostic-receipt.json": "d37650c9172435a7321df6dd64bd79b98a6e06fca98b33470e874b6473ad5ba6"
+  }
+}

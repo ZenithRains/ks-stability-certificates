@@ -90,3 +90,5 @@ provides the project introduction and contribution entry points.
 ## Continuous entropy limit research
 
 [PR #40](https://github.com/ZenithRains/ks-stability-certificates/pull/40) formulates globally normalized continuous entropy optimization, proves compact completed-BV existence and strong value duality, and gives a two-sided convergent hierarchy under explicit regularity caps. It introduces exact continuous-kernel and Bernstein-mesh research replay with rejection controls and separate AI review. The established coefficient acceptance programs retain their contracts.
+
+[PR #41](https://github.com/ZenithRains/ks-stability-certificates/pull/41) proves global negative-power and adjoint entropy obstacles, eliminates the multiplier by ordered envelopes, and derives contact ODEs with genuine local Puiseux branches. Whole affine-tail conditions provide endpoint data for global shooting. Symbolic and exact rational checks accompany separately hash-bound AI analytic reviews.

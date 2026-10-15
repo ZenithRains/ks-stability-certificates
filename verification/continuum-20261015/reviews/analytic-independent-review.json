@@ -1,0 +1,44 @@
+{
+  "reviewer": "Codex AI subagent; shared sources/tools, separately rederived integrating factor, moments, envelopes and normalization inequalities",
+  "status": "global analytic obstacles and exact rational bound review passed",
+  "external_PDE_review": "pending",
+  "manifest_path": "verification/continuum-20261015/analytic/sha256-manifest.json",
+  "manifest_SHA256": "3724c1e64880e1f74621135d493870d0f7b3fdc06164d80a3e3a6f4e4f9e3455",
+  "publication_artifacts_SHA256": {
+    "theory/continuum-global-obstacles.md": "90ff36c40f8c43f6a551929ea328e661302785faec6f2d5d0564b625f5161d36",
+    "verification/continuum-20261015/analytic/README.md": "38463324ff74c813e061c4baafeef54c3c5dbadd5d14c0d32e14e6b524ad813b",
+    "verification/continuum-20261015/analytic/verify_global_obstacles.py": "b52835a71bd492f38246a3ad06f7d0c2499ba10dc83071ad5023b216651e1fcc",
+    "verification/continuum-20261015/analytic/boxes.json": "6a8d73b220c535793da7e3025e640d44aa3bd840a3289975e141c7cb01b2fc0c",
+    "verification/continuum-20261015/analytic/exact-receipt.json": "6647884318833d4fc9c76b89c8a1cfc9126f43fee8926c3eda724d6e4048a600",
+    "verification/continuum-20261015/analytic/diagnostic-receipt.json": "d37650c9172435a7321df6dd64bd79b98a6e06fca98b33470e874b6473ad5ba6"
+  },
+  "independently_derived_claims": [
+    "Adjoint positive weight, partial fractions and integrable characteristic endpoint",
+    "Both entropy-free weighted moments and exact c*alpha coefficient",
+    "Cumulative lower-signal modified derivative mass requirement",
+    "Global G envelope/monotonicity necessary inequalities",
+    "Axis negative-power entropy obstacle and left derivative bound",
+    "Characteristic-line and one-sided quadratic trace restrictions",
+    "Normalized scalar margin upper bound for the fixed rectangle"
+  ],
+  "exact_source_review": {
+    "polynomial_coefficient_checks": 11,
+    "rational_power_enclosures_independently_compared": 5,
+    "rational_denominator_upper_bounds_independently_compared": 5,
+    "standard_library_only_replay_matches_archive_bytes": true,
+    "manifest_all_six_files_match": true,
+    "relative_paths_portable_from_unrelated_cwd": true
+  },
+  "numerical_diagnostics": {
+    "role": "Optional SciPy moment diagnostics, separate from exact acceptance",
+    "independently_rerun": false,
+    "archived_bytes_bound_by_manifest": true
+  },
+  "scope_guards": [
+    "The adjoint estimate controls cumulative m mass; no pointwise m bound follows without a trace or derivative assumption.",
+    "Characteristic endpoint t must lie in the density interval.",
+    "All scalar upper bounds are for globally normalized margin on the stated fixed rectangles.",
+    "Positive margin upper bounds do not exclude feasibility at the corresponding alpha.",
+    "No global method endpoint or PDE instability follows from these necessary conditions."
+  ]
+}
