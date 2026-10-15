@@ -1,0 +1,27 @@
+test_bernstein_detects_a_negative_interval_between_coarse_samples (test_checker.CheckerTests.test_bernstein_detects_a_negative_interval_between_coarse_samples) ... ok
+test_both_historical_certificates_are_rebuilt (test_checker.CheckerTests.test_both_historical_certificates_are_rebuilt) ... ok
+test_decimal_strings_floats_booleans_and_unknown_fields_are_rejected (test_checker.CheckerTests.test_decimal_strings_floats_booleans_and_unknown_fields_are_rejected) ... ok
+test_generated_cover_includes_boundary_zeros (test_checker.CheckerTests.test_generated_cover_includes_boundary_zeros) ... ok
+test_new_exact_scaled_candidate_is_supported (test_checker.CheckerTests.test_new_exact_scaled_candidate_is_supported) ... ok
+test_nonpositive_margins_are_rejected (test_checker.CheckerTests.test_nonpositive_margins_are_rejected) ... ok
+test_optimized_python_still_rejects_an_invalid_normalization (test_checker.CheckerTests.test_optimized_python_still_rejects_an_invalid_normalization) ... ok
+test_overstated_alpha_fails_comparison (test_checker.CheckerTests.test_overstated_alpha_fails_comparison) ... ok
+test_raw_json_rejects_duplicate_keys_floats_and_nonfinite_numbers (test_checker.CheckerTests.test_raw_json_rejects_duplicate_keys_floats_and_nonfinite_numbers) ... ok
+test_scope_and_parameter_domains_are_explicit (test_checker.CheckerTests.test_scope_and_parameter_domains_are_explicit) ... ok
+test_wrong_normalization_is_rejected (test_checker.CheckerTests.test_wrong_normalization_is_rejected) ... ok
+test_existing_review_status_or_record_removal_requires_review (test_project_policy.ProjectPolicyTests.test_existing_review_status_or_record_removal_requires_review) ... ok
+test_existing_witness_and_errata_remain_protected (test_project_policy.ProjectPolicyTests.test_existing_witness_and_errata_remain_protected) ... ok
+test_fake_witness_path_cannot_borrow_a_forged_receipt (test_project_policy.ProjectPolicyTests.test_fake_witness_path_cannot_borrow_a_forged_receipt) ... ok
+test_forged_retained_receipt_disagrees_with_real_fresh_result (test_project_policy.ProjectPolicyTests.test_forged_retained_receipt_disagrees_with_real_fresh_result) ... ok
+test_fresh_item_status_and_contract_hash_are_checked (test_project_policy.ProjectPolicyTests.test_fresh_item_status_and_contract_hash_are_checked) ... ok
+test_history_can_append_but_cannot_self_promote_pde_review (test_project_policy.ProjectPolicyTests.test_history_can_append_but_cannot_self_promote_pde_review) ... ok
+test_invalid_record_id_is_rejected (test_project_policy.ProjectPolicyTests.test_invalid_record_id_is_rejected) ... ok
+test_new_record_must_be_pending_but_selected_result_can_change (test_project_policy.ProjectPolicyTests.test_new_record_must_be_pending_but_selected_result_can_change) ... ok
+test_rewriting_a_milestone_and_its_manifest_is_rejected (test_project_policy.ProjectPolicyTests.test_rewriting_a_milestone_and_its_manifest_is_rejected) ... ok
+test_rewriting_import_and_its_manifest_does_not_rewrite_history (test_project_policy.ProjectPolicyTests.test_rewriting_import_and_its_manifest_does_not_rewrite_history) ... ok
+test_unchanged_baseline_matches_fresh_report (test_project_policy.ProjectPolicyTests.test_unchanged_baseline_matches_fresh_report) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 9.404s
+
+OK

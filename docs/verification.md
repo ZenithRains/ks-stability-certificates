@@ -47,3 +47,10 @@ source proof and errata. Read [the review rubric](review-rubric.md).
 
 Independent implementation, mutation tests, AI critique, and human mathematical
 review are distinct forms of evidence. Report each accurately.
+
+The [2026-10-15 AI PDE audit](reviews/pde-20261015.md) records a fresh derivation
+for PR #1–#15, including localization and the restricted-data arguments. Its
+[replay receipts](../verification/ai-pde-review-20261015/replays.json) and
+[additional differential-identity checks](../verification/ai-pde-review-20261015/differential-identities.json)
+are supporting evidence. It does not promote the independent-review state or
+alter the frozen checker and contract.

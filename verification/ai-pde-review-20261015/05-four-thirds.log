@@ -1,0 +1,11 @@
+PASS F >= 1/2000: exact Bernstein certificate; degree=22, leaves=7, maximum_depth=4
+PASS h_double_prime >= 1/1000: exact Bernstein certificate; degree=10, leaves=4, maximum_depth=2
+PASS complete uniform witness for F: 16 pieces.
+PASS complete uniform witness for C: 4 pieces.
+PASS positive-density branch u>=1: 4c - gamma(c+1)^2 = 13412036193878369/39062500000000000
+c=h_double_prime(1)= 3244391/6250000
+At alpha=3/4: kappa=(4+sqrt(7))/8 and L=4-24/(4+sqrt(7)).
+PASS L(3/4)>31/80 by exact integer comparison: 7*289^2 - 764^2 = 951
+PASS exact entropy algebra, equilibrium normalization, and C^2 matching.
+THEOREM CERTIFICATE: gamma=751/1000 > 3/4, floor=31/80.
+The analytic weighted PDE argument is separate from this finite polynomial check.

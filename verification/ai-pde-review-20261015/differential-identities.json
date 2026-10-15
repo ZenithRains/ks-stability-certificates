@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "scope": "Additional symbolic differential identities only",
+  "checker_imported": false,
+  "shared_dependency": "SymPy 1.14.0",
+  "script_sha256": "e64aa62f5432d8ef726e5189928e053acfc8a588d4d0fa93628d95f50651dbaa",
+  "checks": [
+    "1D general weighted-entropy local balance",
+    "1D elliptic multiplier local balance",
+    "1D signal equation after applying I-Delta",
+    "1D elliptic product identity",
+    "2D general weighted-entropy local balance",
+    "2D elliptic multiplier local balance",
+    "2D signal equation after applying I-Delta",
+    "2D elliptic product identity",
+    "negative-power reaction/cross-pairing identity",
+    "inverse-power conservative PDE transformation",
+    "weighted resolvent square-root factorization",
+    "smaller-alpha entropy decomposition",
+    "second-harmonic phase identity without remainders"
+  ],
+  "count": 13,
+  "pde_reviewed_by_this_script": false
+}
