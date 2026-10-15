@@ -34,7 +34,7 @@ $$
 
 | 维数 | $\alpha$ 端点 | 证明机制 |
 | --- | --- | --- |
-| 一维 | 91/100 = 0.91 | [正势能](theory/positive-potential-091.md) |
+| 一维 | 73/80 = 0.9125 | [密度下界反馈与分段凸熵](theory/piecewise-floor-09125.md) |
 | 二至三维 | 21/25 = 0.84 | [径向 Bessel 校准](theory/radial-calibration-20261015.md) |
 | 四至五维 | 33/40 = 0.825 | [奇数维 Bessel 校准](theory/odd-calibrations-20261015.md) |
 | 六至七维 | 81/100 = 0.81 | [奇数维 Bessel 校准](theory/odd-calibrations-20261015.md) |
@@ -51,6 +51,10 @@ $$
 <!-- RESULTS:END -->
 
 它们分别对应 $\mu\ge2000\chi/1563$ 和 $\mu\ge500\chi/403$。短周期、缓变、小信号入域及调制振荡初值在其附加条件下覆盖 $0<\alpha<1$，具体范围见历史 11–13。
+
+### 一维密度下界与分段凸熵轨道
+
+[密度下界改进](theory/piecewise-floor-09125.md)达到 $\alpha\le73/80$，即 $\mu\ge80\chi/73$。正半直线测试利用已建立的密度下界加强信号平方估计，七层严格反馈给出更紧的最终比较矩形。$C^{1,1}$ 分段凸熵与连续信号乘子在每个区间乘积上闭合正势能耗散。[分段合同](docs/contract-piecewise-1d.md)固定精确公式。全部 303 项条件由 846 个 Bernstein 叶矩形完整覆盖；独立 Fraction 程序重建下界反馈链、熵原函数与全部覆盖。
 
 ### 一维正势能轨道
 
@@ -81,7 +85,7 @@ $$
 
 [奇数维扩展](theory/odd-calibrations-20261015.md)使用五、七、九维的精确多项式 Bessel 测度。三组记录通过 33 项连续域条件和 514 个完整覆盖矩形。独立 Fraction 实现重建全部核矩、比较余量与覆盖；[奇数维合同](docs/contract-odd.md)固定接受规则。
 
-全部保留证书分别由各自已建立的合同重放。奇数维验证器新增八项通过的接受与拒绝控制；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md)完成 PR #1–#15 的解析重推、范围核对与 13 项符号恒等式检查。审查进度：AI 解析复核已完成；外部独立数学审查待审。
+全部保留证书分别由各自已建立的合同重放。全部 64 项测试通过，其中包括八项奇数维及十项分段验证器的接受与拒绝控制；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md)完成 PR #1–#15 的解析重推、范围核对与 13 项符号恒等式检查。审查进度：AI 解析复核已完成；外部独立数学审查待审。
 
 `algebra-certified` 表示通过对应合同中的有限算术条件。PDE 推导、解的正则性、局部化和大时间极限的审查另有记录，见 [验证范围](docs/verification.md) 与 [审查标准](docs/review-rubric.md)。
 
@@ -105,13 +109,14 @@ python -m checker_1d --output verification/fresh-1d-report.json
 python -m checker_radial --output verification/fresh-radial-report.json
 python -m checker_odd --output verification/fresh-odd-report.json
 python -m checker_potential_1d --output verification/fresh-potential-report.json
+python -m checker_piecewise_1d --output verification/fresh-piecewise-1d-report.json
 python -m unittest discover -s tests -v
 python tools/project_status.py --check --fresh-report verification/fresh-report.json
 python tools/check_import.py
 python tools/check_history.py
 ```
 
-默认 checker 重建原两条维数轨道保留的全部四个证书；独立的 `checker_1d` 重建保留的一维核平方见证，`checker_radial` 重建保留的径向见证，`checker_odd` 重建三组奇数维见证，`checker_potential_1d` 重建正势能见证。各验证器均输出 `ALGEBRA CERTIFIED` 及检查范围。依赖版本固定在 [requirements.txt](requirements.txt)。[历史核验记录](verification/history/summary.json) 列出较早各阶段自己的程序；最终 checker 覆盖历史 10 的联合熵证书。搜索过程与接受条件的接口见 [search/README.md](search/README.md)。
+默认 checker 重建原两条维数轨道保留的全部四个证书；独立的 `checker_1d` 重建保留的一维核平方见证，`checker_radial` 重建保留的径向见证，`checker_odd` 重建三组奇数维见证，`checker_potential_1d` 重建正势能见证，`checker_piecewise_1d` 重建密度下界与分段凸熵见证。各验证器均输出 `ALGEBRA CERTIFIED` 及检查范围。依赖版本固定在 [requirements.txt](requirements.txt)。[历史核验记录](verification/history/summary.json) 列出较早各阶段自己的程序；最终 checker 覆盖历史 10 的联合熵证书。搜索过程与接受条件的接口见 [search/README.md](search/README.md)。
 
 ## 如何阅读
 
@@ -161,6 +166,8 @@ PR #1–#15 已按顺序合入 `main`。每个阶段保留当时的结论与假�
 | [certificates/](certificates/) | 固定有理数见证与细分回执 |
 | [checker/](checker/) | 原两条维数轨道的精确算术接受程序 |
 | [checker_potential_1d/](checker_potential_1d/) | 一维正势能熵验证器 |
+| [checker_piecewise_1d/](checker_piecewise_1d/) | 正密度下界与分段凸熵验证器 |
+| [certificates-piecewise-1d/](certificates-piecewise-1d/) | 一维 0.9125 固定见证与完整覆盖 |
 | [certificates-potential-1d/](certificates-potential-1d/) | 固定正势能见证与精确覆盖 |
 | [checker_radial/](checker_radial/) | 径向 Bessel 校准与联合熵验证器 |
 | [checker_odd/](checker_odd/) | 奇数维精确核校准验证器 |
