@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "exact full-PDE initial derivatives and a polynomial variance identity; analytic lifespan proof separately reviewed",
+  "checks": [
+    {
+      "mean": "1",
+      "lambda": "400",
+      "J_tau": "1088527/352800000",
+      "J_tautau": "-1760129668692593599/20910597120000000000",
+      "J_tautautau": "777706795537086860383569840169/12806921040592896000000000000000",
+      "pass": true
+    },
+    {
+      "mean": "1/100",
+      "lambda": "1000000",
+      "J_tau": "6290527/35280000000",
+      "J_tautau": "36332033826840184481/209105971200000000000000",
+      "J_tautautau": "1955152583097859437916602793620409/12806921040592896000000000000000000000",
+      "pass": true
+    }
+  ],
+  "base_terms": {
+    "L": "51/100",
+    "T": "1214089/2520000",
+    "A": "46121/105000",
+    "H": "7225/1176",
+    "D": "929611/50400000"
+  },
+  "sha256": {
+    "jensen_bad_state_lifetime.md": "a931243158424719ac887d0b8e93a671dcffdc54a51d5494681acc7fed54cb3d",
+    "verify_jensen_exact.py": "06db11825463a2f199c14dff742767856150b5c66ed50c60523f9ad2a487b180",
+    "derive_initial.py": "5d51dee33360765ab4307c7ceb191f9a2918174fb203508510a104b12fdb3736",
+    "initial_derivatives.json": "954478b05db4dca37d5dd4b3948e247bae9f3b3820e42e9a2b012efff1ffb602",
+    "initial_derivatives_small_mean.json": "433ca737a7380fa9e6c1cfd215739073d6a0a32df68401ca71f9210691263bea"
+  }
+}
