@@ -1,0 +1,31 @@
+{
+  "alpha": "183/200",
+  "consequence": "The archived zero upper bound applies to rectangles containing its support. Its support does not establish a zero upper bound on this new rectangle.",
+  "excluded_states": [
+    {
+      "index": 0,
+      "r": "5223537581/5000000000",
+      "s": "44092622677/85000000000"
+    },
+    {
+      "index": 179,
+      "r": "5223537581/5000000000",
+      "s": "185903287963/160000000000"
+    }
+  ],
+  "excluded_support_count": 2,
+  "historical_maximum_signal": "5223537581/5000000000",
+  "historical_minimum_density": "44092622677/85000000000",
+  "historical_positive_support_count": 180,
+  "new_descriptor_sha256": "2a3bc0a29c24f410b2e64463a513fed0a219992c4f951801ac363239227e1a78",
+  "new_floor_minus_old_support_minimum": "46189871/170000000000",
+  "new_rectangle": {
+    "M": "30888663247/5000000000",
+    "V": "10446822749/10000000000",
+    "a": "207603377/400000000"
+  },
+  "old_dual_sha256": "3ecab362bf6193bd37e7949e04ff1815bd884621072c31d98027b2a9c1ed91ee",
+  "old_support_signal_maximum_minus_new_ceiling": "252413/10000000000",
+  "scope_replay_sha256": "b5ddc40660cbc3e5dac84147b5babf2c0c2c33a661fc6ebf4a8dcb1ea12db873",
+  "status": "archived positive dual support is not contained in the new rectangle"
+}
