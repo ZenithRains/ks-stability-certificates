@@ -6,7 +6,25 @@
 
 **研究目标：对具有正空间下确界的有界一致连续初值，在全空间、任意维数和正增长率下，建立全局有界经典解在阻尼大于趋化强度 $\mu>\chi$ 时的一致指数稳定性。** 项目沿两条主线推进：一般初值的系数改进，以及针对受限初值、覆盖完整 $\mu>\chi$ 范围的入域与空间尺度判据。
 
-[一般初值证明](theory/alpha-search-20261015.md) · [一维新机制证明](theory/one-dimensional-090.md) · [逐 PR 数学复核](docs/reviews/pde-20261015.md) · [研究历史](docs/pr-chain.md) · [参与研究](CONTRIBUTING.md) · [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)
+[一般初值证明](theory/alpha-search-20261015.md) · [最新熵构造](theory/shifted-positive-continuum-091301.md) · [方法上界](theory/static-comparison-entropy-ceiling-0914.md) · [逐 PR 数学复核](docs/reviews/pde-20261015.md) · [研究历史](docs/pr-chain.md) · [参与研究](CONTRIBUTING.md) · [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)
+
+## 最新进展 — 2026 年 10 月 16 日
+
+记 $\alpha=\chi/\mu$。当前一维研究结果如下：
+
+| 研究轨道 | 当前结果 | 证明与验证 |
+| --- | --- | --- |
+| 既有接受规则下的 PDE 系数记录 | $\alpha\le0.9128$ | [证明](theory/piecewise-floor-09128.md) · [接受规则](docs/contract-piecewise-1d.md) |
+| 已认证比较矩形上的全局连续熵 | $\alpha=0.91301$，归一化裕量 $611/250000000=2.444\times10^{-6}$ | [构造](theory/shifted-positive-continuum-091301.md) · [精确重放](verification/continuum-20261016/shifted-positive-091301/README.md) |
+| 静态比较与完整凸熵方法 | 排除每个 $0.914\le\alpha<1$ | [上界定理](theory/static-comparison-entropy-ceiling-0914.md) · [精确重放](verification/continuum-20261016/static-ceiling-0914/README.md) |
+
+对于有限严格平移校准链与完整连续熵判据组成的方法，记可行系数的上确界为 $\alpha_*$。[参数开性定理](theory/positive-margin-parameter-openness.md)、正裕量构造与方法上界共同给出
+
+$$
+\boxed{0.91301<\alpha_*\le0.914.}
+$$
+
+最新三个研究增量分别是[参数开性 PR #57](https://github.com/ZenithRains/ks-stability-certificates/pull/57)、[0.914 上界 PR #58](https://github.com/ZenithRains/ks-stability-certificates/pull/58)和 [0.91301 构造 PR #59](https://github.com/ZenithRains/ks-stability-certificates/pull/59)，均具备独立 AI 数学审查与可复现的精确核验。下一步理论目标是确定精确临界值及其极限接触形状。
 
 ## 研究问题
 
@@ -30,7 +48,7 @@ $$
 
 以下一般初值记录适用于任意 $\lambda>0$。假设解是全局有界经典解，$u_0\in BUC(\mathbb R^d)$，且 $\inf u_0>0$。初始偏差使用一致范数描述。表中端点为 $\alpha=\chi/\mu$ 的上界，详细假设固定在 [数学合同](docs/contract.md) 中。
 
-当前最强的精确参数范围为：
+按既有 PDE 接受规则保留的系数记录为：
 
 | 维数 | $\alpha$ 端点 | 证明机制 |
 | --- | --- | --- |
@@ -58,27 +76,24 @@ $$
 
 ### 连续凸熵优化
 
-[连续优化框架](theory/continuum-entropy-optimization.md)研究固定比较矩形上的完整凸熵函数类。完成的 BV 放松存在最优解并具有强值对偶，有限原子上界收敛到该放松的最优值。在给定曲率与 Lipschitz 上界后，有限 LP 的上下界收敛到相应连续问题的最优值。[研究验证接口](docs/contract-continuum-research.md)给出精确曲率核重放方法和独立审查记录。[耦合预解算子的逼近定理](theory/continuum-regularization-gap.md)证明：对每个固定系数和比较矩形，正则类、绝对连续类与完成的 BV 类最优值相同；任意正余量都能在任意小损失内保留。比较矩形的联合优化和正则最优函数的取到性，分别构成进一步的极限问题。
+这条研究轨道在完整可行函数类中优化密度熵与信号乘子。比较链先给出密度的正下界、上界和信号上界，再由全局凸熵在整个比较矩形上建立正的联合耗散。[连续优化框架](theory/continuum-entropy-optimization.md)定义归一化问题；[研究验证接口](docs/contract-continuum-research.md)规定原始正证书与对偶上界的精确接受条件。
 
-[全局障碍](theory/continuum-global-obstacles.md)给出每个可行熵都满足的显式负幂下界，以及每条低信号纤维上的伴随约束。[高信号分类与增强包络](theory/continuum-upper-signal-envelope.md)确定正权单纤维组合的精确能力，利用轴障碍加强信号约束，并将标量极值归约为有限个可认证候选。[接触分析](theory/continuum-contact-equations.md)推导两条包络、单调选择条件、活跃分支 ODE、真实的局部 Puiseux 接触分支和精确线性尾条件。[接触脱离构造](theory/continuum-contact-detachment.md)在中央密度条带上给出覆盖整个信号区间的精确零余量块：先沿零曲率包络接触，再脱离为二次乘子；下侧乘子满足伴随必要界。向其余密度区间延伸这个构造，是下一步解析拼接任务。
+当前 $\alpha=0.91301$ 的构造使用 21 个密度区间和 15 个信号区间，各段曲率由十二次 Bernstein 多项式表示。从平衡点积分，将所有分段拼成一个 $C^{1,1}$ 全局凸熵和连续信号乘子。其势能系数严格为正，裕量 $611/250000000$ 通过全部 319 个图和 1,241 个完整覆盖叶块验证。七层严格的[平移密度下界校准](theory/shifted-floor-calibration.md)建立与之匹配的比较矩形。[独立审查](docs/reviews/shifted-positive-091301-20261016.md)重建完整联合多项式并核验全部覆盖。
 
-[连续函数优化的精确界](theory/continuum-margin-bounds.md)在已建立的 `alpha=0.9125` 矩形上给出 `0.0000595277 <= P_reg <= 0.000346185406203`。本轮选定的 `alpha=0.915` 矩形上，[180 状态精确零证书](theory/positive-potential-0915-obstruction.md)证明正则类、绝对连续类和完成的 BV 类最优值均为零。对包含其列明支撑点的矩形，该障碍延伸到更大的系数。完整有理数覆盖和独立曲率核扫描认证这些界。系数纪录推进到 `1141/1250`；对可用比较矩形的联合优化决定更广泛的方法极限。
+理论结果回答了四个结构问题：
 
-[平移正测试函数校准](theory/shifted-floor-calibration.md)通过精确有理区间证书给出更紧的最终比较矩形。在 `alpha=0.915` 时，密度下界提高到 `0.5190084425`，信号上界降到 `1.0446822749`。新的 [197 点精确对偶与全局闭包定理](theory/shifted-global-contact-obstruction.md)确定了新矩形的熵最优值：它恰为零。每个弱全局 C1 熵的势能系数都等于零，且密度熵在整个中央区间变平。一个两段二次熵在边界层中达到这个零值。等号条件把平移测试函数联系到一个候选自由边界：密度高于下界的区域与触及下界的尾部在此相接。
+| 研究主题 | 已建立的结论 |
+| --- | --- |
+| 有限分段的极限 | [有限分段完备性](theory/finite-piece-continuum-completeness.md)与[正则化定理](theory/continuum-regularization-gap.md)证明：有限分段、正则、绝对连续和完成的 BV 类具有相同的最优值。每个正裕量都能以任意小的损失作有限分段逼近。 |
+| 参数稳定性 | [参数开性](theory/positive-margin-parameter-openness.md)给出系数与矩形扰动的显式估计。有限严格平移校准链的可行系数形成区间 $(0,\alpha_*)$。 |
+| 全局接触拼接 | [0.914 闭包障碍](theory/static-comparison-entropy-ceiling-0914.md)证明：当 $0.914\le\alpha<1$ 时，这套机制生成的矩形上，每个弱全局可行的 $C^1$ 熵都具有零势能系数。 |
+| 端点处的两种情形 | 如果有限严格比较链在 $\alpha_*$ 仍然有效，其矩形上的连续熵最优值就等于零。[端点定理](theory/positive-margin-parameter-openness.md)明确区分这一情形与比较链本身的退化。 |
 
-[混合相关修正吸收定理](theory/elliptic-mixed-correlation-absorption.md)完整刻画一类普适非负的椭圆相关量。其两个符号条件同时保证这些修正都能吸收到已有信号乘子中，因此在固定矩形的完整函数类上保持相同的正裕量可行性范围。后续相关性研究将重点寻找额外的空间信息。
+$0.914$ 上界覆盖核平方初始化、任意仅依赖密度下界的普适静态信号反应估计、标量密度反馈，以及完整凸熵判据。显式的[两段容量试函数](theory/two-segment-capacity-obstruction-0914.md)阻止比较链跨过固定屏障；一份 269 点精确零对偶落在每个生成矩形内，排除正裕量。这给出了上述整套机制的上界。
 
-[有限分段完备性定理](theory/finite-piece-continuum-completeness.md)确定了分段表示的极限：允许任意有限分段时，其最优值与正则、绝对连续和完整 BV 函数类相同。每个连续函数类中的正裕量，都能用分段常数密度曲率与分段仿射修正信号导数逼近，裕量损失可以任意小。共同的对数切线与缓慢截断处理平衡点处消失的二次权重；有理矩形允许全有理数实现。
+[两条包络与局部接触方程](theory/continuum-contact-equations.md)、[全局障碍](theory/continuum-global-obstacles.md)、[增强信号包络](theory/continuum-upper-signal-envelope.md)及[接触脱离构造](theory/continuum-contact-detachment.md)描述了区间 $0.91301<\alpha_*\le0.914$ 内需要确定的几何结构。[混合相关修正吸收定理](theory/elliptic-mixed-correlation-absorption.md)刻画了已经包含在信号乘子中的修正。后续方向包括精确临界值、极限接触集，以及额外的时间演化或空间约束。
 
-[静态比较与熵方法上界](theory/static-comparison-entropy-ceiling.md)排除了这整套方法中的每个 `alpha >= 183/200 = 0.915`：先用核平方估计建立密度下界，再以仅依赖密度下界的静态信号反应估计、标量密度反馈和完整正势能熵类完成证明。一个显式两段密度函数让信号容量严格低于屏障值；归纳证明每个可生成矩形都包含精确零对偶的支撑。增长率至少为 9000 时，同一反例还阻断保留信号 Laplacian 的静态屏障。下一类方法可以利用解的时间演化信息，或额外的空间关联约束。
-
-[平移矩形上的正裕量连续熵证书](theory/shifted-positive-continuum-091295.md)在 `alpha=0.9129` 和 `0.91295` 建立了严格全域正裕量。`0.91295` 的质量归一化裕量为 `21113/10000000000`，通过 1,138 个完整 Bernstein 叶块验证。接着完成的[十二次多项式构造](theory/shifted-positive-continuum-0913.md)在指定的 `alpha=0.913` 平移矩形上取得精确裕量 `2047/2500000000`，通过 1,129 个完整覆盖叶块验证。结合静态比较方法上界，这条研究路径的系数上确界位于 `(0.91301, 0.914]`；上端点及其以上的系数全部被排除。已接受的 PDE 系数轨道在冻结规则下保持 `0.9128`。
-
-[参数开性定理](theory/positive-margin-parameter-openness.md)给出系数和比较矩形同时变化时的定量稳定估计。有限严格平移校准链的可行系数形成区间 `(0, alpha_*)`。在上端点，如果比较链仍保持严格，连续熵最优值就等于零。沿用已有矩形，在 `0.91300000001` 获得精确裕量 `1/1250000`，提供了这一延拓定理的具体实例。
-
-[细化后的静态比较方法上界](theory/static-comparison-entropy-ceiling-0914.md)降至 `457/500 = 0.914`。新的两段容量试函数阻止反馈链跨过相应屏障，一份 269 点精确零对偶落在每个生成矩形内。在这一系数及以上，每个弱全局可行的 C1 熵都具有零势能系数，因此正势能局部接触分支的全局拼接在整个范围内受到阻断。
-
-新的[严格全局构造](theory/shifted-positive-continuum-091301.md)达到 `alpha=0.91301`，精确归一化裕量为 `611/250000000 = 0.000002444`。21 个密度区间和 15 个信号区间上的十二次曲率多项式拼接成全局凸熵。独立精确重建验证了全部 319 个图和 1,241 个完整 Bernstein 叶块。结合参数开性与细化后的上界，有限严格平移校准链的临界系数满足 `0.91301 < alpha_* <= 0.914`。
+此前 [0.9129 与 0.91295](theory/shifted-positive-continuum-091295.md)、[0.913](theory/shifted-positive-continuum-0913.md) 的正裕量构造，以及 [0.915 障碍](theory/shifted-global-contact-obstruction.md)均保留完整复现材料。[PR 历史](docs/pr-chain.md)按顺序记录每一步改进。
 
 ### 一维正势能轨道
 
@@ -106,6 +121,8 @@ $$
 [径向合同](docs/contract-radial.md)固定新规则；[AI 审查](docs/reviews/radial-calibration-20261015.md)核验径向分解、中心边界与精确积分界。
 
 ### 验证进度
+
+最新研究增量 PR #57–#59 的全部 18 项仓库工作流通过；八个连续熵审查包核对了 129 条源文件哈希绑定。独立 AI 审查分别覆盖[参数开性](docs/reviews/positive-margin-parameter-openness-20261016.md)、[0.914 上界](docs/reviews/static-ceiling-0914-20261016.md)和 [0.91301 正裕量熵](docs/reviews/shifted-positive-091301-20261016.md)。
 
 [奇数维扩展](theory/odd-calibrations-20261015.md)使用五、七、九维的精确多项式 Bessel 测度。三组记录通过 33 项连续域条件和 514 个完整覆盖矩形。独立 Fraction 实现重建全部核矩、比较余量与覆盖；[奇数维合同](docs/contract-odd.md)固定接受规则。
 
@@ -142,11 +159,23 @@ python tools/check_history.py
 
 默认 checker 重建原两条维数轨道保留的全部四个证书；独立的 `checker_1d` 重建保留的一维核平方见证，`checker_radial` 重建保留的径向见证，`checker_odd` 重建三组奇数维见证，`checker_potential_1d` 重建正势能见证，`checker_piecewise_1d` 重建密度下界与分段凸熵见证。各验证器均输出 `ALGEBRA CERTIFIED` 及检查范围。依赖版本固定在 [requirements.txt](requirements.txt)。[历史核验记录](verification/history/summary.json) 列出较早各阶段自己的程序；最终 checker 覆盖历史 10 的联合熵证书。搜索过程与接受条件的接口见 [search/README.md](search/README.md)。
 
+安装依赖后，运行以下命令复现最新正裕量熵：
+
+```sh
+entropy_pkg=verification/continuum-20261016/shifted-positive-091301
+python verification/continuum-20261016/shifted-floor/replay_shifted_floor.py "$entropy_pkg/descriptor.json" --self-test --output /tmp/ks-floor-091301.json
+python verification/continuum-20261016/shifted-positive/replay_positive_entropy.py --candidate "$entropy_pkg/entropy.json" --output /tmp/ks-entropy-091301.json
+python verification/continuum-20261016/shifted-positive/verify_primal_independent.py "$entropy_pkg/entropy.json" /tmp/ks-entropy-091301.json --descriptor "$entropy_pkg/descriptor.json" --output /tmp/ks-independent-091301.json
+```
+
+[0.914 上界验证包](verification/continuum-20261016/static-ceiling-0914/README.md)提供两套对偶重放与两套容量积分的命令；[参数开性验证包](verification/continuum-20261016/parameter-openness/README.md)提供精确输运恒等式和延拓实例。
+
 ## 如何阅读
 
 | 读者目标 | 入口 |
 | --- | --- |
-| 理解当前最强结果及证明机制 | [一般初值证明补充](theory/alpha-search-20261015.md)、[一维证明](theory/one-dimensional-090.md)、[主证明 TeX](theory/refined_stabilization.tex)、[PDF](theory/refined_stabilization.pdf)、[解析复核](docs/reviews/pde-20261015.md) |
+| 阅读最新连续熵结果与方法边界 | [0.91301 构造](theory/shifted-positive-continuum-091301.md)、[0.914 上界](theory/static-comparison-entropy-ceiling-0914.md)、[参数开性](theory/positive-margin-parameter-openness.md) |
+| 理解 PDE 系数记录及证明机制 | [一般初值证明补充](theory/alpha-search-20261015.md)、[一维证明](theory/one-dimensional-090.md)、[主证明 TeX](theory/refined_stabilization.tex)、[PDF](theory/refined_stabilization.pdf)、[解析复核](docs/reviews/pde-20261015.md) |
 | 确认适用的参数、维数与初值 | [模型](docs/model.md)、[数学合同](docs/contract.md)、各历史阶段的声明 |
 | 从头追踪发现过程与失败机制 | 下方历史表、[完整 PR 顺序](docs/pr-chain.md) |
 | 检查一个固定候选是否通过 | [验证说明](docs/verification.md)、[证书目录](certificates/) |
@@ -164,7 +193,7 @@ python tools/check_history.py
 
 后续材料来自 2026-10-14–15 围绕熵方法、信号比较、Fourier 相互作用和有限时间入域的 AI 辅助研究。原始研究包包含 TeX、PDF、系数、反例、程序和审计说明。2026-10-15 将这些材料重构为逐步 PR；历史日期取自保留的原始材料或恢复的时间戳。Git 提交日期对应实际重构时间，两个并行研究分支的次序依据见 [历史来源说明](history/README.md)。
 
-PR #1–#15 已按顺序合入 `main`。每个阶段保留当时的结论与假设，较早的方法与结果可以继续独立阅读。
+PR #1–#15 构成初始重构；后续至 PR #59 的研究推进系数改进、连续优化、接触几何与方法上界，[完整 PR 顺序](docs/pr-chain.md)记录每一步增量。最新连续熵结果完成于 2026-10-16。每个阶段保留当时的结论与假设，较早的方法与结果可以继续独立阅读。
 
 | 阶段 | PR | 研究增量 |
 | --- | --- | --- |
@@ -190,7 +219,7 @@ PR #1–#15 已按顺序合入 `main`。每个阶段保留当时的结论与假�
 
 | 位置 | 内容 |
 | --- | --- |
-| [theory/](theory/) | 当前两条系数记录的证明与 PDF |
+| [theory/](theory/) | 解析证明、研究笔记与原始证明 PDF |
 | [certificates/](certificates/) | 固定有理数见证与细分回执 |
 | [checker/](checker/) | 原两条维数轨道的精确算术接受程序 |
 | [checker_potential_1d/](checker_potential_1d/) | 一维正势能熵验证器 |
@@ -206,6 +235,7 @@ PR #1–#15 已按顺序合入 `main`。每个阶段保留当时的结论与假�
 | [milestones/](milestones/) | 各研究阶段的声明、原始材料与校验哈希 |
 | [history/](history/) | 重构顺序与来源索引 |
 | [counterexamples/](counterexamples/) | 单独整理的非局部熵反例；其他反例保留在相应历史阶段 |
+| [verification/continuum-20261016/](verification/continuum-20261016/) | 连续熵见证、精确对偶、比较证书与独立审查 |
 | [verification/](verification/) | 核验回执、历史重放与审查证据 |
 | [docs/](docs/) | 模型、合同、审查、贡献与后续研究说明 |
 
