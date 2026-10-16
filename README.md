@@ -6,7 +6,25 @@ This project records AI-assisted research on asymptotic stability for the logist
 
 **Research goal: establish uniform exponential stabilization whenever $\mu>\chi$ for global bounded classical solutions on the whole space, in every dimension and for every positive growth rate, with bounded uniformly continuous initial density and positive spatial infimum.** The project advances two tracks: coefficient improvements for general data, and entry and spatial-scale criteria for restricted data that cover the full $\mu>\chi$ range.
 
-[General-data proofs](theory/alpha-search-20261015.md) · [One-dimensional proof](theory/one-dimensional-090.md) · [PR-by-PR mathematical audit](docs/reviews/pde-20261015.md) · [Research history](docs/pr-chain.md) · [Contribute](CONTRIBUTING.md) · [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)
+[General-data proofs](theory/alpha-search-20261015.md) · [Latest entropy construction](theory/shifted-positive-continuum-091301.md) · [Method ceiling](theory/static-comparison-entropy-ceiling-0914.md) · [PR-by-PR mathematical audit](docs/reviews/pde-20261015.md) · [Research history](docs/pr-chain.md) · [Contribute](CONTRIBUTING.md) · [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)
+
+## Latest progress — 16 October 2026
+
+Write $\alpha=\chi/\mu$. The current one-dimensional results are:
+
+| Research track | Current result | Proof and verification |
+| --- | --- | --- |
+| PDE coefficient record under the established acceptance contract | $\alpha\le0.9128$ | [Proof](theory/piecewise-floor-09128.md) · [Contract](docs/contract-piecewise-1d.md) |
+| Global continuous entropy on a certified comparison rectangle | $\alpha=0.91301$, normalized margin $611/250000000=2.444\times10^{-6}$ | [Construction](theory/shifted-positive-continuum-091301.md) · [Exact replay](verification/continuum-20261016/shifted-positive-091301/README.md) |
+| Static comparison and full convex-entropy method | Every $0.914\le\alpha<1$ is excluded | [Ceiling theorem](theory/static-comparison-entropy-ceiling-0914.md) · [Exact replay](verification/continuum-20261016/static-ceiling-0914/README.md) |
+
+For finite strict shifted-calibration chains followed by the full continuous-entropy criterion, let $\alpha_*$ denote the supremum of feasible coefficients. The [parameter-openness theorem](theory/positive-margin-parameter-openness.md), positive construction and ceiling give
+
+$$
+\boxed{0.91301<\alpha_*\le0.914.}
+$$
+
+The three latest increments are [parameter openness, PR #57](https://github.com/ZenithRains/ks-stability-certificates/pull/57), [the 0.914 ceiling, PR #58](https://github.com/ZenithRains/ks-stability-certificates/pull/58), and [the 0.91301 construction, PR #59](https://github.com/ZenithRains/ks-stability-certificates/pull/59). Each has an independent AI mathematical review and reproducible exact checks. The next theoretical target is the precise endpoint and its limiting contact geometry.
 
 ## Research problem
 
@@ -30,7 +48,7 @@ Each research increment forms an inspectable record: a new parameter range, proo
 
 The general-data records below apply to every $\lambda>0$. They assume a global bounded classical solution, $u_0\in BUC(\mathbb R^d)$ and $\inf u_0>0$. The initial deviation is measured in the uniform norm. Each endpoint is an upper bound for $\alpha=\chi/\mu$; detailed hypotheses are fixed in the [mathematical contract](docs/contract.md).
 
-The strongest certified ranges are:
+The PDE coefficient records under the established acceptance contracts are:
 
 | Dimension | Endpoint $\alpha$ | Proof mechanism |
 | --- | --- | --- |
@@ -58,27 +76,24 @@ The [density-floor refinement](theory/piecewise-floor-09128.md) reaches $\alpha\
 
 ### Continuous entropy optimization
 
-The [continuous optimization framework](theory/continuum-entropy-optimization.md) studies the complete convex-entropy function class on a fixed comparison rectangle. Its completed BV relaxation attains an optimum and has strong value duality; finite atomic upper bounds converge to that relaxed value. With explicit curvature and Lipschitz caps, finite LP lower and upper bounds converge to the regular optimum. The [research interface](docs/contract-continuum-research.md) specifies exact curvature-kernel replay and its separate review records. The [coupled resolvent density theorem](theory/continuum-regularization-gap.md) proves equality of the regular, absolutely continuous and completed BV optima for every fixed coefficient and comparison rectangle. It preserves each positive margin up to an arbitrarily small loss. Optimization over comparison rectangles and regular maximizing-function attainment remain distinct limit questions.
+This track optimizes the density entropy and signal multiplier over their full admissible function classes. A comparison chain first supplies lower and upper density bounds and an upper signal bound. A globally defined convex entropy then certifies positive joint dissipation throughout that rectangle. The [continuous optimization framework](theory/continuum-entropy-optimization.md) defines the normalized problem; the [research interface](docs/contract-continuum-research.md) specifies exact primal and dual acceptance.
 
-The [global obstacles](theory/continuum-global-obstacles.md) give an explicit negative-power lower bound for every feasible entropy and an adjoint constraint on each lower signal fiber. The [upper-signal classification and enhanced envelope](theory/continuum-upper-signal-envelope.md) determine the exact reach of positive single-fiber combinations, strengthen the signal constraint using the axis obstacle and reduce its scalar maximum to finitely many certified candidates. The [contact analysis](theory/continuum-contact-equations.md) derives both envelopes, monotone selection conditions, the active-branch ODE, genuine local Puiseux contact branches and exact linear-tail conditions. The [contact-detachment construction](theory/continuum-contact-detachment.md) supplies an exact zero-margin block across the full signal interval on a central density strip: follow the zero-curvature envelope, then detach into a quadratic multiplier. The lower multiplier satisfies the adjoint bound. The [global closure theorem](theory/shifted-global-contact-obstruction.md) settles the extension question on the shifted `alpha=0.915` rectangle: global feasibility forces the potential coefficient to vanish, so positive-potential local branches have no global continuation there.
+The current construction at $\alpha=0.91301$ uses 21 density intervals and 15 signal intervals, with degree-12 Bernstein curvature polynomials. Anchored integration joins every piece into one $C^{1,1}$ convex entropy and a continuous signal multiplier. Its positive potential coefficient and strict margin $611/250000000$ are verified on all 319 charts and 1,241 complete covering leaves. Seven strict [shifted-floor calibration](theory/shifted-floor-calibration.md) stages establish the matching comparison rectangle. The [independent review](docs/reviews/shifted-positive-091301-20261016.md) reconstructs the entire joint polynomial and checks the cover.
 
-The [exact continuous-function bounds](theory/continuum-margin-bounds.md) give `0.0000595277 <= P_reg <= 0.000346185406203` on the established `alpha=0.9125` rectangle. On the selected `alpha=0.915` rectangle, an [exact 180-state zero certificate](theory/positive-potential-0915-obstruction.md) proves that the regular, absolutely continuous and completed BV optima all equal zero. The obstruction extends to larger coefficients on every rectangle containing its listed support. Complete rational covers and independent kernel scans establish these bounds. The coefficient record is now `1141/1250`; optimization over admissible rectangles determines the broader method limit.
+The theory answers four structural questions:
 
-The [shifted positive-test calibration](theory/shifted-floor-calibration.md) gives sharper eventual comparison rectangles with exact rational interval certificates. At `alpha=0.915` it raises the density floor to `0.5190084425` and lowers the signal ceiling to `1.0446822749`. A new [197-state exact dual and global closure theorem](theory/shifted-global-contact-obstruction.md) determines its entropy optimum: it equals zero. Every weak global C1 entropy has zero potential coefficient and is flat across the central density interval. A two-piece quadratic entropy attains the zero value in a boundary layer. Equality conditions connect the shifted test to a candidate free boundary between density above its floor and a tail touching the floor.
+| Research topic | Established result |
+| --- | --- |
+| Finite-piece limit | [Finite-piece completeness](theory/finite-piece-continuum-completeness.md) and [regularization](theory/continuum-regularization-gap.md) identify the same supremal value for finite-piece, regular, absolutely continuous and completed BV classes. Every positive margin admits finite-piece approximation with arbitrarily small loss. |
+| Parameter stability | [Parameter openness](theory/positive-margin-parameter-openness.md) gives explicit coefficient and rectangle perturbation bounds. Finite strict shifted-calibration chains have the feasible interval $(0,\alpha_*)$. |
+| Global contact gluing | The [0.914 closure obstruction](theory/static-comparison-entropy-ceiling-0914.md) forces every weak globally feasible $C^1$ entropy on the mechanism's generated rectangles to have zero potential coefficient when $0.914\le\alpha<1$. |
+| Endpoint alternatives | If a finite strict comparison chain remains valid at $\alpha_*$, its rectangle has continuum entropy value zero. The [endpoint theorem](theory/positive-margin-parameter-openness.md) isolates this alternative from degeneration of the comparison chain. |
 
-The [mixed-correlation absorption theorem](theory/elliptic-mixed-correlation-absorption.md) characterizes a full family of universally nonnegative elliptic corrections. Its two sign conditions also allow every such correction to be absorbed into the existing signal multiplier. This preserves positive-margin feasibility for the full function class on a fixed rectangle and directs further correlation research toward additional spatial information.
+The $0.914$ ceiling covers raw kernel-square initialization, arbitrary universal static signal reaction bounds using only the density floor, scalar density feedback, and the full convex-entropy criterion. An explicit [two-segment capacity trial](theory/two-segment-capacity-obstruction-0914.md) prevents the comparison chain from crossing a fixed barrier pair. A 269-state exact zero dual lies in every resulting rectangle and excludes a positive margin. This establishes the upper bound for the complete specified mechanism.
 
-The [finite-piece completeness theorem](theory/finite-piece-continuum-completeness.md) identifies the exact representation limit: arbitrary finite partitions have the same optimal value as the regular, absolutely continuous and completed BV classes. Every positive continuum margin can be approximated with arbitrarily small loss using piecewise constant density curvature and piecewise affine corrected signal derivative. A common logarithmic tangent and a slow cutoff resolve the vanishing quadratic weight at equilibrium. Rational rectangles admit rational realizations.
+The [two envelopes and local contact equations](theory/continuum-contact-equations.md), [global obstacles](theory/continuum-global-obstacles.md), [enhanced signal envelope](theory/continuum-upper-signal-envelope.md), and [contact-detachment construction](theory/continuum-contact-detachment.md) describe the geometry to be resolved inside $0.91301<\alpha_*\le0.914$. The [mixed-correlation absorption theorem](theory/elliptic-mixed-correlation-absorption.md) identifies corrections already represented by the signal multiplier. Further directions include the exact endpoint, the limiting contact set, and additional trajectory or spatial constraints.
 
-The [static-comparison and entropy ceiling](theory/static-comparison-entropy-ceiling.md) excludes every `alpha >= 183/200 = 0.915` for the full pipeline initialized by the kernel-square floor and using floor-only static signal reaction bounds, scalar density feedback and the unrestricted positive-potential entropy class. An explicit two-segment density keeps the signal capacity strictly below the barrier value; induction makes every generated rectangle contain the exact zero-dual support. For growth rates at least 9000, the same trial also defeats a static barrier retaining the signal Laplacian. Further progress can use trajectory information or additional joint spatial constraints.
-
-The [shifted positive continuum certificates](theory/shifted-positive-continuum-091295.md) establish strict global margins at `alpha=0.9129` and `0.91295`. At `0.91295`, the mass-one margin is `21113/10000000000`, verified on 1,138 complete Bernstein leaves. The next [degree-twelve construction](theory/shifted-positive-continuum-0913.md) reaches `alpha=0.913` on the specified shifted rectangle, with exact margin `2047/2500000000` and 1,129 complete cover leaves. Together with the static-comparison ceiling, the supremal coefficient for this research pipeline lies in `(0.91301, 0.914]`; every coefficient at or above the upper endpoint is excluded. The accepted PDE coefficient track remains `0.9128` under its frozen contract.
-
-The [parameter-openness theorem](theory/positive-margin-parameter-openness.md) proves quantitative stability under simultaneous changes of alpha and the comparison rectangle. Finite strict shifted-calibration chains have a feasible coefficient interval `(0, alpha_*)`. At its upper boundary, a surviving strict comparison chain forces the continuum entropy value to zero. An exact continuation to `0.91300000001`, with margin `1/1250000`, illustrates the theorem using the existing rectangle.
-
-The [refined static-comparison ceiling](theory/static-comparison-entropy-ceiling-0914.md) lowers the upper bound to `457/500 = 0.914`. A new two-segment capacity trial prevents the feedback chain from crossing its barrier pair, and an exact 269-state zero dual lies inside every resulting rectangle. Every weak globally feasible C1 entropy at or above this coefficient has zero potential coefficient, which settles the positive-potential contact-gluing question throughout that range.
-
-The next [strict global construction](theory/shifted-positive-continuum-091301.md) reaches `alpha=0.91301` with exact normalized margin `611/250000000 = 0.000002444`. Degree-twelve curvature polynomials on 21 density intervals and 15 signal intervals join into a global convex entropy. Independent exact reconstruction verifies all 319 charts and 1,241 complete Bernstein leaves. Together with parameter openness and the refined ceiling, this gives `0.91301 < alpha_* <= 0.914` for finite strict shifted-calibration chains.
+The earlier positive constructions at [0.9129 and 0.91295](theory/shifted-positive-continuum-091295.md), [0.913](theory/shifted-positive-continuum-0913.md), and the [0.915 obstruction](theory/shifted-global-contact-obstruction.md) remain reproducible. The [PR history](docs/pr-chain.md) records each improvement in order.
 
 ### One-dimensional positive-potential track
 
@@ -108,6 +123,8 @@ The [radial contract](docs/contract-radial.md) fixes the new rules; the [AI revi
 The [odd-dimensional extension](theory/odd-calibrations-20261015.md) uses exact polynomial Bessel measures in dimensions five, seven and nine. Its three records pass 33 continuous-domain conditions over 514 exact covering rectangles. A separate Fraction implementation reconstructs every kernel moment, comparison margin and complete cover. The acceptance rules are fixed in the [odd-dimensional contract](docs/contract-odd.md).
 
 ### Verification progress
+
+The latest research increments, PRs #57–#59, passed all 18 repository workflows. Eight continuum review packages bind 129 source-file hashes. Their separate AI reviews cover [parameter openness](docs/reviews/positive-margin-parameter-openness-20261016.md), the [0.914 ceiling](docs/reviews/static-ceiling-0914-20261016.md), and the [0.91301 positive entropy](docs/reviews/shifted-positive-091301-20261016.md).
 
 Each retained certificate is replayed under its established contract. All 73 tests pass, including eight odd-dimensional, ten piecewise and nine continuous-primal acceptance and rejection controls; 16 historical checks have been replayed. The [AI mathematical audit](docs/reviews/pde-20261015.md) completes the analytic rederivation and scope checks for PRs #1–#15, together with 13 symbolic identity checks. Review progress: AI analytic audit completed; external independent mathematical review pending.
 
@@ -142,11 +159,23 @@ python tools/check_history.py
 
 The default checker reconstructs all four retained general-data certificates. The separate `checker_1d` reconstructs the retained one-dimensional kernel-square witnesses, and `checker_radial` reconstructs the retained radial witnesses. `checker_odd` reconstructs the three odd-dimensional records. `checker_potential_1d` reconstructs the positive-potential witness, and `checker_piecewise_1d` reconstructs the density-floor and piecewise witness. Each prints `ALGEBRA CERTIFIED` with the checked scope. Dependency versions are pinned in [requirements.txt](requirements.txt). The [historical verification record](verification/history/summary.json) lists each earlier stage's own programs; the final checker covers the joint-entropy certificates from milestone 10. The interface between search and acceptance is described in [search/README.md](search/README.md).
 
+To reproduce the latest positive entropy after installing the dependencies, run:
+
+```sh
+entropy_pkg=verification/continuum-20261016/shifted-positive-091301
+python verification/continuum-20261016/shifted-floor/replay_shifted_floor.py "$entropy_pkg/descriptor.json" --self-test --output /tmp/ks-floor-091301.json
+python verification/continuum-20261016/shifted-positive/replay_positive_entropy.py --candidate "$entropy_pkg/entropy.json" --output /tmp/ks-entropy-091301.json
+python verification/continuum-20261016/shifted-positive/verify_primal_independent.py "$entropy_pkg/entropy.json" /tmp/ks-entropy-091301.json --descriptor "$entropy_pkg/descriptor.json" --output /tmp/ks-independent-091301.json
+```
+
+The [0.914 ceiling package](verification/continuum-20261016/static-ceiling-0914/README.md) supplies commands for both dual replays and both capacity integrations. The [parameter-openness package](verification/continuum-20261016/parameter-openness/README.md) supplies the exact transport identities and continuation example.
+
 ## Reading guide
 
 | Reader goal | Starting point |
 | --- | --- |
-| Understand the strongest current results and proof mechanisms | [General-data proof supplement](theory/alpha-search-20261015.md), [one-dimensional proof](theory/one-dimensional-090.md), [main proof TeX](theory/refined_stabilization.tex), [PDF](theory/refined_stabilization.pdf), [analytic audit](docs/reviews/pde-20261015.md) |
+| Follow the latest continuous-entropy result and method boundary | [0.91301 construction](theory/shifted-positive-continuum-091301.md), [0.914 ceiling](theory/static-comparison-entropy-ceiling-0914.md), [parameter openness](theory/positive-margin-parameter-openness.md) |
+| Understand the PDE coefficient records and proof mechanisms | [General-data proof supplement](theory/alpha-search-20261015.md), [one-dimensional proof](theory/one-dimensional-090.md), [main proof TeX](theory/refined_stabilization.tex), [PDF](theory/refined_stabilization.pdf), [analytic audit](docs/reviews/pde-20261015.md) |
 | Identify applicable parameters, dimensions and initial data | [Model](docs/model.md), [mathematical contract](docs/contract.md), statements in each milestone |
 | Trace the discoveries and failure mechanisms from the beginning | History table below, [complete PR sequence](docs/pr-chain.md) |
 | Check acceptance of a fixed candidate | [Verification guide](docs/verification.md), [certificates](certificates/) |
@@ -162,7 +191,7 @@ The starting point is the literature criterion $\alpha^2\lambda<16$ for stabilit
 
 Subsequent materials come from AI-assisted research on entropy methods, signal comparison, Fourier interactions and finite-time entry on 2026-10-14–15. The original research packages contain TeX, PDFs, coefficients, counterexamples, programs and audit notes. On 2026-10-15, these materials were reconstructed as a sequence of PRs. Historical dates come from preserved source materials or recovered timestamps. Git commit dates record the actual reconstruction time; the ordering of the two parallel research branches is documented in [research provenance](history/README.md).
 
-PRs #1–#15 have been merged into `main` in order. Each milestone preserves its original conclusions and hypotheses, and earlier methods and results remain independently readable.
+PRs #1–#15 form the initial reconstruction. Subsequent work through PR #59 develops coefficient improvements, continuum optimization, contact geometry and method ceilings; the [complete PR sequence](docs/pr-chain.md) records every increment. The latest continuum results were completed on 2026-10-16. Each milestone preserves its original conclusions and hypotheses, and earlier methods and results remain independently readable.
 
 | Milestone | PR | Research increment |
 | --- | --- | --- |
@@ -204,6 +233,7 @@ PRs #1–#15 have been merged into `main` in order. Each milestone preserves its
 | [milestones/](milestones/) | Statements, original materials and source hashes for each research stage |
 | [history/](history/) | Reconstruction order and provenance index |
 | [counterexamples/](counterexamples/) | Collected nonlocal-entropy counterexamples; other counterexamples accompany their milestones |
+| [verification/continuum-20261016/](verification/continuum-20261016/) | Continuous-entropy witnesses, exact duals, comparison certificates and independent reviews |
 | [verification/](verification/) | Verification receipts, historical replays and review evidence |
 | [docs/](docs/) | Model, contract, reviews, contribution guide and research priorities |
 
