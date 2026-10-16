@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "alpha0": "183/200",
+  "a_star": "88322936933/170000000000",
+  "V_star": "10446322749/10000000000",
+  "P_lower": "207/1000",
+  "kappa_upper": "957151/1000000",
+  "raw_floor_upper": "138200/266747",
+  "density_ceiling_lower": "17836902541261/2890000000000",
+  "strict_gaps": {
+    "P_contradiction_gap": "651/1000000",
+    "raw_floor_to_support_gap": "3875203415703/2667470000000000",
+    "raw_signal_to_support_gap": "1291734471901/9571510000000000",
+    "lower_signal_support_gap": "59887333363/136000000000",
+    "density_ceiling_support_gap": "231664390438869/46240000000000",
+    "equilibrium_density_left_gap": "81677063067/170000000000",
+    "equilibrium_density_right_gap": "25903287963/160000000000",
+    "equilibrium_signal_left_gap": "1604210909/40000000000",
+    "equilibrium_signal_right_gap": "446322749/10000000000",
+    "large_growth_outward_margin": "96322749/10000000000",
+    "weak_contact_incompatibility_gap": "1/384"
+  },
+  "identities": [
+    "a_star = D_alpha0(V_star)",
+    "raw-floor rational upper bound",
+    "monotonicity signs",
+    "dual coordinate support containment"
+  ],
+  "source_sha256": "24590a80239083c3ade1b433915f99e5481026abd081956ee5fe1fdf0c92845e",
+  "certificate_name": "dual.json",
+  "certificate_sha256": "3365289f79bb13b578e28967f097698509f2b0484b420dd3caf1573462836a0a",
+  "certificate_states": 197
+}
