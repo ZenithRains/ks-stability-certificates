@@ -241,6 +241,13 @@ PRs #1–#15 form the initial reconstruction. Subsequent work through PR #59 dev
 
 Contribute by improving parameters, simplifying proofs, constructing counterexamples, extending the initial-data class or reviewing an existing argument. State the conclusion, hypotheses, improvement over existing results and reproduction commands in your PR. The [contribution guide](docs/contributing.md) and [PR template](.github/PULL_REQUEST_TEMPLATE.md) give the format and acceptance rules. The [roadmap](docs/roadmap.md) lists current priorities.
 
-The original manuscripts name Ruiyi Zhang as author. Research and repository preparation include material AI assistance. [ATTRIBUTION.md](ATTRIBUTION.md) records authorship, AI collaboration and reconstruction sources; [NOTICE.md](NOTICE.md) records the licensing status of code and mathematical text.
+This project develops through human–AI collaboration:
+
+| Contributor | Role |
+| --- | --- |
+| **Ruiyi Zhang** | Project lead and maintainer; research questions, direction and publication decisions |
+| **ChatGPT / Codex (OpenAI)** | AI co-contributor; mathematical exploration, counterexamples, numerical search, exact verification, agent reviews, documentation and repository engineering |
+
+[CONTRIBUTORS.md](CONTRIBUTORS.md) records these contributions in English and Chinese. The original manuscripts name Ruiyi Zhang as author. [ATTRIBUTION.md](ATTRIBUTION.md) records authorship, AI collaboration and reconstruction sources; [NOTICE.md](NOTICE.md) records the licensing status of code and mathematical text.
 
 Use [CITATION.cff](CITATION.cff) to cite the project; the current citation version is [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0). Include the relevant milestone or commit SHA when citing a specific result, and cite original papers for literature results. [Project information](docs/project-information.md) collects the description, topics, attribution and version metadata.

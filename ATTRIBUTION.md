@@ -2,8 +2,13 @@
 
 The archived manuscripts name Ruiyi Zhang as author. The repository citation
 records Ruiyi Zhang and the published research snapshot in [CITATION.cff](CITATION.cff).
-Research and repository preparation include material AI assistance. Each
-original audit records the calculations and checks performed in that research run.
+The project credits **ChatGPT / Codex (OpenAI)** as an **AI co-contributor**
+for mathematical exploration, derivations, counterexamples, numerical searches,
+exact verification programs, agent reviews, documentation and repository
+engineering. Ruiyi Zhang leads the project and maintains the repository.
+[CONTRIBUTORS.md](CONTRIBUTORS.md) records their roles in English and Chinese.
+Each original audit records the calculations and checks performed in that
+research run.
 
 Codex reconstructed the chronology on 2026-10-15 from preserved research
 packages and recovered timestamps. The archive contains proof sources, compiled
