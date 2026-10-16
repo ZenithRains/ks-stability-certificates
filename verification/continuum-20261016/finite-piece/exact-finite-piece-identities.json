@@ -1,0 +1,75 @@
+{
+  "formal_polynomial_identities": {
+    "full_joint_minus_leading_remainder": true,
+    "quadrant_tangent_quadratic": true,
+    "unequal_cutoff_mixing_identity": true
+  },
+  "rational_zero_supremum_controls": [
+    {
+      "a": "1/4",
+      "epsilon": "3/16",
+      "margin_lower": "-16/27"
+    },
+    {
+      "a": "1/4",
+      "epsilon": "3/32",
+      "margin_lower": "-32/147"
+    },
+    {
+      "a": "1/4",
+      "epsilon": "3/64",
+      "margin_lower": "-64/675"
+    },
+    {
+      "a": "1/4",
+      "epsilon": "3/128",
+      "margin_lower": "-128/2883"
+    },
+    {
+      "a": "1/2",
+      "epsilon": "1/8",
+      "margin_lower": "-8/9"
+    },
+    {
+      "a": "1/2",
+      "epsilon": "1/16",
+      "margin_lower": "-16/49"
+    },
+    {
+      "a": "1/2",
+      "epsilon": "1/32",
+      "margin_lower": "-32/225"
+    },
+    {
+      "a": "1/2",
+      "epsilon": "1/64",
+      "margin_lower": "-64/961"
+    },
+    {
+      "a": "3/4",
+      "epsilon": "1/16",
+      "margin_lower": "-16/9"
+    },
+    {
+      "a": "3/4",
+      "epsilon": "1/32",
+      "margin_lower": "-32/49"
+    },
+    {
+      "a": "3/4",
+      "epsilon": "1/64",
+      "margin_lower": "-64/225"
+    },
+    {
+      "a": "3/4",
+      "epsilon": "1/128",
+      "margin_lower": "-128/961"
+    }
+  ],
+  "scope": "algebra checks accompanying the analytic finite-piece density proof",
+  "sha256": {
+    "theory/finite-piece-continuum-completeness.md": "0ac60999877e84d975d66ce1d0b45b02a2b511278874a114f64f829f93887ffc",
+    "verification/continuum-20261016/finite-piece/verify_finite_piece_identities.py": "28089ba0d74eee1cf445fe1e138b1e1ef4c6f3c5155dfd1fc4c258adf8a2f3a6"
+  },
+  "status": "PASS"
+}

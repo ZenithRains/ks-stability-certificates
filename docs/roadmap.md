@@ -58,7 +58,7 @@ The [continuous entropy framework](../theory/continuum-entropy-optimization.md) 
 
 The [contact equations](../theory/continuum-contact-equations.md) now provide real local branches with a three-halves power term and exact affine-tail boundary data. The [global obstacles](../theory/continuum-global-obstacles.md) constrain every feasible entropy. The next construction joins admissible branches, checks both full envelopes and enforces the normalization and signal shape conditions throughout the rectangle.
 
-The [fixed optimization bounds](../theory/continuum-margin-bounds.md) bracket the regular optimum at `73/80` and sharply constrain the margin on the selected `183/200` rectangle. The [180-state exact certificate](../theory/positive-potential-0915-obstruction.md) now proves a zero optimum on the selected `183/200` rectangle. Establishing an alpha ceiling requires covering the admissible comparison constructions as well as resolving the regular-to-relaxed relation.
+The [fixed optimization bounds](../theory/continuum-margin-bounds.md) bracket the regular optimum at `73/80` and sharply constrain the margin on the selected `183/200` rectangle. The [180-state exact certificate](../theory/positive-potential-0915-obstruction.md) now proves a zero optimum on the selected `183/200` rectangle. The regular-to-relaxed value relation is established. An alpha ceiling requires covering the admissible comparison constructions.
 
 The [one-dimensional `1141/1250` record](../theory/piecewise-floor-09128.md) uses the established comparison and coefficient contract. The next coefficient search can combine sharper floor calibration with the global contact blocks and continuous optimum theory.
 
@@ -69,3 +69,5 @@ The [upper-signal envelope](../theory/continuum-upper-signal-envelope.md) fully 
 The [shifted positive-test comparison](../theory/shifted-floor-calibration.md) now supplies exact tighter rectangles at `0.913` and `0.915`. The next coefficient search can use these rectangles after establishing a separate coefficient acceptance interface. The current free-boundary task is to certify matching, the interior floor constraint and equality conditions; the exact shifted lower bound already holds for every accepted test.
 
 The [mixed-correlation sign and absorption theorem](../theory/elliptic-mixed-correlation-absorption.md) identifies an entire correction family already represented by the unrestricted signal multiplier. New correlation directions can prioritize derivative information or a different integrand structure, with the universal sign test and pointwise absorption check applied before numerical optimization.
+
+The [finite-piece completeness theorem](../theory/finite-piece-continuum-completeness.md) proves that unrestricted finite refinement reaches the full continuum supremum. Remaining representation questions concern the shape and attainment of an optimizer, quantitative partition complexity and the sharp coefficient boundary.
