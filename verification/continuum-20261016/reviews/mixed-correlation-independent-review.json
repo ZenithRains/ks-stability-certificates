@@ -1,0 +1,24 @@
+{
+  "verdict": "pass",
+  "reviewed_on": "2026-10-16",
+  "reviewer": "separate collaborating AI analytic derivation",
+  "analytic_checks": [
+    "elliptic integration by parts",
+    "small amplitude before frequency limits",
+    "two independent sign conditions",
+    "signal anchor and derivative",
+    "full joint absorption identity",
+    "finite mass normalization and positive feasibility",
+    "periodic and whole-space scopes"
+  ],
+  "exact_checks": 9,
+  "external_independent_mathematical_review": "pending",
+  "hashes_sha256": {
+    "theory/elliptic-mixed-correlation-absorption.md": "5ff2ba91afa9ba9b9466daf407ccdd2929b0452a849fe62b8dd4688b35f69a64",
+    "verification/continuum-20261016/mixed-correlation/verify_mixed_correlation.py": "2648042d6b9978d9ee8cd1877a6904c0608395020e91fbbf12e6770f093dd449",
+    "verification/continuum-20261016/mixed-correlation/exact-receipt.json": "e4e09c369f5939a6ee684670a33a4fc18f3cce0b88ddcc2cad37c4ec197c6e92",
+    "verification/continuum-20261016/reviews/mixed-correlation-independent-review.md": "f2810985f326dac9c73997a03e53d071fbfafbf24519c065a5f34dcc5c580448",
+    "docs/model.md": "d05f5a9f8f781dff29094a165ed9eba4540bd720e42e2ee6f693515669960045",
+    "theory/continuum-entropy-optimization.md": "f83bf3de898ea9261efcc463530ffadc55e18759568cbdbd0d97ebd6585a147c"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "arithmetic": "fractions.Fraction formal polynomials",
+  "checks": [
+    "full joint absorption identity",
+    "negative control: missing square remainder",
+    "negative control: wrong multiplier-shift sign",
+    "signal anchor",
+    "affine elliptic integration identity after exact period average",
+    "affine sinusoidal closed formula",
+    "positive F; negative low-frequency integral",
+    "positive derivative of rF; negative high-frequency integral",
+    "modified-gradient increment for an affine multiplier"
+  ],
+  "examples": [
+    {
+      "description": "positive F; negative low-frequency integral",
+      "volume_normalized_integral": "-7/640000"
+    },
+    {
+      "description": "positive derivative of rF; negative high-frequency integral",
+      "volume_normalized_integral": "-3/10000"
+    }
+  ],
+  "note_sha256": "5ff2ba91afa9ba9b9466daf407ccdd2929b0452a849fe62b8dd4688b35f69a64",
+  "scope": "Displayed algebra and exact examples; the analytic sign characterization is proved in the note.",
+  "script_sha256": "2648042d6b9978d9ee8cd1877a6904c0608395020e91fbbf12e6770f093dd449",
+  "status": "PASS"
+}
