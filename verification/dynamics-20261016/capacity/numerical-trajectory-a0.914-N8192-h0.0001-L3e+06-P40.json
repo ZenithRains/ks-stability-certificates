@@ -1,0 +1,59 @@
+{
+  "status": "NUMERICAL_EXPLORATION",
+  "alpha": 0.914,
+  "N": 8192,
+  "heat_time": 0.0001,
+  "lambda": 3000000.0,
+  "period": 40.0,
+  "T": 0.001,
+  "nfev": 17,
+  "R_exit_events_tau": [
+    7.947637362000854e-05
+  ],
+  "actual_peak_exit_events_tau": [
+    4.3501653943333236e-05
+  ],
+  "rows": [
+    {
+      "tau": 0.0,
+      "u_min": 0.5267890738767441,
+      "u_max": 1.2595576735350704,
+      "v_peak": 1.0445253169000002,
+      "v_at_origin": 1.0445253169000002,
+      "R_at_origin": 1.5832314326225116e-07,
+      "v_tau_at_origin": 8.664569105056108e-08,
+      "signal_max_index": 0
+    },
+    {
+      "tau": 4.3501653943333236e-05,
+      "u_min": 0.5267980669353973,
+      "u_max": 1.2595542204192145,
+      "v_peak": 1.0445253169018844,
+      "v_at_origin": 1.0445253169018844,
+      "R_at_origin": 7.167630118598556e-08,
+      "v_tau_at_origin": 1.3542203942024144e-17,
+      "signal_max_index": 0
+    },
+    {
+      "tau": 7.947637362000854e-05,
+      "u_min": 0.5268054957506424,
+      "u_max": 1.2595513648029815,
+      "v_peak": 1.0445253169005955,
+      "v_at_origin": 1.0445253169005955,
+      "R_at_origin": 0.0,
+      "v_tau_at_origin": -7.167534930079533e-08,
+      "signal_max_index": 0
+    },
+    {
+      "tau": 0.001,
+      "u_min": 0.5269953419565957,
+      "u_max": 1.2594783010834396,
+      "v_peak": 1.0445253159883976,
+      "v_at_origin": 1.0445253159883976,
+      "R_at_origin": -1.840721496615405e-06,
+      "v_tau_at_origin": -1.9123724916470857e-06,
+      "signal_max_index": 0
+    }
+  ],
+  "scope": "Periodic PDE with heat-smoothed polygon and normalized signal peak. This is not a validated enclosure for the whole-line initial profile."
+}
