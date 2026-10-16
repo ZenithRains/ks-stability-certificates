@@ -1,0 +1,29 @@
+{
+  "status": "accepted after independent mathematical review and algebra replay",
+  "reviewer": "Codex independent subagent; proof-level review separate from proposer",
+  "claims": [
+    "Every positive regular margin admits arbitrarily accurate finite piecewise-polynomial realization with exact mass one",
+    "Density curvature can be piecewise constant; modified signal derivative can be piecewise affine",
+    "Rational box and alpha permit all rational coefficients and knots",
+    "Together with the established regularization theorem, all four supremal values agree"
+  ],
+  "critical_checks": {
+    "common_log_cesaro_preserves_all_four_quadrants": true,
+    "log_cutoff_handles_arbitrarily_unequal_coordinate_scales": true,
+    "signal_shape_accounts_for_c_alpha_radius_error": true,
+    "outer_region_includes_entropy_primitive_constant_shift": true,
+    "strict_shape_and_endpoint_mass_preserved": true,
+    "near_anchor_exact_matching_before_finite_interpolation": true,
+    "rationalization_control_uniform_relative_to_W": true,
+    "zero_supremum_case_included": true
+  },
+  "algebra_replay_matches_archived_receipt": true,
+  "scope": "Continuum coefficient optimization on a fixed rectangle; unrestricted finite partition; no new PDE coefficient acceptance rule",
+  "source_sha256": {
+    "theory/finite-piece-continuum-completeness.md": "0ac60999877e84d975d66ce1d0b45b02a2b511278874a114f64f829f93887ffc",
+    "verification/continuum-20261016/finite-piece/verify_finite_piece_identities.py": "28089ba0d74eee1cf445fe1e138b1e1ef4c6f3c5155dfd1fc4c258adf8a2f3a6",
+    "verification/continuum-20261016/finite-piece/exact-finite-piece-identities.json": "755ff0befa052fe9124b73f87cf8aa7b261ec4ef464c7147a4f27729db3b95a7",
+    "docs/reviews/finite-piece-completeness-20261016.md": "a0919dbf96975eea3f37e6e353b34af717487d068405a78da1750b0f45727521"
+  },
+  "canonical_diff_review": "Only mathematical delimiter syntax, links, and repository-relative source hash paths changed; proof and algebra unchanged."
+}

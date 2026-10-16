@@ -68,6 +68,8 @@ The [shifted positive-test calibration](theory/shifted-floor-calibration.md) giv
 
 The [mixed-correlation absorption theorem](theory/elliptic-mixed-correlation-absorption.md) characterizes a full family of universally nonnegative elliptic corrections. Its two sign conditions also allow every such correction to be absorbed into the existing signal multiplier. This preserves positive-margin feasibility for the full function class on a fixed rectangle and directs further correlation research toward additional spatial information.
 
+The [finite-piece completeness theorem](theory/finite-piece-continuum-completeness.md) identifies the exact representation limit: arbitrary finite partitions have the same optimal value as the regular, absolutely continuous and completed BV classes. Every positive continuum margin can be approximated with arbitrarily small loss using piecewise constant density curvature and piecewise affine corrected signal derivative. A common logarithmic tangent and a slow cutoff resolve the vanishing quadratic weight at equilibrium. Rational rectangles admit rational realizations.
+
 ### One-dimensional positive-potential track
 
 The [positive-potential proof](theory/positive-potential-091.md) reaches $\alpha\le91/100$, equivalently $\mu\ge100\chi/91$. It adds $\gamma\int(u-1)B(u-1)/2$ to the density entropy and uses the one-dimensional identity $\int u(v')^2=\int v(v')^2$. The new cubic reaction term closes a joint entropy certificate under the [positive-potential contract](docs/contract-potential-1d.md). Its [AI analytic review](docs/reviews/positive-potential-20261015.md) proves whole-space localization and the smaller-parameter extension.

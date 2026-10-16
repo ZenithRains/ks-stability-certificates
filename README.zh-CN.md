@@ -68,6 +68,8 @@ $$
 
 [混合相关修正吸收定理](theory/elliptic-mixed-correlation-absorption.md)完整刻画一类普适非负的椭圆相关量。其两个符号条件同时保证这些修正都能吸收到已有信号乘子中，因此在固定矩形的完整函数类上保持相同的正裕量可行性范围。后续相关性研究将重点寻找额外的空间信息。
 
+[有限分段完备性定理](theory/finite-piece-continuum-completeness.md)确定了分段表示的极限：允许任意有限分段时，其最优值与正则、绝对连续和完整 BV 函数类相同。每个连续函数类中的正裕量，都能用分段常数密度曲率与分段仿射修正信号导数逼近，裕量损失可以任意小。共同的对数切线与缓慢截断处理平衡点处消失的二次权重；有理矩形允许全有理数实现。
+
 ### 一维正势能轨道
 
 [正势能证明](theory/positive-potential-091.md)达到 $\alpha\le91/100$，即 $\mu\ge100\chi/91$。它在密度熵中加入 $\gamma\int(u-1)B(u-1)/2$，并使用一维恒等式 $\int u(v')^2=\int v(v')^2$。新的三次反应项在[正势能合同](docs/contract-potential-1d.md)下闭合联合熵证书；[AI 解析审查](docs/reviews/positive-potential-20261015.md)证明全空间局部化及较小参数延拓。
