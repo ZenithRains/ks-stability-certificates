@@ -1,0 +1,17 @@
+{
+  "contract_id": "ks-joint-entropy-piecewise-1d-v1",
+  "alpha": "1141/1250",
+  "dimension_bound": "1",
+  "status": "fixed witness algebra certified",
+  "global_normalization": "N=integral hsecond + integral (Gprime-c*alpha*r)+c",
+  "normalized_margin": "12651/5000000000",
+  "canonical_global_mass": "999999999999989381291299/20494508333210000000000",
+  "method": "19/14 degree4 positive Bernstein curvature, global-mass linear programming, strict nearby square+7stage positive-floor comparison, complete Fraction counterexample feedback, secondary total-variation selection, exact rescaling to frozen mean-curvature normalization",
+  "joint_checks": 270,
+  "canonical_checks": 303,
+  "canonical_cover_leaves": 905,
+  "canonical_maximum_depth": 14,
+  "coefficients_sha256": "8c2b313de4091d370e38cee873a63ed8f4a7e1c9e65680bca584d40046790d52",
+  "checker_sha256": "93f28b13a8940ffb5b8508c8a4fbe7954b32a3e492f2af407333f3cdb4bff95a",
+  "archive_sha256": "9a996123d72aa2c7e19747427d37536cefdba8d0f7545dd8299c7782286ba513"
+}
