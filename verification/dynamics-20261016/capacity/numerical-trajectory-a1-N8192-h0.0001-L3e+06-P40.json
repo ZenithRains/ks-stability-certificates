@@ -1,0 +1,119 @@
+{
+  "status": "NUMERICAL_EXPLORATION",
+  "alpha": 1.0,
+  "N": 8192,
+  "heat_time": 0.0001,
+  "lambda": 3000000.0,
+  "period": 40.0,
+  "T": 2.0,
+  "nfev": 3002,
+  "R_exit_events_tau": [
+    0.6132461280850775
+  ],
+  "actual_peak_exit_events_tau": [
+    0.6132412539761298
+  ],
+  "rows": [
+    {
+      "tau": 0.0,
+      "u_min": 0.5267890738767441,
+      "u_max": 1.2595576735350704,
+      "v_peak": 1.0445253169000002,
+      "v_at_origin": 1.0445253169000002,
+      "R_at_origin": 0.007844618902734607,
+      "v_tau_at_origin": 0.007844547225282395,
+      "signal_max_index": 0
+    },
+    {
+      "tau": 0.01,
+      "u_min": 0.5288057071493221,
+      "u_max": 1.2589964419157078,
+      "v_peak": 1.0446031242244966,
+      "v_at_origin": 1.0446031242244966,
+      "R_at_origin": 0.007716950159642549,
+      "v_tau_at_origin": 0.007716878695203319,
+      "signal_max_index": 0
+    },
+    {
+      "tau": 0.05,
+      "u_min": 0.5368300440499658,
+      "u_max": 1.256744476000852,
+      "v_peak": 1.0449015533889652,
+      "v_at_origin": 1.0449015533889652,
+      "R_at_origin": 0.0072040986814016356,
+      "v_tau_at_origin": 0.007204028067094098,
+      "signal_max_index": 0
+    },
+    {
+      "tau": 0.1,
+      "u_min": 0.5467854606950726,
+      "u_max": 1.253914975187132,
+      "v_peak": 1.045245642673403,
+      "v_at_origin": 1.045245642673403,
+      "R_at_origin": 0.006558957432946683,
+      "v_tau_at_origin": 0.006558887876502511,
+      "signal_max_index": 0
+    },
+    {
+      "tau": 0.25,
+      "u_min": 0.5761239021435276,
+      "u_max": 1.245350168690679,
+      "v_peak": 1.0460834121533105,
+      "v_at_origin": 1.0460834121533105,
+      "R_at_origin": 0.004609757173557452,
+      "v_tau_at_origin": 0.004609690751305273,
+      "signal_max_index": 0
+    },
+    {
+      "tau": 0.5,
+      "u_min": 0.622865457660786,
+      "u_max": 1.2309479559510943,
+      "v_peak": 1.0468322433523682,
+      "v_at_origin": 1.0468322433523682,
+      "R_at_origin": 0.0013997331739909608,
+      "v_tau_at_origin": 0.0013996718020867613,
+      "signal_max_index": 0
+    },
+    {
+      "tau": 0.6132412539761298,
+      "u_min": 0.6429829724624462,
+      "u_max": 1.224429216565073,
+      "v_peak": 1.0469110458517035,
+      "v_at_origin": 1.0469110458517035,
+      "R_at_origin": 5.91727235543793e-08,
+      "v_tau_at_origin": -1.674386275119229e-17,
+      "signal_max_index": 0
+    },
+    {
+      "tau": 0.6132461280850775,
+      "u_min": 0.6429838225562912,
+      "u_max": 1.2244289365741852,
+      "v_peak": 1.0469110458515594,
+      "v_at_origin": 1.0469110458515594,
+      "R_at_origin": 0.0,
+      "v_tau_at_origin": -5.917263024087527e-08,
+      "signal_max_index": 0
+    },
+    {
+      "tau": 1.0,
+      "u_min": 0.7059055043940303,
+      "u_max": 1.2025475123135407,
+      "v_peak": 1.0460518896832403,
+      "v_at_origin": 1.0460518896832403,
+      "R_at_origin": -0.004298223698627909,
+      "v_tau_at_origin": -0.004298275863835453,
+      "signal_max_index": 0
+    },
+    {
+      "tau": 2.0,
+      "u_min": 0.8243265856181689,
+      "u_max": 1.152427958821775,
+      "v_peak": 1.0380637660621634,
+      "v_at_origin": 1.0380637660621634,
+      "R_at_origin": -0.010405108329833088,
+      "v_tau_at_origin": -0.010405146451230675,
+      "signal_max_index": 0
+    }
+  ],
+  "scope": "Periodic PDE with heat-smoothed polygon and normalized signal peak. This is not a validated enclosure for the whole-line initial profile."
+}
