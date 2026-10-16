@@ -243,6 +243,13 @@ PR #1–#15 构成初始重构；后续至 PR #59 的研究推进系数改进、
 
 可以从改进参数、简化证明、提交反例、扩大初值范围或审查现有论证开始。请在 PR 中给出明确结论、适用假设、相对已有结果的变化及复现命令；格式与接受规则见 [贡献指南](docs/contributing.md) 和 [PR 模板](.github/PULL_REQUEST_TEMPLATE.md)。[路线图](docs/roadmap.md) 列出当前优先问题。
 
-原始手稿署名为 Ruiyi Zhang，研究与整理有实质性 AI 参与。[ATTRIBUTION.md](ATTRIBUTION.md) 记录署名、AI 协作与重构来源；[NOTICE.md](NOTICE.md) 记录代码和数学文本的许可状态。
+本项目通过人类与 AI 协作推进：
+
+| 贡献者 | 角色 |
+| --- | --- |
+| **Ruiyi Zhang** | 项目发起人与维护者；提出研究问题、确定方向及决定发布 |
+| **ChatGPT / Codex (OpenAI)** | AI 联合贡献者；数学探索、反例构造、数值搜索、精确验证、代理审查、文档与仓库工程 |
+
+[CONTRIBUTORS.md](CONTRIBUTORS.md) 以中英文记录具体贡献。原始手稿署名为 Ruiyi Zhang。[ATTRIBUTION.md](ATTRIBUTION.md) 记录署名、AI 协作与重构来源；[NOTICE.md](NOTICE.md) 记录代码和数学文本的许可状态。
 
 使用 [CITATION.cff](CITATION.cff) 引用本项目，当前引用版本为 [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)。引用具体结果时附上对应研究阶段或提交 SHA；文献结果引用原始论文。[项目信息](docs/project-information.md) 汇总简介、主题标签、署名与版本信息。
