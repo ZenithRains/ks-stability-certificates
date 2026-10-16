@@ -1,0 +1,34 @@
+{
+  "reviewer": "Codex AI subagent; direct midpoint active-set Fraction scan independent of root event sweep",
+  "status": "exact global-mass-normalized fixed-rectangle upper bound independently passed",
+  "artifact_SHA256": "02c295eca8530e228a65d4426035353ab275aef9c5fc6b5a3839fe13155cf9d3",
+  "alpha": "913/1000",
+  "rectangle": {
+    "a": "534356721/1000000000",
+    "V": "2610928161/2500000000",
+    "M": "29432891599/5000000000"
+  },
+  "terms": 461,
+  "dual_W_mass": "1",
+  "all_states_have_positive_W": true,
+  "all_affine_and_step_one_sided_limits_checked": true,
+  "density_intervals": 434,
+  "signal_intervals": 130,
+  "potential_kernel_checked": true,
+  "largest_kernel": [
+    "B",
+    [
+      "399709262380177/400000000000000",
+      "right"
+    ]
+  ],
+  "largest_kernel_decimal_diagnostic": 0.00017394340566420058,
+  "delta_upper": "34788681133/200000000000000",
+  "delta_upper_decimal_diagnostic": 0.000173943405665,
+  "strict_positive_margin_excluded": false,
+  "rounding_gap_nonnegative": true,
+  "rounding_gap_less_than_1e_minus_15": true,
+  "normalization": "integral curvature + integral modified multiplier derivative + c = 1",
+  "scope": "Universal upper bound for this fixed rectangle; no alpha-endpoint or PDE-instability claim",
+  "external_PDE_review": "pending"
+}
