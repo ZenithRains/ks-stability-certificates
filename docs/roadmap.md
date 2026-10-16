@@ -4,7 +4,7 @@ The target is uniform exponential stabilization for global bounded classical
 solutions with bounded uniformly continuous whole-space initial density and
 positive spatial infimum, throughout `0 < alpha = chi/mu < 1` and `lambda > 0`.
 Current general-data certificates reach `1563/2000` in all dimensions,
-`169/200` in dimensions one through three, `33/40` through dimension five, `81/100` through dimension seven, `403/500` through dimension nine, and `4563/5000` in dimension one using density-floor feedback, piecewise convex entropy,
+`169/200` in dimensions one through three, `33/40` through dimension five, `81/100` through dimension seven, `403/500` through dimension nine, and `9127/10000` in dimension one using density-floor feedback, piecewise convex entropy,
 positive nonlocal energy and the kernel-compatible signal square. Short-period, slow-variation and
 oscillatory-perturbation results provide additional stabilization criteria
 throughout `alpha < 1` under their stated data conditions.
@@ -60,7 +60,7 @@ The [contact equations](../theory/continuum-contact-equations.md) now provide re
 
 The [fixed optimization bounds](../theory/continuum-margin-bounds.md) bracket the regular optimum at `73/80` and sharply constrain the margin on the selected `183/200` rectangle. The [180-state exact certificate](../theory/positive-potential-0915-obstruction.md) now proves a zero optimum on the selected `183/200` rectangle. Establishing an alpha ceiling requires covering the admissible comparison constructions as well as resolving the regular-to-relaxed relation.
 
-The [one-dimensional `4563/5000` record](../theory/piecewise-floor-09126.md) uses the established comparison and coefficient contract. The next coefficient search can combine sharper floor calibration with the global contact blocks and continuous optimum theory.
+The [one-dimensional `9127/10000` record](../theory/piecewise-floor-09127.md) uses the established comparison and coefficient contract. The next coefficient search can combine sharper floor calibration with the global contact blocks and continuous optimum theory.
 
 The [central-strip detachment block](../theory/continuum-contact-detachment.md) gives an explicit contact-to-detached continuation and a lower multiplier compatible with the adjoint constraint. Its remaining construction tasks are the lower-density and above-equilibrium density extensions and a strict positive margin across the full rectangle.
 

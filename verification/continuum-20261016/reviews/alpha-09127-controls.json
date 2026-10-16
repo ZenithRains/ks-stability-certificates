@@ -1,0 +1,58 @@
+{
+  "status": "exact mass identities and rejection controls passed",
+  "alpha": "9127/10000",
+  "coefficients_sha256": "dc618f2c3c9faf3dba6bd910d4a22b7e805cdaef55738500ece151ae4ef8ae33",
+  "receipt_sha256": "cabdd3d43f460440b4233396b4de819e0fb1c8ea5a0b3b58901ef691ec1903a4",
+  "review_script_sha256": "facabb77098fdf1f0750ad17f8b5de14a9acaa80d55083517ab8f57dd121b33a",
+  "canonical_global_mass": "2500000000000022451353317/65680732664187500000000",
+  "normalized_delta": "41813/5000000000",
+  "mass_reconstruction": "Exact physical-variable power antiderivatives equal the independent zeroth Legendre coefficient sum",
+  "negative_controls": [
+    {
+      "name": "alpha equals one",
+      "status": "rejected",
+      "reason": "alpha must lie strictly between zero and one"
+    },
+    {
+      "name": "signal endpoint differs from comparison ceiling",
+      "status": "rejected",
+      "reason": "signal_knots: endpoints must match the complete rectangle"
+    },
+    {
+      "name": "equilibrium curvature normalization changed",
+      "status": "rejected",
+      "reason": "normalization: mean one-sided equilibrium curvature must equal one"
+    },
+    {
+      "name": "unproved initial density floor",
+      "status": "rejected",
+      "reason": "floor comparison: initial floor lacks a strict raw comparison"
+    },
+    {
+      "name": "negative curvature on first density interval",
+      "status": "rejected",
+      "reason": "curvature_0: exact negative value on box ('0', '1', '0', '1')"
+    },
+    {
+      "name": "inflated joint dissipation margin",
+      "status": "rejected",
+      "reason": "joint_0_0_rectangle: exact negative value on box ('0', '1', '0', '1')"
+    },
+    {
+      "name": "omitted complete-cover leaf",
+      "status": "rejected",
+      "reason": "independent exact assertion"
+    },
+    {
+      "name": "fabricated Bernstein lower bound",
+      "status": "rejected",
+      "reason": "independent exact assertion"
+    },
+    {
+      "name": "inflated globally normalized margin",
+      "status": "rejected",
+      "reason": "independent exact assertion"
+    }
+  ],
+  "external_independent_PDE_review": "pending"
+}
