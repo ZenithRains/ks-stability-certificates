@@ -1,0 +1,78 @@
+{
+  "claims_checked": [
+    {
+      "certificate": "lifetime_parameters_1_r1_10000000000000000_a1_10000000000000000.json",
+      "energy_upper_strict": "8547/125000",
+      "E_prime_less_than_minus_1_interval_t": [
+        "1/50",
+        "3/100"
+      ],
+      "A_prime_less_than_minus_1_interval_t": [
+        "1/100",
+        "3/100"
+      ],
+      "E_prime_less_than_minus_2_6_interval_t": [
+        "1/40",
+        "3/100"
+      ],
+      "A_prime_less_than_minus_4_9_interval_t": [
+        "3/200",
+        "3/100"
+      ]
+    },
+    {
+      "certificate": "lifetime_parameters_999_1000_r1_10000000000000000_a0.json",
+      "energy_upper_strict": "13607/200000",
+      "E_prime_less_than_minus_1_interval_t": [
+        "1/50",
+        "3/100"
+      ],
+      "A_prime_less_than_minus_1_interval_t": [
+        "1/100",
+        "3/100"
+      ],
+      "E_prime_less_than_minus_2_6_interval_t": [
+        "1/40",
+        "3/100"
+      ],
+      "A_prime_less_than_minus_4_9_interval_t": [
+        "3/200",
+        "3/100"
+      ]
+    },
+    {
+      "certificate": "lifetime_parameters_99_100_r1_10000000000000000_a0.json",
+      "energy_upper_strict": "2077/31250",
+      "E_prime_less_than_minus_1_interval_t": [
+        "1/50",
+        "3/100"
+      ],
+      "A_prime_less_than_minus_1_interval_t": [
+        "1/100",
+        "3/100"
+      ],
+      "E_prime_less_than_minus_2_6_interval_t": [
+        "1/40",
+        "3/100"
+      ],
+      "A_prime_less_than_minus_4_9_interval_t": [
+        "3/200",
+        "3/100"
+      ]
+    }
+  ],
+  "files": {
+    "README.md": "f2e896e03d3af32675f03b84db285b852df3408642154e3851b33864afc32e40",
+    "check_certificates.py": "487a9188b9bf4269fa9bfc5f5fa975c3f6c38956d8da356ee687fd65641c6822",
+    "independent-fourier-jets.json": "e50548c84196028e2e60072e21d152c64ec45b97e02f2de6f67ce97b5b7a9c6a",
+    "independent_fourier_jets.py": "81a57c6e5acb68f230395b0c756bd5a49e205fa6c3400b34f9d933eee1d0ebee",
+    "lifetime_certificate.json": "62196e018bc87c2a4c9adeb24c6b7df9c395b80cc42cb679f2797c6e67eef2e9",
+    "lifetime_parameters_1_r1_10000000000000000_a1_10000000000000000.json": "48a4d486101c0a137c08f0d29766c1a92a60b64029b84b7dd322cb86f5f2d8af",
+    "lifetime_parameters_999_1000_r1_10000000000000000_a0.json": "f0faaf3694754292b2bf1498d0804ef0a2a7a633c7e1c17e07069e32773198cc",
+    "lifetime_parameters_99_100_r1_10000000000000000_a0.json": "bea6b2ab62cb694effb6b731c89384bf7e4f8163faa42f46242d7e306060faa3",
+    "parameter_neighborhood.md": "4638fa0fd33c1f2643deda6a38c44f4fd28a2a9e74c199cb6e69fde8e6e2f059",
+    "research_note.md": "cd48b4f01429128498eb02c6cc825eafa77a4dd2885ee0918737b83f42b0961d",
+    "validate_lifetime.py": "d68ebecde61ad2f449f22203fedeeca7f9c5efabd6a727d70efec125ea54ccd7",
+    "validate_lifetime_parameters.py": "a56a9ada19a3f65015c500215f048f810955e945bd365fb271d529a21973771e"
+  }
+}
