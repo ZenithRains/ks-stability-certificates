@@ -1,0 +1,52 @@
+{
+  "status": "exact-zero-dual-contact-closure",
+  "dual_sha256": "3365289f79bb13b578e28967f097698509f2b0484b420dd3caf1573462836a0a",
+  "dual_states": 197,
+  "density_intervals_checked": 184,
+  "internal_strict_midpoints_checked": 182,
+  "signal_intervals_checked": 25,
+  "potential_kernel": "0",
+  "forced_flat_interval": [
+    "88322936933/170000000000",
+    "185903287963/160000000000"
+  ],
+  "extended_flat_interval": [
+    "88231436933/170000000000",
+    "17853647041261/2890000000000"
+  ],
+  "zero_signal_interval": [
+    "88231436933/170000000000",
+    "10446822749/10000000000"
+  ],
+  "boundary_layer_widths": [
+    "427/42500000000",
+    "63101/578000000000"
+  ],
+  "flat_test_density_states": [
+    "3/4",
+    "9/8"
+  ],
+  "flat_test_signal_state": "99/100",
+  "G_over_c_lower": "-1/128",
+  "G_over_c_upper": "-1/96",
+  "positive_potential_coefficient_excluded": true,
+  "optimizer": {
+    "c": "0",
+    "G": "0",
+    "power": 11,
+    "t": "88231436933/170000000000",
+    "width": "427/42500000000",
+    "curvature_mass": "1",
+    "fiber_factor_lower_bound": "8562674183/2000000000000"
+  },
+  "upper_quadratic_optimizer": {
+    "c": "0",
+    "G": "0",
+    "power": 2,
+    "b": "42008582009/6800000000",
+    "width": "173/170000000000",
+    "curvature_mass": "1"
+  },
+  "scope": "fixed rectangle; convex anchored C1 entropy and Lipschitz G",
+  "verifier_sha256": "598dda27a16116895e429e330fa33667fcf706c2a9843bbab0c0bf2cec281cd0"
+}

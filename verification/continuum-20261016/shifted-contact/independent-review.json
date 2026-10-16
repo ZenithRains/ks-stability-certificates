@@ -1,0 +1,28 @@
+{
+  "status": "accepted after independent complementarity and global closure review",
+  "proof_checks": {
+    "C1_convexity_implies_non_atomic_curvature": true,
+    "all_182_internal_density_cells_strictly_negative": true,
+    "two_state_potential_contradiction": true,
+    "upper_signal_fiber_extends_flat_interval_down_to_t": true,
+    "two_sided_density_tests_force_G_zero_on_t_to_V": true,
+    "compact_interval_Gronwall_extends_h_zero_to_T": true,
+    "upper_boundary_quadratic_optimizer_has_unit_mass_and_global_nonnegative_J": true,
+    "lower_boundary_power_optimizer_polynomial_identity_independently_checked": true
+  },
+  "scope": "All weak feasible anchored C1 convex h and Lipschitz G on stated shifted .915 rectangle; c=0; curvature supported near boundaries; regular zero optimum attained",
+  "source_sha256": {
+    "theory/shifted-global-contact-obstruction.md": "a1f93e580637b9b862a6de1fb2bd3cb9489f10a62ca045d092692c4c07a4121c",
+    "docs/reviews/shifted-contact-20261016.md": "1fe50f9aea4e611b6d8bf49c0863eea85abb3344f59cb0887e05e8187f5b318e",
+    "verification/continuum-20261016/shifted-contact/dual.json": "3365289f79bb13b578e28967f097698509f2b0484b420dd3caf1573462836a0a",
+    "verification/continuum-20261016/shifted-contact/replay_contact_closure.py": "598dda27a16116895e429e330fa33667fcf706c2a9843bbab0c0bf2cec281cd0",
+    "verification/continuum-20261016/shifted-contact/contact-closure-receipt.json": "76f187b0f7fae2fb18a60069b2256c7a2409c6af6b9e99dc4b18cc3a25132420",
+    "verification/continuum-20261016/shifted-contact/verify_dual_by_hinges.py": "91b35aac763c65ae9ea33e5c30558afe2d513e20195826b5e47f01c1db99aa0f",
+    "verification/continuum-20261016/shifted-contact/hinge-independent-receipt.json": "e85e0e27f6890ed67083200ab5e1015e13b2f850bdcd39b6edbbff25f3d77132",
+    "verification/continuum-20261016/shifted-contact/verify_contact_independent.py": "a4ab89275227ac1d6edbaa62b6e88121339f664e30bee4c44edbbbf980074b4c",
+    "verification/continuum-20261016/shifted-contact/contact-independent-receipt.json": "c632b346d20640d27fa3b9edafd676024aba3b9d4f4fc7280d543e817533a8a2"
+  },
+  "arithmetic_replay_matches_archived": true,
+  "canonical_diff_review": "Added regular/ac/BV zero-value justification, explicit support-containment scope, and verified alpha-descent plus positive-mass renormalization; original closure proof unchanged.",
+  "canonical_independent_replays": "Direct hinge endpoint reconstruction and direct-J contact computation both rerun successfully."
+}

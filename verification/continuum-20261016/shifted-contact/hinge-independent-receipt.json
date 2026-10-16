@@ -1,0 +1,47 @@
+{
+  "states": 197,
+  "density_traces": 368,
+  "signal_traces": 50,
+  "positive_traces": 0,
+  "exact_zero_traces": 224,
+  "potential_kernel": "0",
+  "dual_W_mass": "1",
+  "support": {
+    "s_min": "88322936933/170000000000",
+    "s_max": "185903287963/160000000000",
+    "r_min": "38395789091/40000000000",
+    "r_max": "10446322749/10000000000"
+  },
+  "characteristic_gap": "427/42500000000",
+  "status": "independently accepted exact fixed-rectangle zero dual",
+  "method": "substitute anchored density hinges and signal steps directly into J",
+  "all_interval_one_sided_traces_nonpositive": true,
+  "comparison_descriptor_matches": true,
+  "controls": [
+    {
+      "name": "negative mass",
+      "status": "rejected",
+      "reason": "support and positivity"
+    },
+    {
+      "name": "outside support",
+      "status": "rejected",
+      "reason": "support and positivity"
+    },
+    {
+      "name": "wrong normalization",
+      "status": "rejected",
+      "reason": "normalization"
+    },
+    {
+      "name": "move characteristic support to density boundary",
+      "status": "rejected",
+      "reason": "strictly positive first density trace",
+      "positive_trace_decimal_diagnostic": 1.623177031405065e-06
+    }
+  ],
+  "artifact_sha256": "3365289f79bb13b578e28967f097698509f2b0484b420dd3caf1573462836a0a",
+  "descriptor_sha256": "2a3bc0a29c24f410b2e64463a513fed0a219992c4f951801ac363239227e1a78",
+  "review_source_sha256": "91b35aac763c65ae9ea33e5c30558afe2d513e20195826b5e47f01c1db99aa0f",
+  "scope": "fixed rectangle convex anchored entropy class; external PDE review pending"
+}
