@@ -1,0 +1,30 @@
+{
+  "E0": {
+    "rational": "24889/160000",
+    "decimal": 0.15555625
+  },
+  "Eprime0": {
+    "rational": "349699/200000",
+    "decimal": 1.748495
+  },
+  "Esecond0": {
+    "rational": "-1051410855509/13600000000",
+    "decimal": -77.30962172860293
+  },
+  "Aprime0": {
+    "rational": "532/125",
+    "decimal": 4.256
+  },
+  "Asecond0": {
+    "rational": "-1319734927/2125000",
+    "decimal": -621.0517303529411
+  },
+  "mean_prime0": {
+    "rational": "-889/800",
+    "decimal": -1.11125
+  },
+  "second_harmonic_prime0": {
+    "rational": "194579/20000",
+    "decimal": 9.72895
+  }
+}

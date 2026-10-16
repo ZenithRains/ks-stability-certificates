@@ -26,6 +26,8 @@ $$
 
 最新三个研究增量分别是[参数开性 PR #57](https://github.com/ZenithRains/ks-stability-certificates/pull/57)、[0.914 上界 PR #58](https://github.com/ZenithRains/ks-stability-certificates/pull/58)和 [0.91301 构造 PR #59](https://github.com/ZenithRains/ks-stability-certificates/pull/59)，均具备独立 AI 数学审查与可复现的精确核验。下一步理论目标是确定精确临界值及其极限接触形状。
 
+[有限时间 Fourier 证书](theory/finite-time-fourier-recovery.md)追踪了一个让所有固定正对角 Fourier 二次能量在初始时刻增长的光滑正状态。对 $\alpha=0.9$、$\lambda=100$ 的这条完整 PDE 轨道，普通平方偏差在 $0.015\le t\le0.05$ 全程下降，并在 $t=0.05$ 时降至初始值的一半以下。完整残差估计控制所有 Fourier 模，精确有理数重放与独立 AI 审查共同核验结论。这开启了基于真实演化轨道的研究方向。
+
 ## 研究问题
 
 在 $\mathbb R^d$ 上考虑抛物–椭圆系统

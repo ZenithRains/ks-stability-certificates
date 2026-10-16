@@ -26,6 +26,8 @@ $$
 
 The three latest increments are [parameter openness, PR #57](https://github.com/ZenithRains/ks-stability-certificates/pull/57), [the 0.914 ceiling, PR #58](https://github.com/ZenithRains/ks-stability-certificates/pull/58), and [the 0.91301 construction, PR #59](https://github.com/ZenithRains/ks-stability-certificates/pull/59). Each has an independent AI mathematical review and reproducible exact checks. The next theoretical target is the precise endpoint and its limiting contact geometry.
 
+The [finite-time Fourier certificate](theory/finite-time-fourier-recovery.md) follows a smooth positive state that initially increases every fixed positive diagonal Fourier quadratic energy. For this full PDE trajectory at $\alpha=0.9$ and $\lambda=100$, the unweighted energy decreases throughout $0.015\le t\le0.05$ and falls below half its initial value by $t=0.05$. A complete residual estimate controls all Fourier modes, with exact rational replay and an independent AI review. This opens the trajectory-based research track.
+
 ## Research problem
 
 Consider the parabolic–elliptic system on $\mathbb R^d$:
