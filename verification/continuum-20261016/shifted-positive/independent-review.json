@@ -1,0 +1,54 @@
+{
+  "status": "independently accepted fixed positive continuum margins",
+  "reviewer": "Codex independent AI reviewer; direct polynomial reconstruction separate from proposer",
+  "alpha": [
+    "9129/10000",
+    "18259/20000"
+  ],
+  "delta": [
+    "70001/10000000000",
+    "21113/10000000000"
+  ],
+  "joint_checks_each": 270,
+  "independent_cover_leaves": [
+    1025,
+    1138
+  ],
+  "maximum_depth_each": 12,
+  "floor_replay_each": "seven strict stages and ten negative controls independently passed",
+  "structural_rejection_controls_each": 12,
+  "scope": "fixed-rectangle continuous entropy feasibility; research comparison bounds; frozen general-data coefficient contract unchanged",
+  "source_sha256": {
+    "docs/reviews/shifted-positive-20261016.md": "1be1dc741afc0363960da26cbcb7537b30e8988caccef78790e4099851975d44",
+    "theory/shifted-positive-continuum-091295.md": "0d494beac97e47412f872a0a816d245b14d3952ff0982a6e93a89c3502689532",
+    "verification/continuum-20261015/dual/replay_mass_dual.py": "f5c35bd5fc58ff6d3229a4c495d67f0a5e89628218fdaf4b1a3359d68756264f",
+    "verification/continuum-20261015/reviews/independent_kernel_dual.py": "4f0301573383a4fd52251095923fe230425ff83d8e06c40d6c69870a8e7a62c7",
+    "verification/continuum-20261016/shifted-positive/dual-upper-0913-independent.json": "2305f0657b296b9008c5dad11ee3289d1b17ff68dd4bb24fae148df01dc406ff",
+    "verification/continuum-20261016/shifted-positive/dual-upper-0913-receipt.json": "98e4dd20c7c00c0013cbd8f0bb1df3dd19f11d488963c86717f0a13545e6ba0a",
+    "verification/continuum-20261016/shifted-positive/dual-upper-0913.json": "02c295eca8530e228a65d4426035353ab275aef9c5fc6b5a3839fe13155cf9d3",
+    "verification/continuum-20261016/shifted-positive/entropy-09129-receipt.json": "1acdb0236b3fca579290a050d2d4e2cd5cc4e62b44b42df3907f1d6b4a0fb4e2",
+    "verification/continuum-20261016/shifted-positive/entropy-09129.json": "8db42064941a72068640ad0175a300ff3d4a6acf7c7e3c2842dc343cbc540363",
+    "verification/continuum-20261016/shifted-positive/entropy-091295-receipt.json": "b09da371e8c191a7befa8f99ecb5529afaf17b1db48f9c69a85f9d05d2d684c0",
+    "verification/continuum-20261016/shifted-positive/entropy-091295.json": "3b3ea4668184f88f06ea0e198fc358feb9e76dc365f067060a8245508d6760e5",
+    "verification/continuum-20261016/shifted-positive/floor-09129-receipt.json": "e52314d7429512d40fea664aa44eb8a11bd89ef5b3bcecf3f979115b550be436",
+    "verification/continuum-20261016/shifted-positive/floor-09129.json": "a20316cc62f5e1f567119e39574d4c8f7570cda04987a3609468ed08095402ff",
+    "verification/continuum-20261016/shifted-positive/floor-091295-receipt.json": "3a56d7277bde83f8c07e8727e0319455190293cab4cec621b1814d8b6063348b",
+    "verification/continuum-20261016/shifted-positive/floor-091295.json": "7f7cfb57ac9d85a2ae11825c8860192234cae96798dc3577966050d7fc716802",
+    "verification/continuum-20261016/shifted-positive/independent-09129.json": "e101ed083c7bc5619d5c0e35f1a93cde7073516a1e710502604881ef427763c3",
+    "verification/continuum-20261016/shifted-positive/independent-091295.json": "46d67a338c854200794d92f41e8c6b0ea46094d877957133458ffa8d422fa212",
+    "verification/continuum-20261016/shifted-positive/replay_positive_entropy.py": "da0d3e30f8ce80c212b743cb1db94f8b15e346c8c75b39e16b6f79bd89d546b1",
+    "verification/continuum-20261016/shifted-positive/structure-controls-09129.json": "50e973608bc13fd23c4cb43d5701f758d3e95faca5c28b2b153d5bb4728308d2",
+    "verification/continuum-20261016/shifted-positive/structure-controls-091295.json": "ef7ca9201bf873d70f8bc0cc21be4ce55136d3878349f7626daecee415fefa94",
+    "verification/continuum-20261016/shifted-positive/verify_primal_independent.py": "ea9590f3b3adce7cb9ebea4ff8c28b6e4762f635770d68ce65e48c915d83504b",
+    "verification/continuum-20261016/shifted-positive/verify_structure_controls.py": "1210410fae5f31bff66e28bdc2f479ccc7330d303cb2a43ac366c16d3d5fec27"
+  },
+  "companion_0913_upper": {
+    "states": 461,
+    "density_intervals": 434,
+    "signal_intervals": 130,
+    "exact_upper": "34788681133/200000000000000",
+    "sign_of_optimum": "open",
+    "independent_frozen_replay": "rerun and passed",
+    "rectangle_matches_merged_floor_descriptor": true
+  }
+}

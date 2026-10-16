@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "candidate_sha256": "3b3ea4668184f88f06ea0e198fc358feb9e76dc365f067060a8245508d6760e5",
+  "replay_sha256": "da0d3e30f8ce80c212b743cb1db94f8b15e346c8c75b39e16b6f79bd89d546b1",
+  "controls": [
+    {
+      "control": "density coverage endpoint",
+      "status": "rejected"
+    },
+    {
+      "control": "signal coverage endpoint",
+      "status": "rejected"
+    },
+    {
+      "control": "missing final density segment",
+      "status": "rejected"
+    },
+    {
+      "control": "extra signal segment",
+      "status": "rejected"
+    },
+    {
+      "control": "duplicate anchor",
+      "status": "rejected"
+    },
+    {
+      "control": "decreasing knot",
+      "status": "rejected"
+    },
+    {
+      "control": "row degree mismatch",
+      "status": "rejected"
+    },
+    {
+      "control": "nonfinite rational",
+      "status": "rejected"
+    },
+    {
+      "control": "invalid alpha",
+      "status": "rejected"
+    },
+    {
+      "control": "zero margin",
+      "status": "rejected"
+    },
+    {
+      "control": "negative curvature",
+      "status": "rejected"
+    },
+    {
+      "control": "invalid ceiling order",
+      "status": "rejected"
+    }
+  ]
+}
