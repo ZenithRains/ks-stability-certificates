@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "arithmetic": "Fraction polynomial coefficients",
+  "transport_identity": true,
+  "derivatives": [
+    "lambda",
+    "gamma",
+    "alpha"
+  ],
+  "source_sha256": "551870cd310a778cb3a78d8751649dac4724085bd1797c964bb5822825b5a781"
+}
