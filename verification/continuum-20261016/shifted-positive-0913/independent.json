@@ -1,0 +1,20 @@
+{
+  "status": "independent direct-J full-cover research entropy passed",
+  "alpha": "913/1000",
+  "delta": "2047/2500000000",
+  "mass": "1",
+  "minimum_k_control": "62500000000/62500000000000857102573",
+  "minimum_m_control": "96556913276250000000/20833333333333619034191",
+  "h_segments": 19,
+  "m_segments": 14,
+  "degree": 12,
+  "joint_checks": 270,
+  "leaf_count": 1129,
+  "maximum_depth": 18,
+  "candidate_sha256": "fcd3186616915541205be51cc3cf38e14abd2db1de9d1a3b7c1910fb284d5e0a",
+  "review_source_sha256": "ea9590f3b3adce7cb9ebea4ff8c28b6e4762f635770d68ce65e48c915d83504b",
+  "fraction_primitive_sha256": "f2a13103feb4d7a0c37467218e2f76c1e16619ceef7bbce25e92d4c088e728b9",
+  "descriptor_sha256": "7868cfe23305058589e175e732d7e84cd1ab19aa0e86ff2e49c7d10882be903c",
+  "receipt_sha256": "eeb9468ec41b0c324869d40b8de81a11b0ce4b6aec3fced9bc776feee6bffabd",
+  "scope": "fixed comparison rectangle continuous entropy feasibility; research replay; no frozen PDE coefficient promotion"
+}
