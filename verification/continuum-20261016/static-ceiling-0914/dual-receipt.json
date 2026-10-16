@@ -1,0 +1,22 @@
+{
+  "status": "exact-continuous-margin-upper-bound",
+  "alpha": "457/500",
+  "a": "226519301767/430000000000",
+  "V": "10445253169/10000000000",
+  "M": "111480679277381/18490000000000",
+  "normalization": "integral h_second + integral modified_G_derivative + c = 1",
+  "states": 269,
+  "dual_D_mass": "1",
+  "density_intervals": 246,
+  "signal_intervals": 79,
+  "all_one_sided_kernel_bounds": "passed",
+  "largest_kernel_family": "potential",
+  "largest_kernel_location": null,
+  "delta_upper": "0",
+  "delta_upper_decimal": 0.0,
+  "strict_positive_margin_excluded": true,
+  "scope": "this fixed comparison rectangle and normalized continuous convex entropy family",
+  "external_PDE_review": "pending",
+  "artifact_sha256": "a3ff2a1f16e89bac30d89b5b98d3f3dac832fece3e38e30a89be585b18dbb865",
+  "reviewer": "Independent Codex Fraction replay; shared mathematical sources"
+}

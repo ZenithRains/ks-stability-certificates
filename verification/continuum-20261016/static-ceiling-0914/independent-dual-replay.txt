@@ -1,0 +1,2 @@
+Independent kernel identities: 80 exact cases passed
+exact global-mass-normalized fixed-rectangle upper bound independently passed
