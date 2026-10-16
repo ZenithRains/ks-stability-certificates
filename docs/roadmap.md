@@ -94,3 +94,5 @@ explicit positive periodic state and proves net contraction over a longer
 window. The complete PDE error estimate controls all harmonics. The next
 targets are parameter ranges approaching `alpha=1`, quantitative initial-data
 neighborhoods, and estimates that cover an admissible family of trajectories.
+
+The [near-one finite-time certificate](../theory/finite-time-recovery-near-one.md) now covers an explicit initial-data neighborhood uniformly for coefficients arbitrarily close to one. The [capacity dynamics](../theory/capacity-state-dynamics.md) identify a local exit mechanism driven by spatial redistribution. The [Jensen lifetime theorem](../theory/jensen-bad-state-lifetime.md) and [moment obstruction](../theory/mean-variance-generator-obstruction.md) identify the needed additional information: fixed density bounds, observables beyond the first two moments, and a cost for returns to growth. The immediate target is a uniform finite-window inequality on a specified persistent state class; [time-scale constraints](../theory/dynamic-lifetime-constraints.md) state its necessary parameter dependence.

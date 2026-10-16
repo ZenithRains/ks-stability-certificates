@@ -1,0 +1,14 @@
+{
+  "jensen/jensen_bad_state_lifetime.md": "a931243158424719ac887d0b8e93a671dcffdc54a51d5494681acc7fed54cb3d",
+  "jensen/verify_jensen_exact.py": "06db11825463a2f199c14dff742767856150b5c66ed50c60523f9ad2a487b180",
+  "jensen/derive_initial.py": "5d51dee33360765ab4307c7ceb191f9a2918174fb203508510a104b12fdb3736",
+  "jensen/initial_derivatives.json": "954478b05db4dca37d5dd4b3948e247bae9f3b3820e42e9a2b012efff1ffb602",
+  "jensen/initial_derivatives_small_mean.json": "433ca737a7380fa9e6c1cfd215739073d6a0a32df68401ca71f9210691263bea",
+  "trajectory/mean-variance-generator-obstruction.md": "7bbf0d43fa123cc648272639f29c4016816efed521b6d2b10e9506159f4b27e6",
+  "trajectory/verify_generator_algebra.py": "6a34d974f2eab78ca285d0741805134d2d6913ed2ffb60bed9e1a0af55f43824",
+  "constraints-review/review_exact.py": "3c7651508761c314078745d4b00b7137724ddfc0dfb19fa63f8d18c88d1564a4",
+  "constraints-review/independent-review-receipt.json": "690c5f00800b52d1773474660c2b4534e713aa2b2773a87df6f58e9721c9a049",
+  "constraints-review/lifetime-obstructions.md": "34b032beb4ec474477a62080332ed80fd9eaa81309c11f59bac9b6b6d8783c2f",
+  "constraints-review/review-jensen.md": "bd85f3376bd0955e0dc138b3a493b776be7487709786766a0e2277dd1a3b9ed4",
+  "constraints-review/review-moment-obstruction.md": "3f879a2c9e8cf736aca21f2843d1fcd1120cd72b60325f74e04159d14b72bbf9"
+}

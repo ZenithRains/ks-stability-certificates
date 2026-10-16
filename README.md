@@ -24,9 +24,18 @@ $$
 \boxed{0.91301<\alpha_*\le0.914.}
 $$
 
-The three latest increments are [parameter openness, PR #57](https://github.com/ZenithRains/ks-stability-certificates/pull/57), [the 0.914 ceiling, PR #58](https://github.com/ZenithRains/ks-stability-certificates/pull/58), and [the 0.91301 construction, PR #59](https://github.com/ZenithRains/ks-stability-certificates/pull/59). Each has an independent AI mathematical review and reproducible exact checks. The next theoretical target is the precise endpoint and its limiting contact geometry.
+The latest static-method increments are [parameter openness, PR #57](https://github.com/ZenithRains/ks-stability-certificates/pull/57), [the 0.914 ceiling, PR #58](https://github.com/ZenithRains/ks-stability-certificates/pull/58), and [the 0.91301 construction, PR #59](https://github.com/ZenithRains/ks-stability-certificates/pull/59). Each has an independent AI mathematical review and reproducible exact checks. The static-method target is its precise endpoint and limiting contact geometry. The trajectory track below studies evolution beyond that method ceiling.
 
-The [finite-time Fourier certificate](theory/finite-time-fourier-recovery.md) follows a smooth positive state that initially increases every fixed positive diagonal Fourier quadratic energy. For this full PDE trajectory at $\alpha=0.9$ and $\lambda=100$, the unweighted energy decreases throughout $0.015\le t\le0.05$ and falls below half its initial value by $t=0.05$. A complete residual estimate controls all Fourier modes, with exact rational replay and an independent AI review. This opens the trajectory-based research track.
+The [trajectory research track](verification/dynamics-20261016/README.md) now follows actual PDE states that defeat static criteria:
+
+| Result | Established scope |
+| --- | --- |
+| [Finite-time recovery near one](theory/finite-time-recovery-near-one.md) | For a specified positive periodic initial-data neighborhood, $\lambda=100$, and $\alpha=0.99,0.999$ or any $\alpha\in[1-10^{-16},1]$, quadratic energy initially grows, decreases throughout $0.02\le t\le0.03$, and falls below half its initial value by $t=0.05$. Full PDE residual bounds control every Fourier mode. |
+| [Capacity-state dynamics](theory/capacity-state-dynamics.md) | The explicit static obstruction has a strictly negative initial reaction-gap derivative throughout $0.914\le\alpha\le1$ at large growth rates. A local theorem proves finite exit near a zero-gap boundary. Separately identified periodic simulations give event times for fixed smoothed profiles. |
+| [Jensen growth lifetime](theory/jensen-bad-state-lifetime.md) | For every $0<\alpha<1$ and every prescribed reaction-time length, smooth positive periodic states can keep this Jensen functional increasing, with the initial lower bound and growth rate chosen for that length. |
+| [Limits of moment corrections](theory/mean-variance-generator-obstruction.md) | Actual smooth states can have stationary mean and variance at the initial time while reverse-KL entropy grows. The construction includes a fixed positive density range at $\alpha=0.914$. |
+
+The [time-scale constraints](theory/dynamic-lifetime-constraints.md) identify the required dependence on density bounds and distinguish one exit from repeated returns. Exact replay and independent AI reviews accompany these results. The next goal is a time-window dissipation estimate for an admissible family of trajectories, with an explicit bound on the cost of repeated growth episodes.
 
 ## Research problem
 

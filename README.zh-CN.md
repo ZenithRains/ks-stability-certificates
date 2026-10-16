@@ -24,9 +24,18 @@ $$
 \boxed{0.91301<\alpha_*\le0.914.}
 $$
 
-最新三个研究增量分别是[参数开性 PR #57](https://github.com/ZenithRains/ks-stability-certificates/pull/57)、[0.914 上界 PR #58](https://github.com/ZenithRains/ks-stability-certificates/pull/58)和 [0.91301 构造 PR #59](https://github.com/ZenithRains/ks-stability-certificates/pull/59)，均具备独立 AI 数学审查与可复现的精确核验。下一步理论目标是确定精确临界值及其极限接触形状。
+静态方法的最新研究增量分别是[参数开性 PR #57](https://github.com/ZenithRains/ks-stability-certificates/pull/57)、[0.914 上界 PR #58](https://github.com/ZenithRains/ks-stability-certificates/pull/58)和 [0.91301 构造 PR #59](https://github.com/ZenithRains/ks-stability-certificates/pull/59)，均具备独立 AI 数学审查与可复现的精确核验。静态方法的理论目标是确定精确临界值及其极限接触形状。下面的轨道研究考察越过这一方法上界后的真实演化。
 
-[有限时间 Fourier 证书](theory/finite-time-fourier-recovery.md)追踪了一个让所有固定正对角 Fourier 二次能量在初始时刻增长的光滑正状态。对 $\alpha=0.9$、$\lambda=100$ 的这条完整 PDE 轨道，普通平方偏差在 $0.015\le t\le0.05$ 全程下降，并在 $t=0.05$ 时降至初始值的一半以下。完整残差估计控制所有 Fourier 模，精确有理数重放与独立 AI 审查共同核验结论。这开启了基于真实演化轨道的研究方向。
+[真实演化轨道研究](verification/dynamics-20261016/README.md)开始直接追踪破坏静态判据的 PDE 状态：
+
+| 结果 | 已建立的范围 |
+| --- | --- |
+| [逼近 1 的有限时间恢复](theory/finite-time-recovery-near-one.md) | 对明确的正周期初值邻域、$\lambda=100$，以及 $\alpha=0.99,0.999$ 或任意 $\alpha\in[1-10^{-16},1]$，平方偏差先增长，在 $0.02\le t\le0.03$ 全程下降，并在 $t=0.05$ 时降至各自初始值的一半以下。完整 PDE 残差估计控制所有 Fourier 模。 |
+| [容量坏态的动力学](theory/capacity-state-dynamics.md) | 明确的静态障碍剖面在 $0.914\le\alpha\le1$、大增长率下具有严格负的初始反应缺口导数。局部定理证明零缺口边界附近的有限退出；另列的周期数值实验给出固定平滑剖面的事件时间。 |
+| [Jensen 增长的持续时间](theory/jensen-bad-state-lifetime.md) | 对每个 $0<\alpha<1$ 和任意指定的反应时间长度，都可选择正光滑周期初值，使该 Jensen 泛函持续增长；初始正下界和增长率按指定长度选择。 |
+| [矩修正的限制](theory/mean-variance-generator-obstruction.md) | 真实光滑状态可以在均值、方差的初始导数均为零时使反向 KL 熵增长。$\alpha=0.914$ 的构造保有固定正密度范围。 |
+
+[时间尺度约束](theory/dynamic-lifetime-constraints.md)给出时间窗对密度界的必要依赖，并区分一次退出与反复返回。各项结果均附精确重放与独立 AI 审查。下一目标是建立覆盖一类可行轨道的时间窗耗散估计，并明确控制反复增长阶段的代价。
 
 ## 研究问题
 

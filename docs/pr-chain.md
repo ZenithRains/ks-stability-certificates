@@ -131,10 +131,16 @@ provides the project introduction and contribution entry points.
 
 ## Dynamics of states that defeat static criteria
 
-The [finite-time Fourier recovery](../theory/finite-time-fourier-recovery.md)
+[PR #62](https://github.com/ZenithRains/ks-stability-certificates/pull/62), the [finite-time Fourier recovery](../theory/finite-time-fourier-recovery.md)
 follows the explicit positive periodic state from milestone 08 under the full
 PDE at `alpha=0.9`, `lambda=100`. Its initially increasing unweighted
 quadratic energy decreases throughout `[0.015,0.05]` and falls below half its
 initial value by `t=0.05`. Rational space-time residual bounds and an analytic
 PDE error inequality control the entire Fourier series. A separate AI review
 rederives the estimates and independently reconstructs the initial derivatives.
+
+[PR #63](https://github.com/ZenithRains/ks-stability-certificates/pull/63) extends the finite-time certificate to `alpha=0.99`, `0.999`, and every coefficient in `[1-10^-16,1]`, with `lambda=100` on the circle of length pi. A normalized H1 neighborhood starts with increasing quadratic energy, has a certified decreasing interval by `t=0.02`, and has net contraction by one half at `t=0.05`. Uniform finite-time bounds, parameter forcing and initial errors are included in the exact full-PDE replay.
+
+[PR #64](https://github.com/ZenithRains/ks-stability-certificates/pull/64) differentiates the actual static-capacity obstruction along the PDE. Exact interval integration establishes a negative initial reaction-gap derivative throughout `[0.914,1]` at large growth rates. A corrected nonlocal cross term identifies a transverse zero-gap boundary and a local finite-exit theorem. Separately labeled smoothed periodic simulations explore fixed-profile stopping times.
+
+The [Jensen lifetime theorem](../theory/jensen-bad-state-lifetime.md), [moment-generator obstruction](../theory/mean-variance-generator-obstruction.md), and [time-scale constraints](../theory/dynamic-lifetime-constraints.md) record the complementary limits of a time-window strategy. Jensen growth can last any prescribed reaction-time interval when the lower bound and growth rate vary. Reverse-KL growth can coexist with stationary mean and variance at the initial time, including a fixed-floor construction. Separate AI reviews and exact independent programs verify the constructions. These branches were researched in parallel; PR order records integration.
