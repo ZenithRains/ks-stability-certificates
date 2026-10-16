@@ -1,0 +1,20 @@
+{
+  "status": "independent contact-closure proof arithmetic passed",
+  "dual_sha256": "3365289f79bb13b578e28967f097698509f2b0484b420dd3caf1573462836a0a",
+  "strict_density_cells": 182,
+  "forced_flat_interval": [
+    "88322936933/170000000000",
+    "185903287963/160000000000"
+  ],
+  "two_state_G_lower": "-1/128",
+  "two_state_G_upper": "-1/96",
+  "nonnegative_c_forced_zero": true,
+  "optimizer_factor_identity_exact": true,
+  "optimizer_power": 11,
+  "optimizer_width": "427/42500000000",
+  "optimizer_mass": "1",
+  "optimizer_factor_minimum": "8562674183/2000000000000",
+  "proof_scope": "C1 convex h implies non-atomic curvature; no weak positive-c extension; regular zero attained",
+  "review_source_sha256": "a4ab89275227ac1d6edbaa62b6e88121339f664e30bee4c44edbbbf980074b4c",
+  "hinge_source_sha256": "91b35aac763c65ae9ea33e5c30558afe2d513e20195826b5e47f01c1db99aa0f"
+}
