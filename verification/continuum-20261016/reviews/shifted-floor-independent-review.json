@@ -1,0 +1,92 @@
+{
+  "analytic_checks": [
+    "distributional adjoint, including the negative Dirac mass",
+    "unique interface solution and origin boundary coefficient",
+    "weighted squared norm and two-half-line normalization",
+    "conservatism of the lower C and upper N bounds",
+    "automatic compatibility from the constant profile and c0>=0",
+    "finite scalar comparison entry and smaller-alpha monotonicity",
+    "free-boundary equality conditions and stated capacity-attainment scope"
+  ],
+  "exact_symbolic_identity_checks": 6,
+  "external_mathematical_review": "pending",
+  "hashes_sha256": {
+    "counterexamples/positive-potential-0915/dual.json": "3ecab362bf6193bd37e7949e04ff1815bd884621072c31d98027b2a9c1ed91ee",
+    "docs/contract-1d.md": "4a215e531b7cb994db2a84efd5c2a1622a3b7f89233fa9ce570739daac4a3ec1",
+    "docs/contract-piecewise-1d.md": "bd6a8912bd8863cdebae00cd5b6d3b511d4dff46c95e8fb449b49ca44e8151df",
+    "docs/model.md": "d05f5a9f8f781dff29094a165ed9eba4540bd720e42e2ee6f693515669960045",
+    "theory/density-floor-capacity-barrier.md": "6343cc6e42c8773b97fdaacc66bf3e6856b651dbcd586205a4578d49d0586074",
+    "theory/shifted-floor-calibration.md": "2869ea7e4d525c49354dda07e3e897be8c31d8f22774b199d2500ca22ea86e35",
+    "verification/continuum-20261016/reviews/shifted-floor-independent-review.md": "ae082c4a1e1dce3823d66825ee879993be45b29847dc1486d5795b1f5743a4fe",
+    "verification/continuum-20261016/shifted-floor/README.md": "d019680b87e9b801736036810d1c29c71a9de08ee267fa0bc4d9b0f48927f11d",
+    "verification/continuum-20261016/shifted-floor/audit_shifted_scope.py": "b5ddc40660cbc3e5dac84147b5babf2c0c2c33a661fc6ebf4a8dcb1ea12db873",
+    "verification/continuum-20261016/shifted-floor/replay_shifted_floor.py": "d67d7bff9d2ab0483ae62212252ba2d53c8a63fc121025b44bd954b835868bcf",
+    "verification/continuum-20261016/shifted-floor/shifted-0913-descriptor.json": "7868cfe23305058589e175e732d7e84cd1ab19aa0e86ff2e49c7d10882be903c",
+    "verification/continuum-20261016/shifted-floor/shifted-0913-receipt.json": "ef7eabb7d770dc1b6b1ce5ac045d1571e51c2a8147db3d71ee3c1e4b18588363",
+    "verification/continuum-20261016/shifted-floor/shifted-0915-descriptor.json": "2a3bc0a29c24f410b2e64463a513fed0a219992c4f951801ac363239227e1a78",
+    "verification/continuum-20261016/shifted-floor/shifted-0915-receipt.json": "5927b64bca26347c57e67183b293683892b4e7cb1809794ca41708b422f9f7dc",
+    "verification/continuum-20261016/shifted-floor/shifted-0915-scope-comparison.json": "dbe71dd2181833b99e00fae65dd2db95bb757f60eca36ea018a8bc5418991275"
+  },
+  "interval_algorithm_checks": [
+    "integer-square-root enclosure",
+    "outward dyadic interval operations",
+    "positive Taylor sum and geometric tail",
+    "reciprocal exponential enclosure",
+    "signed norm cross terms"
+  ],
+  "replays": [
+    {
+      "C_interval_width": "41/1461501637330902918203684832716283019655932542976",
+      "N_interval_width": "1657/365375409332725729550921208179070754913983135744",
+      "independently_regenerated_receipt": "byte-identical",
+      "minimum_density_margin": "8717/870000000000",
+      "minimum_derivative_margin": "3806604537758903726439776435632187967749208236682995175169986572512611008035928853048583973983949370510948507559262991473/3823852394015496267100843590928536503823950453246401477766527753687454247713858411674206208000000000000000000000000000000",
+      "minimum_signal_margin": "306645765262892169256954719961250773685172386878304424103080451888634926503800004451708219040095343346733380107875510037913/305908191521239701368067487274282920305916036259712118221322220294996339817108672933936496640000000000000000000000000000000000000000",
+      "parameter_interval": "0<alpha<=913/1000",
+      "rejection_controls_passed": 10,
+      "stages": 7,
+      "tag": "0913",
+      "terminal_box": {
+        "M": "29432891599/5000000000",
+        "V": "2610928161/2500000000",
+        "a": "534356721/1000000000"
+      }
+    },
+    {
+      "C_interval_width": "5/182687704666362864775460604089535377456991567872",
+      "N_interval_width": "7209/1461501637330902918203684832716283019655932542976",
+      "independently_regenerated_receipt": "byte-identical",
+      "minimum_density_margin": "851/85000000000",
+      "minimum_derivative_margin": "67673051114169345950389081994210791274720365266544167339357622658033376552414762963319553861450087955449116755877821118093/67935794614180167735855198387934631544135139363448822623913672261063151834901619245267812352000000000000000000000000000000",
+      "minimum_signal_margin": "1359556859484402763552261609480520174295953357803093751861418311545231737258443060773760359421997917627340025490514682155057/1358715892283603354717103967758692630882702787268976452478273445221263036698032384905356247040000000000000000000000000000000000000000",
+      "parameter_interval": "0<alpha<=183/200",
+      "rejection_controls_passed": 10,
+      "stages": 7,
+      "tag": "0915",
+      "terminal_box": {
+        "M": "30888663247/5000000000",
+        "V": "10446822749/10000000000",
+        "a": "207603377/400000000"
+      }
+    }
+  ],
+  "reviewed_on": "2026-10-16",
+  "reviewer": "independent collaborating-AI reviewer",
+  "schema": "independent-shifted-floor-review-v1",
+  "scope": {
+    "conclusions": [
+      "pointwise floor-calibrated signal lower bound",
+      "strict eventual comparison rectangles",
+      "preservation for smaller positive alpha"
+    ],
+    "dimension": 1,
+    "domain": "whole line",
+    "growth_rate": "every lambda>0",
+    "solution_class": "global bounded classical solution; u0 in BUC(R), inf u0>0"
+  },
+  "scope_audit": {
+    "excluded_positive_states": 2,
+    "status": "independently reproduced byte-identical receipt"
+  },
+  "verdict": "pass for the exact pointwise bound and scalar comparison chains"
+}
