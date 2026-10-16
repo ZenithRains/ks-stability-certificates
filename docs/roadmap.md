@@ -85,3 +85,12 @@ The [parameter-openness theorem](../theory/positive-margin-parameter-openness.md
 The [refined ceiling](../theory/static-comparison-entropy-ceiling-0914.md) excludes `alpha >= 0.914` for raw-square initialization, floor-only static signal reaction bounds, scalar density feedback and the full entropy class. The contact-gluing obstruction extends throughout that range. Matching positive constructions and exact dual bounds within the remaining interval is the sharp-limit task.
 
 The [strict `0.91301` global entropy](../theory/shifted-positive-continuum-091301.md) extends both the comparison rectangle and the complete positive entropy construction. The finite strict-chain method endpoint satisfies `0.91301 < alpha_* <= 0.914`. Its precise value and limiting contact geometry require a matching construction and obstruction inside this interval.
+
+## Finite-time dynamics
+
+The [Fourier recovery certificate](../theory/finite-time-fourier-recovery.md)
+establishes a finite lifetime for the initial energy-growth episode of an
+explicit positive periodic state and proves net contraction over a longer
+window. The complete PDE error estimate controls all harmonics. The next
+targets are parameter ranges approaching `alpha=1`, quantitative initial-data
+neighborhoods, and estimates that cover an admissible family of trajectories.

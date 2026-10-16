@@ -128,3 +128,13 @@ provides the project introduction and contribution entry points.
 [PR #58](https://github.com/ZenithRains/ks-stability-certificates/pull/58) lowers the specified static-comparison and unrestricted entropy ceiling from `0.915` to `0.914`. A two-segment density has a rigorously positive capacity gap exceeding `9/100000000`, uniformly for larger coefficients. A new 269-state exact zero dual lies in every generated rectangle. Strict density-kernel signs and two rational test states force every weak global C1 entropy to have zero potential coefficient. Independent interval integration, direct joint-kernel reconstruction and scalar feedback checks verify the obstruction.
 
 [PR #59](https://github.com/ZenithRains/ks-stability-certificates/pull/59) constructs a strict global entropy at `alpha=0.91301` on a newly certified shifted rectangle. The exact normalized margin is `611/250000000`, with positive potential coefficient and strictly positive shape controls. Degree-twelve polynomials on 21 density pieces and 15 signal pieces pass 319 full-domain chart conditions on 1,241 complete leaves at depth 12. Independent direct-joint reconstruction, seven comparison stages, ten floor rejection controls and twelve structure controls pass. Parameter openness and the preceding ceiling place the finite strict-chain endpoint in `(0.91301,0.914]`.
+
+## Dynamics of states that defeat static criteria
+
+The [finite-time Fourier recovery](../theory/finite-time-fourier-recovery.md)
+follows the explicit positive periodic state from milestone 08 under the full
+PDE at `alpha=0.9`, `lambda=100`. Its initially increasing unweighted
+quadratic energy decreases throughout `[0.015,0.05]` and falls below half its
+initial value by `t=0.05`. Rational space-time residual bounds and an analytic
+PDE error inequality control the entire Fourier series. A separate AI review
+rederives the estimates and independently reconstructs the initial derivatives.
