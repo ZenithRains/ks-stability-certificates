@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "certificate_sha256": "a3ff2a1f16e89bac30d89b5b98d3f3dac832fece3e38e30a89be585b18dbb865",
+  "alpha": "457/500",
+  "a_star": "226519301767/430000000000",
+  "V_star": "10445253169/10000000000",
+  "states": 269,
+  "density_internal_intervals": 245,
+  "strict_density_midpoints": 245,
+  "density_zero_endpoints_internal": 214,
+  "potential_kernel": "0",
+  "joint_mass": "1",
+  "support_s": [
+    "226519301767/430000000000",
+    "299/256"
+  ],
+  "support_r": [
+    "6157/6400",
+    "10445253169/10000000000"
+  ],
+  "raw_P_lower": "207/1000",
+  "Kbar": "957151/1000000",
+  "raw_floor_upper": "21575500/41157493",
+  "a_minus_raw_floor_upper": "1058176205585817/411574930000000000",
+  "raw_ceiling_lower_minus_V": "2315484038481/9571510000000000",
+  "density_ceiling_lower_minus_support_max": "89884936904981/18490000000000",
+  "signal_support_min_minus_a": "187154135733/430000000000",
+  "flat_density_tests": [
+    "3/4",
+    "9/8"
+  ],
+  "flat_signal_test": "99/100",
+  "forced_G_over_c_lower": "-1/128",
+  "forced_G_over_c_upper": "-1/96",
+  "scope": "exact kernel and scalar comparison checks for the stated static-comparison entropy mechanism"
+}

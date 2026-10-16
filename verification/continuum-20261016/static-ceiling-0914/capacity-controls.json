@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "rejected": 8,
+  "controls": {
+    "wrong characteristic floor": "REJECT",
+    "increasing density shape": "REJECT",
+    "nonzero outer shape": "REJECT",
+    "zero claimed gap": "REJECT",
+    "nonnegative claimed slope": "REJECT",
+    "inflated capacity gap": "REJECT",
+    "inflated negative slope": "REJECT",
+    "false density upper bound": "REJECT"
+  },
+  "source_sha256": {
+    "capacity-trial.json": "564c75f64e6599522ea0804171eb5d4c92276fc1185400bef49bb27900e6fd66",
+    "replay_capacity.py": "f3909aafdbf0ffe65ad00817533bb93faf74bfc8d7986f96db651b5a1a35d973",
+    "verify_capacity_controls.py": "154745b7fbeda8655a7a4ec54af8af08e05d7eedd0dff1c1e2ddec2ebd0b2d40"
+  }
+}

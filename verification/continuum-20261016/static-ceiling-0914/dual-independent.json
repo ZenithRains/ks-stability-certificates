@@ -1,0 +1,56 @@
+{
+  "states": 269,
+  "density_traces": 492,
+  "signal_traces": 158,
+  "strict_internal_density_cells": 245,
+  "exact_zero_traces": 326,
+  "potential_kernel": "0",
+  "dual_W_mass": "1",
+  "support": {
+    "s_min": "226519301767/430000000000",
+    "s_max": "299/256",
+    "r_min": "6157/6400",
+    "r_max": "10445253169/10000000000"
+  },
+  "left_characteristic_gap": "0",
+  "right_characteristic_gap": "1/100000000",
+  "critical_density_ceiling": "111480679092481/18490000000000",
+  "flat_test_lower_G_over_c": "-1/128",
+  "flat_test_upper_G_over_c": "-1/96",
+  "all_kernel_traces_nonpositive": true,
+  "all_internal_density_cells_strict": true,
+  "status": "independently accepted exact zero dual and strict contact closure",
+  "alpha": "457/500",
+  "rectangle": {
+    "a": "226519301767/430000000000",
+    "V": "10445253169/10000000000",
+    "M": "111480679277381/18490000000000"
+  },
+  "controls": [
+    {
+      "control": "negative weight",
+      "status": "rejected"
+    },
+    {
+      "control": "outside density support",
+      "status": "rejected"
+    },
+    {
+      "control": "wrong normalization",
+      "status": "rejected"
+    },
+    {
+      "control": "normalization-preserving false-zero mutation",
+      "status": "rejected",
+      "reason": "strictly positive potential kernel"
+    }
+  ],
+  "source_sha256": {
+    "certificate": "a3ff2a1f16e89bac30d89b5b98d3f3dac832fece3e38e30a89be585b18dbb865",
+    "independent_verifier": "0cd3be651bc3c5a2b08d1d21aa77e39d535f7af1a771892a14ce16c1628d2255",
+    "capacity_trial": "564c75f64e6599522ea0804171eb5d4c92276fc1185400bef49bb27900e6fd66"
+  },
+  "regular_attainment": "the right-end quadratic boundary layer attains zero on the archived rectangle",
+  "critical_rectangle_regular_attainment": "after replacing M by the exact characteristic ceiling T, no normalized regular weak witness exists",
+  "completed_BV_attainment": "a unit density-curvature atom at the left outer endpoint attains zero on both rectangles"
+}
