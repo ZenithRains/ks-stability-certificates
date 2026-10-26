@@ -1,0 +1,12 @@
+{
+  "review_date": "2026-10-26",
+  "status": "Independent AI analytic review passed; external PDE review separate",
+  "sha256": {
+    "theory/endpoint-local-basin.md": "f434a340224df36cc764a6f8d37712b8945f44b4ed6c32cfe28b71a3aebcb708",
+    "verification/dynamics-20261026/local-basin/verify_explicit_basin.py": "0182ade003d46f8c6c09b5d4304de990c569576227822ec6c2a2a2833c983922",
+    "verification/dynamics-20261026/local-basin/explicit-basin-receipt.json": "f565e962fa2c45d7f77f9bd46cecc79ad94f9acdc9a635b543b60c1c2a4d90b5",
+    "docs/reviews/endpoint-local-basin-20261026.md": "25199d0006dcb46cc0f9f30dd8c539cf01b049b86360b74da13cfb4d7846d893",
+    "verification/dynamics-20261026/local-basin/check_endpoint_constants_independently.py": "ed9e513a64163468a81f7c33cd9aca5b771921741401424d835ef36c22b3bf49",
+    "verification/dynamics-20261026/local-basin/independent-endpoint-constants.json": "dba74889b60b59dee89f9227a01f5de9c67195993af4f58345d1b8a8f44f9a2b"
+  }
+}
