@@ -1,0 +1,11 @@
+{
+  "review_date": "2026-10-26",
+  "sha256": {
+    "verification/dynamics-20261026/steady/independent-steady-receipt.json": "810e0caeece39d1714a21f3f6ef831ff50c0a6714e42079cf16f4fa55777ac1d",
+    "verification/dynamics-20261026/steady/steady-rigidity-and-curvature.md": "e8e77f876a3469cfe1abc211dc50cff5b34bbbaf22466e9f72d655f702d19fda",
+    "verification/dynamics-20261026/steady/verify_steady_algebra.py": "17e4fceccc5188c900b072e0ccab015cf5d75b4b4be7360bcf23d1724a979909",
+    "verification/dynamics-20261026/steady/check_steady_receipt_independently.py": "61c33edef360fdd34cae533d6696d648918d1886f13fdd6a83f9d65ea27d2bf1",
+    "verification/dynamics-20261026/steady/steady-algebra-receipt.json": "956802d5757fb97762c938715b0b95a12d704f07284fdac3f9261d34a31d8d27",
+    "docs/reviews/steady-20261026.md": "bc6850545a92746b2fd22cf5c91b59f1056b72e8c12d6cf29e546630022f2b93"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "polynomial_checks": 4,
+  "parameter_checks": [
+    {
+      "alpha": "81/100",
+      "lambda": "100",
+      "spectral_gap": "9/25",
+      "relative_laplacian_lower_bound": "76/9",
+      "coarse_lower_bound": "361/81"
+    },
+    {
+      "alpha": "99/100",
+      "lambda": "9900",
+      "spectral_gap": "74/2475",
+      "relative_laplacian_lower_bound": "296/99",
+      "coarse_lower_bound": "1"
+    },
+    {
+      "alpha": "9/10",
+      "lambda": "90",
+      "spectral_gap": "13/45",
+      "relative_laplacian_lower_bound": "26/9",
+      "coarse_lower_bound": "1"
+    }
+  ],
+  "scope": "analytic stationary statements require independent proof review"
+}
