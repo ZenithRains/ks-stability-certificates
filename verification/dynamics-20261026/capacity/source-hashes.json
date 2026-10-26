@@ -1,0 +1,12 @@
+{
+  "review_date": "2026-10-26",
+  "sha256": {
+    "verification/dynamics-20261026/capacity/check_capacity_receipt_independently.py": "3f12153d93fde925b8665a1f714fda4ddb4937bc42465802d34d9a6606758557",
+    "verification/dynamics-20261026/capacity/independent-capacity-receipt.json": "b3f884b4fd0aa11d450197559b2c8903b8dc61ba928d3981bfd5e6bdae0d0c6e",
+    "verification/dynamics-20261026/capacity/verify_accelerating_peak.py": "51db91bf4dc2f33a81f307fa5f0af5533dd879c8f41542e31e017dc9b270e878",
+    "verification/dynamics-20261026/capacity/interval_arithmetic.py": "7ad9f68afce208d0135d3aacc0c8406d1494839cee0f124fdd199d4e9e132d58",
+    "verification/dynamics-20261026/capacity/accelerating-signal-peak.md": "3459b860dedf88a165fb0b0b2cf0c31634fe2fa7edd220d90d09dcb3231354af",
+    "verification/dynamics-20261026/capacity/accelerating-peak-certificate.json": "ba0c1b32d72e56042a0d6493fc55c477385a64cd7f5d26be85d62819e6c529f1",
+    "docs/reviews/capacity-20261026.md": "67dd93c23c894ece53e660f7e7abe7e6e10b9225ca05aee42e73cf5cff6f6d09"
+  }
+}
