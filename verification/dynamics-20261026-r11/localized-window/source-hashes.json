@@ -1,0 +1,13 @@
+{
+  "review_date": "2026-10-26",
+  "status": "Independent AI analytic review passed; external PDE review separate",
+  "sha256": {
+    "verification/dynamics-20261026-r11/localized-window/localized-mass-window.md": "5b4d4db58b881aa775677f2eb51ee65a6c2cde7e708c4f05f728203b11ed44d3",
+    "verification/dynamics-20261026-r11/localized-window/check_window_algebra.py": "8d320664c89f1d102a7fdfa1b43a317d3563912f8d0084e2e8ec3dc7e514a1aa",
+    "verification/dynamics-20261026-r11/localized-window/window-algebra-receipt.json": "1f6e6c506bf693340f417665f56a3546d552be638ffbcedcb529dab7512208fd",
+    "docs/reviews/localized-mass-window-20261026.md": "0353ac9bc9109cdef87d9ed8f9af4f652b98ef926cf5bb6444f00e69addff922",
+    "verification/dynamics-20261026-r11/reviews/check_windows_independently.py": "968e9d4311b20d5322656b27c8d2f65042444dc479d4dd6bee6fb4c7426daaff",
+    "verification/dynamics-20261026-r11/reviews/independent-localized-window-receipt.json": "3c52348a36cce80a54d68b8a0a877bd7dec97411f5260ff0eafeda2f9506b4f6",
+    "theory/localized-mass-window.md": "380ebcaa8c6488f7871572ae2f505132f3fe2a1294f2b2036dafa7e0725cd3d5"
+  }
+}

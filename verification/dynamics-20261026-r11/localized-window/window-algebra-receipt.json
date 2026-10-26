@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "scope": "exact polynomial and rational identities; analytic PDE claims reviewed separately",
+  "checks": {
+    "stress_derivative": true,
+    "stress_second_derivative": true,
+    "reaction_square_completion": true,
+    "exponential_integral_antiderivative": true,
+    "terminal_cost_coefficient": true,
+    "nonentry_scale_coefficient": true
+  }
+}
