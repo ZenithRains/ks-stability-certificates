@@ -143,4 +143,62 @@ rederives the estimates and independently reconstructs the initial derivatives.
 
 [PR #64](https://github.com/ZenithRains/ks-stability-certificates/pull/64) differentiates the actual static-capacity obstruction along the PDE. Exact interval integration establishes a negative initial reaction-gap derivative throughout `[0.914,1]` at large growth rates. A corrected nonlocal cross term identifies a transverse zero-gap boundary and a local finite-exit theorem. Separately labeled smoothed periodic simulations explore fixed-profile stopping times.
 
-The [Jensen lifetime theorem](../theory/jensen-bad-state-lifetime.md), [moment-generator obstruction](../theory/mean-variance-generator-obstruction.md), and [time-scale constraints](../theory/dynamic-lifetime-constraints.md) record the complementary limits of a time-window strategy. Jensen growth can last any prescribed reaction-time interval when the lower bound and growth rate vary. Reverse-KL growth can coexist with stationary mean and variance at the initial time, including a fixed-floor construction. Separate AI reviews and exact independent programs verify the constructions. These branches were researched in parallel; PR order records integration.
+[PR #65](https://github.com/ZenithRains/ks-stability-certificates/pull/65) adds the [Jensen lifetime theorem](../theory/jensen-bad-state-lifetime.md), [moment-generator obstruction](../theory/mean-variance-generator-obstruction.md), and [time-scale constraints](../theory/dynamic-lifetime-constraints.md). Jensen growth can last any prescribed reaction-time interval when the lower bound and growth rate vary. Reverse-KL growth can coexist with stationary mean and variance at the initial time, including a fixed-floor construction. Separate AI reviews and exact independent programs verify the constructions. These branches were researched in parallel; PR order records integration.
+
+## Uniform local entry and changing growth episodes
+
+The interrupted October 16 candidates were reconstructed and extended on
+October 26. These branches were researched in parallel; the following
+order records their reviewed integration.
+
+[PR #66](https://github.com/ZenithRains/ks-stability-certificates/pull/66)
+proves a [local uniform-norm attraction ball](../theory/endpoint-local-basin.md)
+on the whole space and arbitrary flat tori, with constants uniform for
+alpha in [0,1] at each fixed growth rate and dimension. The proof estimates
+the actual convolution kernel and closes the full nonlinear equation.
+An explicit one-dimensional specialization has two exact scalar replays.
+
+[PR #67](https://github.com/ZenithRains/ks-stability-certificates/pull/67)
+improves [signal-to-density entry](../theory/square-root-signal-entry.md)
+to D sqrt(eta) after time sqrt(eta). Bounded signal velocity keeps its
+gradient small during the waiting interval. Together with #66, zero
+liminf signal deviation implies exponential stabilization for bounded
+trajectories through alpha one.
+
+[PR #68](https://github.com/ZenithRains/ks-stability-certificates/pull/68)
+derives the unique symmetric cubic correction that cancels the entire
+cubic energy derivative. Its [complete quartic remainder](../theory/cubic-normal-form-obstruction.md)
+still gives strict growth on a fixed positive family throughout a
+two-parameter rectangle. Rational Bernstein checks and an independent
+original-PDE reconstruction include all generated harmonics.
+
+[PR #69](https://github.com/ZenithRains/ks-stability-certificates/pull/69)
+constructs a [growing and accelerating signal maximum](../theory/accelerating-signal-peak.md)
+using one smooth positive whole-line initial profile for all
+alpha in [0.914,1] and lambda >= 3000. Exact interval signs and an
+analytic heat-smoothing argument retain the complete diffusion terms.
+
+[PR #70](https://github.com/ZenithRains/ks-stability-certificates/pull/70)
+proves [zero-diffusion stationary rigidity and a finite-growth curvature cost](../theory/steady-rigidity-and-curvature.md).
+A nonconstant positive periodic steady state at alpha<1 must have
+relative Laplacian at least lambda(1-alpha)^2/alpha. Shared density and
+signal maxima and minima force a constant stationary state.
+
+[PR #71](https://github.com/ZenithRains/ks-stability-certificates/pull/71)
+locates a true [zero-velocity signal boundary with positive acceleration](../theory/outward-signal-boundary.md).
+For alpha=0.914 and every lambda >= 3000, nearby smooth initial states
+have signal maxima that first decrease and then increase. This is one
+actual entry into growth in a common positive bounded state class.
+
+[PR #72](https://github.com/ZenithRains/ks-stability-certificates/pull/72)
+derives [exact Jensen/log-gradient cancellation](../theory/log-gradient-compensation.md)
+and a fixed-weight obstruction. At local reaction balance the derivative
+of a density-only gradient weight vanishes from the production coefficient.
+A real elliptic background and high-frequency perturbations then give
+growth for every positive weight fixed independently of the growth rate.
+Independent jet algebra and an analytic review verify the construction.
+
+Each increment has a separate AI mathematical review. The general-data
+coefficient record and external independent PDE review status retain
+their previously stated scopes. The [research package](../verification/dynamics-20261026/README.md)
+provides reproduction commands and source-byte checks.
