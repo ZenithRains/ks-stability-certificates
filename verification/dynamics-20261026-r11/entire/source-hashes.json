@@ -1,0 +1,11 @@
+{
+  "review_date": "2026-10-26",
+  "status": "Independent AI analytic review passed; external PDE review separate",
+  "sha256": {
+    "verification/dynamics-20261026-r11/entire/mismatch-window-and-entire-reduction.md": "8c5f0959266902d3adda1f6c2a4b2085b13971bc08a3d63b0810c6df0150be99",
+    "verification/dynamics-20261026-r11/entire/verify_mismatch_identities.py": "69e145add02f800050f7378ac65c6ee9e1f3bc72f46492d25de1f914c22f5134",
+    "verification/dynamics-20261026-r11/entire/mismatch-identity-receipt.json": "9089ffc15e477d7e6f4727f86626ea22a936e1940e624d0103ef40a6051cc01b",
+    "docs/reviews/mismatch-window-and-entire-reduction-20261026.md": "e98f0b3535502ff8974035826be02082129b388e6e5a96fe42fe35986103afc7",
+    "theory/mismatch-window-and-entire-reduction.md": "73abc8baef0b0685c33226fa07bb096ec79da5e0319ba16f71d5afd86115338f"
+  }
+}

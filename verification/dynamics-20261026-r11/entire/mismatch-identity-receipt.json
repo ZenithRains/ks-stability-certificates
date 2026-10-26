@@ -1,0 +1,16 @@
+{
+  "status": "all exact polynomial identities passed",
+  "identity_count": 7,
+  "checks": [
+    "exact logarithmic PDE identity",
+    "lower logarithmic logistic branch",
+    "upper logarithmic logistic branch",
+    "waiting-time simplification",
+    "lower branch margin numerator",
+    "upper branch margin numerator",
+    "delta versus square-root parameter"
+  ],
+  "analytic_scope": "The PDE comparison, scalar barrier order, occupancy, and compactness arguments require the separate proof review.",
+  "proof_sha256": "8c5f0959266902d3adda1f6c2a4b2085b13971bc08a3d63b0810c6df0150be99",
+  "checker_sha256": "69e145add02f800050f7378ac65c6ee9e1f3bc72f46492d25de1f914c22f5134"
+}
