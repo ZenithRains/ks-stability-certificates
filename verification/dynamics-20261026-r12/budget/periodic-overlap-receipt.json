@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "scope": "Exact finite algebra and rational Taylor certificates; analytic kernel and PDE proof reviewed separately.",
+  "identities": [
+    "exact kernel-overlap hyperbolic identity",
+    "expanded density-gradient coefficient",
+    "mean balance from second moment",
+    "reciprocal-mean identity after clearing denominator",
+    "variance interval identity"
+  ],
+  "witnesses": [
+    {
+      "alpha": "99/100",
+      "period": "1/2",
+      "cosh_upper": "773/767",
+      "sech_lower": "767/773",
+      "positive_contraction_gap_lower": "179/77300"
+    },
+    {
+      "alpha": "999/1000",
+      "period": "1/6",
+      "cosh_upper": "6917/6911",
+      "sech_lower": "6911/6917",
+      "positive_contraction_gap_lower": "923/6917000"
+    },
+    {
+      "alpha": "9999/10000",
+      "period": "1/32",
+      "cosh_upper": "196613/196607",
+      "sech_lower": "196607/196613",
+      "positive_contraction_gap_lower": "136619/1966130000"
+    }
+  ],
+  "source_sha256": {
+    "growth-independent-periodic-stability.md": "289cbe150b5c6e8bc64f4b9478ade38cce025959bed9c5e8fc8ecc4553b85dc1",
+    "verify_periodic_overlap.py": "930d03d2f5865b85b8462d3485438e8d0825a6fd54a8f3d481b0e114ae9179e7"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "review_date": "2026-10-26",
+  "status": "Independent AI analytic review passed; external PDE review separate",
+  "sha256": {
+    "verification/dynamics-20261026-r12/budget/growth-independent-periodic-stability.md": "289cbe150b5c6e8bc64f4b9478ade38cce025959bed9c5e8fc8ecc4553b85dc1",
+    "verification/dynamics-20261026-r12/budget/verify_periodic_overlap.py": "930d03d2f5865b85b8462d3485438e8d0825a6fd54a8f3d481b0e114ae9179e7",
+    "verification/dynamics-20261026-r12/budget/periodic-overlap-receipt.json": "1274ef233b5b6ffa358fabc2fbab56fe530937657528f08a6a240ce56302ac6d",
+    "docs/reviews/growth-independent-periodic-stability-20261026.md": "02eeea200efa7ed17fa41916505f23ead4619a93f5897d733a1b85d105c84afe",
+    "verification/dynamics-20261026-r12/reviews/check_periodic_independently.py": "aa00f0ffca3bff971f55880704b9362f4c7b75affc546044efeb9d17497b2646",
+    "verification/dynamics-20261026-r12/reviews/independent-periodic-receipt.json": "ba3c6b6569993e44fa75daea5f9a9552322b8379d4640987f06b3d8da6363983",
+    "theory/growth-independent-periodic-stability.md": "327841de6990d66bed3e6fdbbf0afcbd457cf806e568b0e97d6d3e8614955377"
+  }
+}
