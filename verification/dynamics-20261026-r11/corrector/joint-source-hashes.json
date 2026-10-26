@@ -1,0 +1,13 @@
+{
+  "review_date": "2026-10-26",
+  "status": "Independent AI analytic review passed; external PDE review separate",
+  "sha256": {
+    "verification/dynamics-20261026-r11/corrector/joint-gradient-weight-obstruction.md": "48f560d231c6c37905a8ae17b1dae1e5f810da06096829e31e6fea489fd91f27",
+    "verification/dynamics-20261026-r11/corrector/verify_joint_weight.py": "ccd74dabebb5f6a93ce9f97ddb6132d61cc9368d6649e93ae2c0e037d1363f11",
+    "verification/dynamics-20261026-r11/corrector/joint-weight-algebra-receipt.json": "29d7b3418921f454c18083e78d0f8f894f2c3c1d3a08ec34fd4930f5a92cd51d",
+    "docs/reviews/joint-gradient-weight-obstruction-20261026.md": "ebe2f692d2bf918089b6020762fae817b8d3349d43cfe11153be8e7d90e32c2f",
+    "verification/dynamics-20261026-r11/reviews/independent_corrector_checks.py": "5ad015f9ce33649ae6265dc303355782b5e2520e200eed9df5c347655c048614",
+    "verification/dynamics-20261026-r11/reviews/independent-joint-weight-receipt.json": "88abcec54282d9e67ac78114f791f61bd931b2567c0e9a6ba47c4a7be32a6d15",
+    "theory/joint-gradient-weight-obstruction.md": "0a89ecc19560991f00c33d0b25bdef15597a080ac5947f0e9c49943ea7756268"
+  }
+}

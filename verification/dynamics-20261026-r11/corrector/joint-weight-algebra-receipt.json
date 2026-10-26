@@ -1,0 +1,70 @@
+{
+  "result": "PASS",
+  "scope": "finite exact algebra; smooth approximation and high-frequency limits are proved in the note",
+  "checks": [
+    {
+      "name": "rectangle signal velocity formula",
+      "status": "exact_identity",
+      "residual_terms": 0
+    },
+    {
+      "name": "zero-width limit equals r(1-r)",
+      "status": "exact_identity",
+      "residual_terms": 0
+    },
+    {
+      "name": "negative endpoint quadratic",
+      "status": "exact_value",
+      "value": "-2/25"
+    },
+    {
+      "name": "endpoint quadratic decreasing for alpha>=9/10",
+      "status": "exact_rational_sign",
+      "value": "11/40",
+      "relation": "> 0"
+    },
+    {
+      "name": "Taylor bound below 9/7",
+      "status": "exact_rational_sign",
+      "value": "1/616",
+      "relation": "> 0"
+    },
+    {
+      "name": "background floor exceeds fixed-box floor",
+      "status": "exact_rational_sign",
+      "value": "29/700",
+      "relation": "> 0"
+    },
+    {
+      "name": "gradient coefficient positive on alpha interval",
+      "status": "exact_rational_sign",
+      "value": "3/5",
+      "relation": "> 0"
+    },
+    {
+      "name": "amplitude leaves density upper box",
+      "status": "exact_rational_sign",
+      "value": "6/25",
+      "relation": "> 0"
+    },
+    {
+      "name": "joint-weight diffusion identity modulo explicit derivative",
+      "status": "exact_identity",
+      "residual_terms": 0
+    },
+    {
+      "name": "joint-weight transport and material-signal coefficient",
+      "status": "exact_identity",
+      "residual_terms": 0
+    },
+    {
+      "name": "shared stationary coefficient",
+      "status": "exact_identity",
+      "residual_terms": 0
+    }
+  ],
+  "source_sha256": {
+    "joint-gradient-weight-obstruction.md": "48f560d231c6c37905a8ae17b1dae1e5f810da06096829e31e6fea489fd91f27",
+    "verify_joint_weight.py": "ccd74dabebb5f6a93ce9f97ddb6132d61cc9368d6649e93ae2c0e037d1363f11"
+  }
+}
