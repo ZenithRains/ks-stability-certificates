@@ -26,10 +26,13 @@ $$
 
 静态方法的最新研究增量分别是[参数开性 PR #57](https://github.com/ZenithRains/ks-stability-certificates/pull/57)、[0.914 上界 PR #58](https://github.com/ZenithRains/ks-stability-certificates/pull/58)和 [0.91301 构造 PR #59](https://github.com/ZenithRains/ks-stability-certificates/pull/59)，均具备独立 AI 数学审查与可复现的精确核验。静态方法的理论目标是确定精确临界值及其极限接触形状。下面的轨道研究考察越过这一方法上界后的真实演化。
 
-[当前轨道研究](verification/dynamics-20261026/README.md)将进入估计与真实 PDE 动力学结合起来；[上一轮成果](verification/dynamics-20261016/README.md)保留最初的有限时间恢复与持续时间定理：
+[当前时间窗口研究](verification/dynamics-20261026-r11/README.md)建立定量进入判据、非收敛所需的持续代价，以及物质坐标中的梯度恒等式。[上一轮动力学成果](verification/dynamics-20261026/README.md)提供局部吸引球与信号增长构造；[首轮动力学成果](verification/dynamics-20261016/README.md)保留有限时间恢复与持续时间定理：
 
 | 结果 | 已建立的范围 |
 | --- | --- |
+| [密度—信号差的窗口判据与完整时间轨道](theory/mismatch-window-and-entire-reduction.md) | 在任意维数、固定增长率与轨道正上下界下，$\|u-v\|_\infty$ 的时间积分足够小就能进入局部吸引球。保留精确 Logistic 恢复后，等待时间独立于密度上界，随正下界 $a$ 的倒数仅按 $\log(1/a)$ 增长。非收敛轨道必须在每个窗口保持明确的正占用时间，并可抽出带空间非恒定见证的完整时间轨道。 |
+| [周期总质量窗口](theory/periodic-mass-window-entry.md)与[全空间局部质量窗口](theory/localized-mass-window.md) | 固定周期域上，两次总质量观测精确给出加权平方偏差平均值。一维全空间的趋化通量恒等式给出 $R^{-2}$ 局部化误差，进而由两次局部质量观测检验终点信号是否进入稳定区域。两类判据均在各自假设下覆盖 $\alpha\in[0,1]$。 |
+| [联合密度—信号梯度权的限制](theory/joint-gradient-weight-obstruction.md)与[物质坐标梯度阻尼](theory/material-coordinate-damping.md) | 对每个固定 $\alpha\in[0.9,1)$，每个固定正 $C^2$ 联合梯度权都有增长反例。流映射的 Jacobian 则给出依赖演化历史的权重，精确留下 $(1-\alpha)u$ 梯度阻尼；证明同时列出信号交叉项与有限扩散的完整余项。 |
 | [覆盖到 1 的局部吸引球](theory/endpoint-local-basin.md)与[平方根信号进入估计](theory/square-root-signal-entry.md) | 固定增长率和维数后，同一个一致范数局部吸引球覆盖全部 $0\le\alpha\le1$，适用于全空间和任意平坦环面。在密度上界下，信号误差 $\eta$ 在等待 $\sqrt\eta$ 后给出至多 $D\sqrt\eta$ 的密度误差。 |
 | [信号峰增长且加速](theory/accelerating-signal-peak.md)与[从下降转回增长](theory/outward-signal-boundary.md) | 全空间光滑正初值使信号峰在 $0.914\le\alpha\le1$、$\lambda\ge3000$ 下同时增长和加速；固定 $\alpha=0.914$ 时，附近初值产生一次真实的信号最大值先降后升。 |
 | [稳态刚性与曲率代价](theory/steady-rigidity-and-curvature.md) | 密度零扩散稳态方程在平坦环面上只有正常数态；一维全空间的正上下界状态也成立。有限增长率下，非平凡周期稳态必须满足 $\|\Delta u/u\|_\infty\ge\lambda(1-\alpha)^2/\alpha$。 |
@@ -39,7 +42,7 @@ $$
 | [Jensen 增长的持续时间](theory/jensen-bad-state-lifetime.md) | 对每个 $0<\alpha<1$ 和任意指定的反应时间长度，都可选择正光滑周期初值，使该 Jensen 泛函持续增长；初始正下界和增长率按指定长度选择。 |
 | [矩修正的限制](theory/mean-variance-generator-obstruction.md) | 真实光滑状态可以在均值、方差的初始导数均为零时使反向 KL 熵增长。$\alpha=0.914$ 的构造保有固定正密度范围。 |
 
-[时间尺度约束](theory/dynamic-lifetime-constraints.md)给出时间窗对密度界的必要依赖，并区分一次退出与后来重新进入增长。各项结果均附精确重放与独立 AI 审查。固定增长率下，局部吸引球现已统一覆盖到 $\alpha=1$。一般初值研究的目标是通过时间窗净耗散，或有界正完整时间轨道的刚性定理，证明进入该吸引球。上方系数记录保留各自的一般初值范围。
+[时间尺度约束](theory/dynamic-lifetime-constraints.md)给出时间窗对密度界的必要依赖，并区分一次退出与后来重新进入增长。各项结果均附精确重放与独立 AI 审查。窗口判据定量描述了非收敛轨道必须持续支付的代价。一般初值研究的目标是给这一持续代价建立足够小的上界，或证明有界正完整时间轨道的刚性。上方系数记录保留各自的一般初值范围。
 
 ## 研究问题
 

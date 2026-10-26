@@ -202,3 +202,20 @@ Each increment has a separate AI mathematical review. The general-data
 coefficient record and external independent PDE review status retain
 their previously stated scopes. The [research package](../verification/dynamics-20261026/README.md)
 provides reproduction commands and source-byte checks.
+
+
+## Time-window and material-coordinate increments, 2026-10-26
+
+The following branches were researched in parallel. PR numbers record the review and integration order.
+
+[PR #74](https://github.com/ZenithRains/ks-stability-certificates/pull/74) turns the exact logistic total-mass balance into a periodic time-window entry certificate in every dimension. It proves equivalence with recurrence of mean density to one and quantifies the persistent mean deficit required by nonconvergence.
+
+[PR #75](https://github.com/ZenithRains/ks-stability-certificates/pull/75) proves a whole-line counterpart using two coarse mass observations. An exact taxis stress identity gives an R^-2 localization error; temporal signal control synchronizes the estimate at one terminal time.
+
+[PR #76](https://github.com/ZenithRains/ks-stability-certificates/pull/76) derives exact two-branch logistic barriers with density–signal mismatch as input. Its window-entry waiting time is independent of the upper bound and has the necessary logarithmic order in the inverse lower bound. Positive mismatch occupation and a spatially witnessed entire-trajectory reduction identify the remaining global obstacle.
+
+[PR #77](https://github.com/ZenithRains/ks-stability-certificates/pull/77) extends the fixed-gradient-weight obstruction to every positive C2 joint density–signal weight. A smooth background fixes both the local density reaction and signal velocity at zero, preserving positive gradient production for each fixed alpha in [0.9,1).
+
+[PR #78](https://github.com/ZenithRains/ks-stability-certificates/pull/78) derives exact gradient damping in material coordinates. The flow Jacobian gives a history weight; the logistic-surplus representation at zero density diffusion and all finite-diffusion corrections are stated separately.
+
+Each mathematical increment has an independent AI review and exact algebraic replay. External PDE review remains a separate stage. The [research index](../verification/dynamics-20261026-r11/README.md) gives the full scope and commands; its primary-source audit compares the relevant existing methods.
