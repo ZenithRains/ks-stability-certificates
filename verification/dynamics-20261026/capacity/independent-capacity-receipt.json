@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "quadratic_derivative_endpoint_upper_bounds": [
+    "-39065927225475841602243830738530272327279614563957326000051276720313057/129000000000000000000000000000000000000000000000000000000000000000000000",
+    "-37251079389277657809459759538666042259791788224948656686985828978894181/129000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "interpolation_nodes": [
+    "457/500",
+    "19/20",
+    "1"
+  ],
+  "scope": "Independent final rational comparisons; analytic review and author integral replay recorded separately.",
+  "source_sha256": {
+    "accelerating-signal-peak.md": "3459b860dedf88a165fb0b0b2cf0c31634fe2fa7edd220d90d09dcb3231354af",
+    "verify_accelerating_peak.py": "51db91bf4dc2f33a81f307fa5f0af5533dd879c8f41542e31e017dc9b270e878",
+    "interval_arithmetic.py": "7ad9f68afce208d0135d3aacc0c8406d1494839cee0f124fdd199d4e9e132d58",
+    "accelerating-peak-certificate.json": "ba0c1b32d72e56042a0d6493fc55c477385a64cd7f5d26be85d62819e6c529f1"
+  },
+  "independent_checker_sha256": "3f12153d93fde925b8665a1f714fda4ddb4937bc42465802d34d9a6606758557"
+}
