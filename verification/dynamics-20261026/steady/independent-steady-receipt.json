@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "rational_parameter_rows": 3,
+  "scope": "Independent final curvature comparisons; analytic stationary proofs reviewed separately.",
+  "source_sha256": {
+    "steady-rigidity-and-curvature.md": "e8e77f876a3469cfe1abc211dc50cff5b34bbbaf22466e9f72d655f702d19fda",
+    "verify_steady_algebra.py": "17e4fceccc5188c900b072e0ccab015cf5d75b4b4be7360bcf23d1724a979909",
+    "steady-algebra-receipt.json": "956802d5757fb97762c938715b0b95a12d704f07284fdac3f9261d34a31d8d27"
+  },
+  "independent_checker_sha256": "61c33edef360fdd34cae533d6696d648918d1886f13fdd6a83f9d65ea27d2bf1"
+}
