@@ -1,0 +1,13 @@
+{
+  "review_date": "2026-10-26",
+  "status": "Independent AI analytic review passed; external PDE review separate",
+  "sha256": {
+    "verification/dynamics-20261026-r11/corrector/material-coordinate-damping.md": "ea898e93ee12625ba11d4d3a4cc290420bbfb27d57eacb319d743481bf99044a",
+    "verification/dynamics-20261026-r11/corrector/verify_joint_weight.py": "ccd74dabebb5f6a93ce9f97ddb6132d61cc9368d6649e93ae2c0e037d1363f11",
+    "verification/dynamics-20261026-r11/corrector/material-coordinate-algebra-receipt.json": "7a1a6336c4eea859a47bb891826812c9212571e59e4907f7908eb0385a28cb70",
+    "docs/reviews/material-coordinate-damping-20261026.md": "ab92767b22b1a363d55079d39f77427aaf9d89f6282a95b6e6dd418422d86682",
+    "verification/dynamics-20261026-r11/reviews/independent_corrector_checks.py": "5ad015f9ce33649ae6265dc303355782b5e2520e200eed9df5c347655c048614",
+    "verification/dynamics-20261026-r11/reviews/independent-material-receipt.json": "de5c5e7914955c09273a8a46eda36538c4a0e0f26f65a03f11c796ecacb98200",
+    "theory/material-coordinate-damping.md": "4e161d1a4141dc5912ecef90a6ec0cb4354e79786fe66311262ee23c9ccdcdde"
+  }
+}

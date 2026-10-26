@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "arithmetic": "exact rational Laurent polynomials and formal differential jets",
+  "checks": {
+    "material": [
+      "material_log_gradient_damping",
+      "log_density_plus_log_jacobian_balance",
+      "logarithmic_derivative_of_jacobian_representation",
+      "finite_diffusion_jacobian_curvature_correction",
+      "finite_diffusion_history_weight_energy_identity"
+    ]
+  },
+  "sources": {
+    "material-coordinate-damping.md": "ea898e93ee12625ba11d4d3a4cc290420bbfb27d57eacb319d743481bf99044a"
+  },
+  "scope": "Finite algebra only. Smooth-background realization, PDE transfer, and integrability are reviewed separately."
+}

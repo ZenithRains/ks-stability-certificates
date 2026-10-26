@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "scope": "finite exact algebra; smooth approximation and high-frequency limits are proved in the note",
+  "checks": [
+    {
+      "name": "material density times Jacobian source",
+      "status": "exact_identity",
+      "residual_terms": 0
+    },
+    {
+      "name": "finite-diffusion density times Jacobian source",
+      "status": "exact_identity",
+      "residual_terms": 0
+    },
+    {
+      "name": "gradient material damping",
+      "status": "exact_identity",
+      "residual_terms": 0
+    },
+    {
+      "name": "gradient energy material damping",
+      "status": "exact_identity",
+      "residual_terms": 0
+    },
+    {
+      "name": "finite-diffusion material energy modulo explicit derivative",
+      "status": "exact_identity",
+      "residual_terms": 0
+    }
+  ],
+  "source_sha256": {
+    "material-coordinate-damping.md": "ea898e93ee12625ba11d4d3a4cc290420bbfb27d57eacb319d743481bf99044a",
+    "verify_joint_weight.py": "ccd74dabebb5f6a93ce9f97ddb6132d61cc9368d6649e93ae2c0e037d1363f11"
+  }
+}
