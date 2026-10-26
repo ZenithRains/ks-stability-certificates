@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "source_binding_scope": "localized",
+  "scope": "Exact finite Fourier fixtures and series tail; continuum proof reviewed separately.",
+  "phase_sensitive_full_PDE_window_checks": 27,
+  "independent_series_cutoff": 8,
+  "series_bound": "8/5 < S_(2*pi) < 13/8",
+  "source_sha256": {
+    "localized-window/localized-mass-window.md": "5b4d4db58b881aa775677f2eb51ee65a6c2cde7e708c4f05f728203b11ed44d3"
+  }
+}
