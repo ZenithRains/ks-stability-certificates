@@ -1,0 +1,13 @@
+{
+  "review_date": "2026-10-26",
+  "sha256": {
+    "verification/dynamics-20261026/phase/cubic_obstruction_certificate.json": "4a0699099207c42fc11eb95fa322c2726052ec9a85c78003fefbe40f421253a0",
+    "verification/dynamics-20261026/phase/cubic-normal-form-obstruction.md": "cdf36da0ae58d4a6e83ab5572b8e88067a7a9b64916811696766aabd8e287e4a",
+    "verification/dynamics-20261026/phase/verify_cubic_obstruction.py": "144a5a8347986425dda86aaa3f279081bd6ba2143156b85c30ef0386259ccb52",
+    "verification/dynamics-20261026/phase/independent-cubic-certificate.json": "9f400f636f1ef1fb653647763e7ebbbde8f788c99b217a41695fe4eaf9c16099",
+    "verification/dynamics-20261026/phase/check_cubic_certificate_independently.py": "1ec21a14691c5512cad55e7000ead3f2d6f27568598dbacd497f3825fb02a092",
+    "verification/dynamics-20261026/phase/direct-derivative-receipt.json": "37c30e2093e3354270dca545e6f9cd411e2afdff4643749ca2ccb2415fb89489",
+    "verification/dynamics-20261026/phase/check_direct_derivative.py": "b045a0286ea2ffcbbf4608da5644a9066bd93c74259d2c9562c5a9378780c551",
+    "docs/reviews/cubic-normal-form-20261026.md": "5cdb449f04bc76174b3373d1e41c69d381b1cbf7b90ba6ea2d1980aed7347ead"
+  }
+}

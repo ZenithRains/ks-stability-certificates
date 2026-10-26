@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "method": "original density PDE + direct differential + unisolvent Bernstein reconstruction",
+  "total_exact_grid_equalities": 34,
+  "checks": [
+    {
+      "claim": "normal_form_derivative_exceeds_1_over_200",
+      "degree": [
+        3,
+        4
+      ],
+      "unisolvent_exact_equalities": 20,
+      "positive_minimum": "6556769740535575157793/340000000000000000000000"
+    },
+    {
+      "claim": "cubic_energy_positive",
+      "degree": [
+        2,
+        0
+      ],
+      "unisolvent_exact_equalities": 3,
+      "positive_minimum": "567582147/1700000000"
+    },
+    {
+      "claim": "normal_form_energy_less_than_17_over_10_E2",
+      "degree": [
+        2,
+        1
+      ],
+      "unisolvent_exact_equalities": 6,
+      "positive_minimum": "67788171/17000000000"
+    },
+    {
+      "claim": "positive_denominator_0",
+      "degree": [
+        0,
+        0
+      ],
+      "unisolvent_exact_equalities": 1,
+      "positive_minimum": "3"
+    },
+    {
+      "claim": "positive_denominator_1",
+      "degree": [
+        1,
+        0
+      ],
+      "unisolvent_exact_equalities": 2,
+      "positive_minimum": "37/25"
+    },
+    {
+      "claim": "positive_denominator_2",
+      "degree": [
+        1,
+        0
+      ],
+      "unisolvent_exact_equalities": 2,
+      "positive_minimum": "297/425"
+    }
+  ]
+}

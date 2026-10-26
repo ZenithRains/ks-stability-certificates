@@ -1,0 +1,30 @@
+{
+  "method": "unsymmetrized full-PDE vector field and direct cubic differential",
+  "checks": [
+    {
+      "alpha": "9/10",
+      "direct_E2_derivative": "349699/20000000",
+      "direct_E3_derivative": "-8384728687223/1771200000000000",
+      "direct_ENF_derivative": "22584614752777/1771200000000000",
+      "generated_q2_derivative": "194579/4000000",
+      "status": "PASS"
+    },
+    {
+      "alpha": "99/100",
+      "direct_E2_derivative": "1431451/50000000",
+      "direct_E3_derivative": "-29540149469453/4039200000000000",
+      "direct_ENF_derivative": "86098188114547/4039200000000000",
+      "generated_q2_derivative": "1291297/20000000",
+      "status": "PASS"
+    },
+    {
+      "alpha": "1",
+      "direct_E2_derivative": "119469/4000000",
+      "direct_E3_derivative": "-124718849143/15628800000000",
+      "direct_ENF_derivative": "342070427657/15628800000000",
+      "generated_q2_derivative": "53067/800000",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}
