@@ -1,0 +1,24 @@
+{
+  "density_interval": [
+    "53/100",
+    "9/4"
+  ],
+  "signal_interval": [
+    "53/100",
+    "24/25"
+  ],
+  "alpha_interval": [
+    "9/10",
+    "1"
+  ],
+  "gradient_coefficient_upper": "-361/2000",
+  "production_lower_N2_over_pi": "361/20736000",
+  "growth_rate_sequence": "lambda_N=N^4",
+  "weighted_balanced_pair": [
+    "2",
+    "2-1/alpha"
+  ],
+  "weighted_production_coefficient_lower": "(3/5) w(2)",
+  "weighted_scope": "each fixed positive C2 w, independent of lambda",
+  "status": "PASS: displayed rational constants; analytic asymptotic proof separate"
+}
