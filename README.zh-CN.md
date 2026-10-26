@@ -26,16 +26,20 @@ $$
 
 静态方法的最新研究增量分别是[参数开性 PR #57](https://github.com/ZenithRains/ks-stability-certificates/pull/57)、[0.914 上界 PR #58](https://github.com/ZenithRains/ks-stability-certificates/pull/58)和 [0.91301 构造 PR #59](https://github.com/ZenithRains/ks-stability-certificates/pull/59)，均具备独立 AI 数学审查与可复现的精确核验。静态方法的理论目标是确定精确临界值及其极限接触形状。下面的轨道研究考察越过这一方法上界后的真实演化。
 
-[真实演化轨道研究](verification/dynamics-20261016/README.md)开始直接追踪破坏静态判据的 PDE 状态：
+[当前轨道研究](verification/dynamics-20261026/README.md)将进入估计与真实 PDE 动力学结合起来；[上一轮成果](verification/dynamics-20261016/README.md)保留最初的有限时间恢复与持续时间定理：
 
 | 结果 | 已建立的范围 |
 | --- | --- |
+| [覆盖到 1 的局部吸引球](theory/endpoint-local-basin.md)与[平方根信号进入估计](theory/square-root-signal-entry.md) | 固定增长率和维数后，同一个一致范数局部吸引球覆盖全部 $0\le\alpha\le1$，适用于全空间和任意平坦环面。在密度上界下，信号误差 $\eta$ 在等待 $\sqrt\eta$ 后给出至多 $D\sqrt\eta$ 的密度误差。 |
+| [信号峰增长且加速](theory/accelerating-signal-peak.md)与[从下降转回增长](theory/outward-signal-boundary.md) | 全空间光滑正初值使信号峰在 $0.914\le\alpha\le1$、$\lambda\ge3000$ 下同时增长和加速；固定 $\alpha=0.914$ 时，附近初值产生一次真实的信号最大值先降后升。 |
+| [稳态刚性与曲率代价](theory/steady-rigidity-and-curvature.md) | 密度零扩散稳态方程在平坦环面上只有正常数态；一维全空间的正上下界状态也成立。有限增长率下，非平凡周期稳态必须满足 $\|\Delta u/u\|_\infty\ge\lambda(1-\alpha)^2/\alpha$。 |
+| [三次规范修正的限制](theory/cubic-normal-form-obstruction.md)与[对数梯度补偿](theory/log-gradient-compensation.md) | 完全消去三次项后，四次余项仍可使能量增长。Jensen 与对数梯度的精确抵消也存在固定密度范围内的增长反例，并覆盖每个独立于增长率固定的正密度梯度权。 |
 | [逼近 1 的有限时间恢复](theory/finite-time-recovery-near-one.md) | 对明确的正周期初值邻域、$\lambda=100$，以及 $\alpha=0.99,0.999$ 或任意 $\alpha\in[1-10^{-16},1]$，平方偏差先增长，在 $0.02\le t\le0.03$ 全程下降，并在 $t=0.05$ 时降至各自初始值的一半以下。完整 PDE 残差估计控制所有 Fourier 模。 |
 | [容量坏态的动力学](theory/capacity-state-dynamics.md) | 明确的静态障碍剖面在 $0.914\le\alpha\le1$、大增长率下具有严格负的初始反应缺口导数。局部定理证明零缺口边界附近的有限退出；另列的周期数值实验给出固定平滑剖面的事件时间。 |
 | [Jensen 增长的持续时间](theory/jensen-bad-state-lifetime.md) | 对每个 $0<\alpha<1$ 和任意指定的反应时间长度，都可选择正光滑周期初值，使该 Jensen 泛函持续增长；初始正下界和增长率按指定长度选择。 |
 | [矩修正的限制](theory/mean-variance-generator-obstruction.md) | 真实光滑状态可以在均值、方差的初始导数均为零时使反向 KL 熵增长。$\alpha=0.914$ 的构造保有固定正密度范围。 |
 
-[时间尺度约束](theory/dynamic-lifetime-constraints.md)给出时间窗对密度界的必要依赖，并区分一次退出与反复返回。各项结果均附精确重放与独立 AI 审查。下一目标是建立覆盖一类可行轨道的时间窗耗散估计，并明确控制反复增长阶段的代价。
+[时间尺度约束](theory/dynamic-lifetime-constraints.md)给出时间窗对密度界的必要依赖，并区分一次退出与后来重新进入增长。各项结果均附精确重放与独立 AI 审查。固定增长率下，局部吸引球现已统一覆盖到 $\alpha=1$。一般初值研究的目标是通过时间窗净耗散，或有界正完整时间轨道的刚性定理，证明进入该吸引球。上方系数记录保留各自的一般初值范围。
 
 ## 研究问题
 
