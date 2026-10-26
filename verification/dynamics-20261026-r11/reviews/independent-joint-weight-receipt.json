@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "arithmetic": "exact rational Laurent polynomials and formal differential jets",
+  "checks": {
+    "joint": [
+      "full_joint_weight_identity_modulo_spatial_derivative",
+      "reaction_balance_coefficient",
+      "joint_zero_velocity_coefficient_at_density_two",
+      "step_profile_velocity_from_split_kernel_integral",
+      "strict_sign_at_L_one_quarter",
+      "geometric_exponential_upper_bound",
+      "fixed_box_and_positive_production_bounds"
+    ]
+  },
+  "sources": {
+    "joint-gradient-weight-obstruction.md": "48f560d231c6c37905a8ae17b1dae1e5f810da06096829e31e6fea489fd91f27"
+  },
+  "scope": "Finite algebra only. Smooth-background realization, PDE transfer, and integrability are reviewed separately."
+}
