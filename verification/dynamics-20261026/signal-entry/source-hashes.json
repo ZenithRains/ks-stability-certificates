@@ -1,0 +1,9 @@
+{
+  "review_date": "2026-10-26",
+  "status": "Independent AI analytic review passed; external PDE review separate",
+  "sha256": {
+    "theory/square-root-signal-entry.md": "bc712e7989b73284dcb631fa4226993cd6b372cec58d0061d555ffc55d19b58d",
+    "theory/endpoint-local-basin.md": "f434a340224df36cc764a6f8d37712b8945f44b4ed6c32cfe28b71a3aebcb708",
+    "docs/reviews/square-root-signal-entry-20261026.md": "353e276abcc70c8320d6c93de08224e955c3d6e48ca9c45cfa4e2e321caca2c8"
+  }
+}
