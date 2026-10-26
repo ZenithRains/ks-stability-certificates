@@ -1,0 +1,11 @@
+{
+  "review_date": "2026-10-26",
+  "sha256": {
+    "verification/dynamics-20261026/entropy/log-gradient-compensation.md": "de7a04f2941776adac606cceafcee05e759bef67035dada94f4b29055a94b328",
+    "verification/dynamics-20261026/entropy/check_log_gradient_constants.py": "f7c315be1d80889d21ca10136986674af99770949b9e396b13b67f3d21a6f097",
+    "verification/dynamics-20261026/entropy/independent_log_gradient_checks.py": "ec906f6672966bb5813388c7a30d26ae7c7b3db1cb45be8e222fc29e666b13a6",
+    "verification/dynamics-20261026/entropy/independent-log-gradient-receipt.json": "5ac11d10b9de75101aeb9c5f6c76f30dfcdb8609e3549a0652ae4896db699552",
+    "verification/dynamics-20261026/entropy/log-gradient-constants.json": "8dcbb6a81bbaef7663f53fad3c5b09acb2daefff6e4a585d7e3023a572b22b15",
+    "docs/reviews/log-gradient-20261026.md": "c0c8e74ea345a9e1e1c4c25f3f032be04a217ee487db92cd9ec56a4a40a00b20"
+  }
+}
