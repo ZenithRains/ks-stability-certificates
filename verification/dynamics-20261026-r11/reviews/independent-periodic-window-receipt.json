@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "source_binding_scope": "periodic",
+  "scope": "Exact finite Fourier fixtures and series tail; continuum proof reviewed separately.",
+  "phase_sensitive_full_PDE_window_checks": 27,
+  "independent_series_cutoff": 8,
+  "series_bound": "8/5 < S_(2*pi) < 13/8",
+  "source_sha256": {
+    "window/periodic-mass-window-entry.md": "94f68fe4b70030b2be28b9dbb559170012d155d2bf43a8301ee4674332d4c057"
+  }
+}
