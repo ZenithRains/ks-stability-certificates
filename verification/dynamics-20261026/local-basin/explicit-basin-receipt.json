@@ -1,0 +1,13 @@
+{
+  "scope": "d=1, lambda=100, alpha in [0,1], R or any circle",
+  "gamma": "19",
+  "nu": "19/8",
+  "C0": "206",
+  "C1": "9064",
+  "K_upper": "4542300",
+  "initial_Linf_radius": "1/10000000000",
+  "density_prefactor": "412",
+  "bootstrap_product_8C0Kdelta": "4678569/6250000",
+  "tube_product_4C0delta": "103/1250000000",
+  "status": "PASS; kernel and PDE estimates have a separate analytic review"
+}

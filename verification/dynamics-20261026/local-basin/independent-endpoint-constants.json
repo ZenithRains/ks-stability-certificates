@@ -1,0 +1,16 @@
+{
+  "scope": "d=1, lambda=100, alpha in [0,1]; R or any circle",
+  "critical_frequency_squared": "9",
+  "gamma": "19",
+  "rate": "19/8",
+  "C0": "206",
+  "C1": "9064",
+  "K_upper": "4542300",
+  "radius": "1/10000000000",
+  "density_prefactor": "412",
+  "bootstrap_product": "4678569/6250000",
+  "tube_product": "103/1250000000",
+  "exp_5_over_4_rational_upper": "2367103406507820164727793026727/678186480628587005423294349312",
+  "exp_5_over_4_upper_below_4": true,
+  "status": "PASS"
+}
