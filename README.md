@@ -1,26 +1,16 @@
-# Keller–Segel Stability Certificates
+# Keller–Segel stability certificates
 
 **English** | [简体中文](README.zh-CN.md)
 
-[![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
-[![Math & Docs: CC BY 4.0](https://img.shields.io/badge/Math%20%26%20Docs-CC%20BY%204.0-lightgrey.svg)](LICENSE-CC-BY-4.0)
-[![Arithmetic: Exact Rational](https://img.shields.io/badge/Arithmetic-Exact%20Rational%20%2F%20Fraction-success.svg)](docs/verification.md)
-[![External PDE Review: Pending](https://img.shields.io/badge/External%20PDE%20Review-Pending-orange.svg)](docs/reviews/external-pde-review-checklist-20261128.md)
+Code: [MIT](LICENSE) · Mathematical text and data: [CC BY 4.0](LICENSE-CC-BY-4.0) ([NOTICE.md](NOTICE.md)) · External PDE review: pending ([review checklist](docs/reviews/external-pde-review-checklist-20261128.md))
 
----
+This repository records human–AI research on uniform exponential stabilization for the parabolic–elliptic logistic Keller–Segel system on $\mathbb{R}^d$, with analytic proofs, exact rational certificates, obstruction theorems, counterexamples, and reproducible verification scripts.
 
-> **The mathematical cliffhanger at the heart of this repository:**
-> For the whole-space logistic parabolic–elliptic Keller–Segel system with chemotaxis strength $\chi$ and logistic damping $\mu$, the classic general-data stabilization threshold is $\mu > 2\chi$ ($\alpha = \chi/\mu < 0.5$), whereas linear stability holds all the way to $\mu > \chi$ ($\alpha < 1$).
->
-> Using exact rational computer-assisted proofs, this repository pushes general-data stabilization bounds (for **all** $\lambda > 0$) to **`0.9128`** (`0.91301` continuum witness) in 1D, **`0.874`** in 2D, **`0.8555`** in 3D, **`0.843`** in 4D, and **`0.783`** in every dimension — and then proves an exact **real-profile homogenization wall**: *every* single-time $(h, c)$ Lyapunov relaxation is rigorously locked out by smooth high-frequency constant-signal oscillations at **1D `23/25 = 0.920`** and **all-$d$ `159/200 = 0.795` (`< 0.80`)**.
->
-> **Yet** under the reaction-dominated dynamics of the very same two-level oscillations, the log-ratio satisfies $\frac{d}{d\tau}\log(s_2/s_1) = -(1-\alpha)(s_2 - s_1) < 0$ and collapses exponentially for **every** $0 < \alpha < 1$. Breaking the static wall is now purely a dynamical problem.
+Write $\alpha = \chi/\mu$. Relative to the classical whole-space bound $\alpha < 1/2$ ($\mu > 2\chi$), the current general-data coefficient certificates valid for every growth rate $\lambda > 0$ reach `0.9128` in dimension $1$, `0.874` for $d \le 2$, `0.8555` for $d \le 3$, `0.843` for $d \le 4$, `0.834` for $d \le 5$, `0.822` for $d \le 7$, `0.8145` for $d \le 9$, and `0.783` in every dimension. Separately, a strict continuum entropy-feasibility witness exists at `0.91301` on the rectangle supplied by the seven-stage shifted calibration in dimension $1$; converting that witness into a general-data PDE endpoint requires a separate PDE acceptance contract. For fixed convex $C^{1,1}$ density entropies $h$ and $c \ge 0$, limiting two-level periodic profiles with $v = Bu$ asymptotically constant on each block yield exact rational duals excluding a uniform positive single-time $(h, c)$ margin as $\lambda \to \infty$ at $\alpha = 23/25$ in dimension $1$ (under the floor-capacity comparison) and at $\alpha = 159/200$ in all dimensions (under the square-capacity comparison). In the fixed-weight reaction-dominated ODE model of Proposition 5, the log-ratio of positive levels decays exponentially for every $0 < \alpha < 1$, motivating time-window and trajectory-level estimates.
 
-[External PDE Review Checklist](docs/reviews/external-pde-review-checklist-20261128.md) · [Even-Radial `d=2,4` Breakthrough](theory/even-radial-d2-d4-20261128.md) · [Multidim Piecewise & Odd-Kernel Proof](theory/generalized-odd-all-d-20261128.md) · [Static Ceilings & Homogenization Wall](theory/static-obstructions-and-homogenization-20261128.md) · [Time-Window Dynamics](verification/dynamics-20261026-r11/README.md) · [PR History](docs/pr-chain.md)
+[External PDE review checklist](docs/reviews/external-pde-review-checklist-20261128.md) · [Even-radial `d=2,4` proof](theory/even-radial-d2-d4-20261128.md) · [Multidimensional piecewise proof](theory/generalized-odd-all-d-20261128.md) · [Static obstructions and homogenization ceilings](theory/static-obstructions-and-homogenization-20261128.md) · [Time-window dynamics](verification/dynamics-20261026-r11/README.md) · [PR history](docs/pr-chain.md)
 
----
-
-## The Problem
+## Research problem
 
 Consider the parabolic–elliptic logistic Keller–Segel system on $\mathbb{R}^d$:
 
@@ -38,80 +28,61 @@ $$
 u_t = \Delta u - \alpha\lambda\nabla\cdot(u\nabla v) + \lambda u(1 - u), \qquad v = Bu.
 $$
 
-**Long-term research goal:** Establish uniform exponential stabilization ($\|u(t)-1\|_\infty + \|v(t)-1\|_{W^{1,\infty}} \le Ce^{-\omega t}$) whenever $\alpha < 1$ ($\mu > \chi$) for global bounded classical solutions on $\mathbb{R}^d$, in every dimension $d \ge 1$ and for **every** growth rate $\lambda > 0$, from general initial data $u_0 \in BUC(\mathbb{R}^d)$ with $\inf_{\mathbb{R}^d} u_0 > 0$. Full hypotheses are fixed in [docs/model.md](docs/model.md).
+The long-term objective is to establish uniform exponential stabilization $\|u(t)-1\|_\infty + \|v(t)-1\|_{W^{1,\infty}} \le C e^{-\omega t}$ ($t \ge 1$, with $C, \omega > 0$ depending on the dimension, parameters, and initial datum) whenever $\alpha < 1$ ($\mu > \chi$) for global bounded classical solutions on $\mathbb{R}^d$, in every dimension $d \ge 1$ and for every $\lambda > 0$, from bounded uniformly continuous initial data $u_0 \in BUC(\mathbb{R}^d)$ with $\inf_{\mathbb{R}^d} u_0 > 0$. Full model hypotheses are fixed in [docs/model.md](docs/model.md).
 
-> **Verification discipline:** Every new endpoint in this repository is checked in **exact rational arithmetic** (zero floating-point acceptance) and replayed by an independent pure-stdlib `fractions.Fraction` verifier. Throughout this repository, `algebra-certified` (finite arithmetic contract verified) and `pde_reviewed: false` (independent external human PDE review pending) are kept strictly separate.
+Each coefficient certificate is checked in exact rational arithmetic without floating-point acceptance and replayed by an independent `fractions.Fraction` script. Throughout this repository, `algebra-certified` records that the finite arithmetic checks pass, while `pde_reviewed: false` records that external human PDE review remains pending.
 
----
+## General-data coefficient certificates and static ceilings
 
-## Frontier Progress Across Dimensions
+Each coefficient certificate below applies to every $\lambda > 0$ and every $0 < \alpha \le \alpha_{\max}$, assuming a global bounded classical solution with $u_0 \in BUC(\mathbb{R}^d)$ and $\inf_{\mathbb{R}^d} u_0 > 0$.
 
-Every general-data row below applies for **all $\lambda > 0$**, $u_0 \in BUC(\mathbb{R}^d)$ with $\inf u_0 > 0$, under the explicit contract hypothesis of a global bounded classical solution, covering every $0 < \alpha \le \alpha_{\max}$.
+| Dimension | Classical bound | Prior record (Oct 2026) | Current exact endpoint | Static ceiling (specified mechanism) | Contract and proof |
+| --- | --- | --- | --- | --- | --- |
+| $d = 1$ | $\alpha < 1/2$ | `1141/1250` (`0.9128`) | `1141/1250` (`0.9128`) | `457/500` (`0.914`, static floor-feedback); `23/25` (`0.920`, real-profile $(h, c)$) | [1D piecewise contract](docs/contract-piecewise-1d.md) · [Proof](theory/piecewise-floor-09128.md) |
+| $1 \le d \le 2$ | $\alpha < 1/2$ | `169/200` (`0.845`, via $d \le 3$) | `437/500` (`0.874`) | — | [Even-radial contract](docs/contract-even-radial.md) · [Proof](theory/even-radial-d2-d4-20261128.md) |
+| $1 \le d \le 3$ | $\alpha < 1/2$ | `169/200` (`0.845`) | `1711/2000` (`0.8555`) | — | [Multidim piecewise contract](docs/contract-piecewise-multidim.md) · [Proof](theory/generalized-odd-all-d-20261128.md) |
+| $1 \le d \le 4$ | $\alpha < 1/2$ | `33/40` (`0.825`, via $d \le 5$); `409/500` (`0.818`, dedicated $d \le 4$) | `843/1000` (`0.843`) | — | [Even-radial contract](docs/contract-even-radial.md) · [Proof](theory/even-radial-d2-d4-20261128.md) |
+| $1 \le d \le 5$ | $\alpha < 1/2$ | `33/40` (`0.825`) | `417/500` (`0.834`) | — | [Multidim piecewise contract](docs/contract-piecewise-multidim.md) · [Proof](theory/generalized-odd-all-d-20261128.md) |
+| $1 \le d \le 7$ | $\alpha < 1/2$ | `81/100` (`0.810`) | `411/500` (`0.822`) | — | [Multidim piecewise contract](docs/contract-piecewise-multidim.md) · [Proof](theory/generalized-odd-all-d-20261128.md) |
+| $1 \le d \le 9$ | $\alpha < 1/2$ | `403/500` (`0.806`) | `1629/2000` (`0.8145`) | — | [Multidim piecewise contract](docs/contract-piecewise-multidim.md) · [Proof](theory/generalized-odd-all-d-20261128.md) |
+| All $d \ge 1$ | $\alpha < 1/2$ | `1563/2000` (`0.7815`) | `783/1000` (`0.783`) | `79/100` (frozen $c=0$ criterion); `159/200` (`0.795`, real-profile $(h, c)$) | [Multidim piecewise contract](docs/contract-piecewise-multidim.md) · [Ceiling](theory/static-obstructions-and-homogenization-20261128.md) |
 
-| Dimension | Classic Benchmark | Prior `v0.1.0` / Oct-2026 Record | **Current Exact Record** | Gain over Prior | Exact Static Ceiling | Contract & Independent Replay |
-| --- | :---: | :---: | :---: | :---: | :---: | --- |
-| **$d = 1$** | `0.500` | `1141/1250` (`0.9128`)<br>*continuum witness `0.91301`* | **`1141/1250`** (`0.9128`)<br>*witness **`91301/100000`** (`0.91301`)* | — | `0.914` (free measure)<br>**`23/25 = 0.920`** (real profile) | [1D Piecewise](docs/contract-piecewise-1d.md) · [0.91301 Witness](theory/shifted-positive-continuum-091301.md) |
-| **$1 \le d \le 2$** | `0.500` | `169/200` (`0.8450`, via $d\le 3$) | **`437/500`** (`0.8740`) | **`+0.0290`** | — | [Even-Radial Contract](docs/contract-even-radial.md) · [Proof](theory/even-radial-d2-d4-20261128.md) |
-| **$1 \le d \le 3$** | `0.500` | `169/200` (`0.8450`) | **`1711/2000`** (`0.8555`) | **`+0.0105`** | — | [Multidim Piecewise](docs/contract-piecewise-multidim.md) · [Proof](theory/generalized-odd-all-d-20261128.md) |
-| **$1 \le d \le 4$** | `0.500` | `33/40` (`0.8250`, via $d\le 5$)<br>`409/500` (`0.8180`, old $d\le 4$) | **`843/1000`** (`0.8430`) | **`+0.0180`**<br>*(`+0.0250` vs old $d\le 4$)* | — | [Even-Radial Contract](docs/contract-even-radial.md) · [Proof](theory/even-radial-d2-d4-20261128.md) |
-| **$1 \le d \le 5$** | `0.500` | `33/40` (`0.8250`) | **`417/500`** (`0.8340`) | **`+0.0090`** | — | [Multidim Piecewise](docs/contract-piecewise-multidim.md) · [Proof](theory/generalized-odd-all-d-20261128.md) |
-| **$1 \le d \le 7$** | `0.500` | `81/100` (`0.8100`) | **`411/500`** (`0.8220`) | **`+0.0120`** | — | [Multidim Piecewise](docs/contract-piecewise-multidim.md) · [Proof](theory/generalized-odd-all-d-20261128.md) |
-| **$1 \le d \le 9$** | `0.500` | `403/500` (`0.8060`) | **`1629/2000`** (`0.8145`) | **`+0.0085`** | — | [Multidim Piecewise](docs/contract-piecewise-multidim.md) · [Proof](theory/generalized-odd-all-d-20261128.md) |
-| **All $d \ge 1$** | `0.500` | `1563/2000` (`0.7815`) | **`783/1000`** (`0.7830`) | **`+0.0015`** | `79/100` (local $c=0$)<br>**`159/200 = 0.795`** (real profile) | [Multidim Piecewise](docs/contract-piecewise-multidim.md) · [Ceiling](theory/static-obstructions-and-homogenization-20261128.md) |
+Every coefficient certificate in this table has arithmetic status `algebra-certified` and independent `Fraction` replay; `pde_reviewed` remains `false` pending external human review. Separately, [theory/shifted-positive-continuum-091301.md](theory/shifted-positive-continuum-091301.md) constructs a strict continuum entropy-feasibility witness at $\alpha = 91301/100000 = 0.91301$ on the rectangle produced by the seven-stage shifted calibration; a separate accepted PDE contract is required for a general-data PDE claim.
 
-*Status of every row above: `algebra-certified` + independent pure-stdlib `Fraction` replay (`0` discrepancies) + dual-AI adversarial audit; `pde_reviewed: false` (external human review pending).*
+## Summary of recent methods and obstructions (2026-11-28)
 
-### Research Map: From Classic Thresholds to the Static Wall & Dynamical Frontier
+### Multidimensional piecewise $C^{1,1}$ entropy and `F = 0` positive potential
 
-```mermaid
-flowchart LR
-    A["Classic Benchmark<br/>alpha < 0.5 (mu > 2 chi)"] --> B["Scalar & Joint Entropy<br/>all-d 0.7815 · 1D 0.9128"]
-    B --> C["Piecewise C^{1,1} + F=0 Potential<br/>+ Generalized Odd/Even Bessel"]
-    C --> D["New General-Data Records<br/>2D 0.874 · 3D 0.8555 · 4D 0.843<br/>5D 0.834 · 7D 0.822 · 9D 0.8145 · all-d 0.783"]
-    B --> E["1D Continuum Witness<br/>0.91301 < alpha_* <= 0.914"]
-    D --> F["Exact Static Obstructions<br/>B^2 Absorption · Linear Dilution · Bregman<br/>Real-Profile Wall: 1D 0.920 & all-d 0.795"]
-    E --> F
-    F --> G["Open Dynamical Frontier (0.92 -> 1)<br/>Time-Window Net Dissipation<br/>Entire-Trajectory Rigidity · Large-lambda PDE"]
-```
+For the localized weighted functional $\mathcal{E}_y(t) = \int_{\mathbb{R}^d} \phi_y(x)\big[h(u) + \frac{c}{2}(u-1)(v-1)\big]\,dx$ ($c \ge 0$), taking $F = 0$ absorbs the chemotactic gradient term directly through $G'(r) \ge c\alpha M + m_0$ in any dimension $d \ge 1$ without a Bochner trace penalty. Combining this with piecewise cubic $C^{1,1}$ convex entropies and a generalized odd-dimensional radial dual with free polynomial weight $g_0(r)$ (closed-form rational factorial moments and polynomial divisibility $W_D \mid N$ for $D \in \{3, 5, 7, 9\}$) yields the five certificates in `certificates-piecewise-multidim/` (`1,027` conditions over `2,289` Bernstein leaves). See [theory/generalized-odd-all-d-20261128.md](theory/generalized-odd-all-d-20261128.md) and [docs/reviews/generalized-odd-all-d-20261128.md](docs/reviews/generalized-odd-all-d-20261128.md).
 
----
+### Even-dimensional Jensen–Bessel and Riccati bounds ($d = 2, 4$)
 
-## Key Breakthroughs & Exact Obstructions (2026-11-28)
+For $d = 2$, $\mathrm{K}_0(r)$ has a logarithmic singularity at the origin (while $r\mathrm{K}_0(r) \to 0$). A shared 96-panel Jensen integral lower bound for $e^r\mathrm{K}_0(r)$ and $e^r\mathrm{K}_1(r)$ (with rational odd-degree Taylor coefficients) is combined with backward-Riccati rational lower bounds for $L_D = \mathrm{K}_{D/2}/\mathrm{K}_{D/2-1}$:
 
-### 1. Unified Multidimensional Piecewise $C^{1,1}$ Entropy + `F = 0` Positive Potential
-Adding the nonlocal potential $\frac{c}{2}\int \phi_y(u-1)(v-1)\,dx$ ($c \ge 0$) with $F = 0$ absorbs the multidimensional chemotactic gradient directly via $G'(r) \ge c\alpha M + m_0$, avoiding higher-order Bochner trace penalties while pairing with piecewise cubic $C^{1,1}$ entropies. Unlocking the free polynomial radial dual weight $g_0(r)$ in odd dimensions $D \in \{3, 5, 7, 9\}$ (exact closed-form factorial moments, `W_D | N` origin divisibility) upgrades every odd-dimensional and all-dimensional record simultaneously (`5` new certificates, `1,027` checks, `2,289` Bernstein leaves, `0` replay discrepancies). See [theory/generalized-odd-all-d-20261128.md](theory/generalized-odd-all-d-20261128.md).
-
-### 2. Even-Dimensional Jensen–Bessel & Riccati Certification ($d = 2, 4$)
-Because the 2D radial Bessel weight $w_2(r) = r\mathrm{K}_0(r)$ has a logarithmic singularity that admits no global algebraic ODE subsolution, we pair a shared **96-panel Jensen integral lower bound** for $e^r\mathrm{K}_0(r)$ and $e^r\mathrm{K}_1(r)$ (using odd-degree Taylor lower bounds) with exact backward-Riccati rational lower bounds:
-- $d = 2$: $\ell_2(r) = 1 + \frac{r+1/2}{2r^2+3r/2+1/32}$ (strictly positive residual $\frac{320(r-1/5)^2+21/5}{r(64r^2+48r+1)^2}$), driving $d \le 2$ up **`+0.0290`** to **`437/500 = 0.874`**.
-- $d = 4$: $\ell_4(r) = 1 + \frac{3}{2r} + \frac{3}{8r(r+1)}$ (4th-order exact match, residual $\frac{15}{64r^2(r+1)^2}$), driving $d \le 4$ to **`843/1000 = 0.843`**.
+- $d = 2$: $\ell_2(r) = 1 + \frac{r+1/2}{2r^2+3r/2+1/32}$, with positive Riccati residual $\frac{320(r-1/5)^2+21/5}{r(64r^2+48r+1)^2}$; paired with the piecewise-entropy certificate, this yields $\alpha \le 437/500 = 0.874$ for $1 \le d \le 2$.
+- $d = 4$: $\ell_4(r) = 1 + \frac{3}{2r} + \frac{3}{8r(r+1)}$, with positive Riccati residual $\frac{15}{64r^2(r+1)^2}$; paired with the piecewise-entropy certificate, this yields $\alpha \le 843/1000 = 0.843$ for $1 \le d \le 4$.
 
 See [theory/even-radial-d2-d4-20261128.md](theory/even-radial-d2-d4-20261128.md) and [docs/reviews/even-radial-d2-d4-20261128.md](docs/reviews/even-radial-d2-d4-20261128.md).
 
-### 3. Five Exact Static Obstructions & The Real-Profile Homogenization Wall
-Why can't cleverer single-time spatial inequalities push $(h, c)$ Lyapunov functionals past `0.920` in 1D or `0.80` in all dimensions? Five exact negative results close off the static landscape:
+### Static obstructions and real-profile homogenization ceilings
 
-1. **Two-Line Static $B^2$ Absorption** ([theory/b2-potential-absorption.md](theory/b2-potential-absorption.md)): Restricting the extra resolvent variable to $w = r$ on the gradient diagonal and $w = 1$ in the algebraic dissipation collapses any static $(u, v, B^2 u)$ product-box criterion back to $(u, v)$ with identical margin $\delta$.
-2. **Linear-Moment Dilution Obstruction** ([Theorem 1](theory/static-obstructions-and-homogenization-20261128.md)): Adding $\mathbb{E}[u(1-u)]=0$ and $\mathbb{E}[u-v]=0$ to static measure relaxations leaves the infimal dissipation ratio completely unchanged via near-$(1,1)$ dilution atoms.
-3. **Bregman Domination of Jensen Resolvent Bounds** ([Theorem 2](theory/static-obstructions-and-homogenization-20261128.md)): Every convex integral Jensen gap $\int(\psi(u)-\psi(v))\,dx \ge 0$ is pointwise weakly dominated by the existing monotone multiplier $\int \psi'(v)(u-v)\,dx$ with nonnegative gap $D_\psi(u\|v)$.
-4. **Boundary-Layer Obstruction for Non-Separable Couplings** ([Theorem 3](theory/static-obstructions-and-homogenization-20261128.md)): Any bounded non-separable coupling $A(v)(u-1)+b(v)$ either degenerates to $A \equiv 0$ (under separate convexity) or induces a negative comparison-bound increment near $V = 1/K$ at the density floor $u = a$.
-5. **Real-Profile Constant-$v$ Homogenization Ceilings** ([Theorem 4](theory/static-obstructions-and-homogenization-20261128.md)): Explicit smooth growing-period periodic profiles with fine two-level oscillations at exact conditional balance $\mathbb{E}[u - v \mid v = r] = 0$ yield `Fraction`-certified homogenization duals excluding uniform positive single-time $(h, c)$ margins at **1D `23/25 = 0.920`** (`31` pairs, `64` continuum traces $\le 0$) and **all-$d$ `159/200 = 0.795 < 0.80`** (`39` pairs, `82` continuum traces $\le 0$).
+Five negative results delimit single-time $(h, c)$ Lyapunov criteria:
 
-Meanwhile, in the fixed-weight constant-$v$ reaction–taxis ODE ([Proposition 5](theory/static-obstructions-and-homogenization-20261128.md)), the log-ratio collapses exponentially for **all** $0 < \alpha < 1$, sharpening the contrast between single-time entropy functionals and genuine multi-time dynamics.
+1. Static $B^2$ potential absorption ([theory/b2-potential-absorption.md](theory/b2-potential-absorption.md)): Evaluating the $(1, 1)$ gradient matrix entry on $w = r$ and the algebraic dissipation density at $w = 1$ reduces the stated 1D product-box $(u, v, B^2 u)$ static criterion to $(u, v)$ with the same margin $\delta$.
+2. Linear-moment dilution obstruction ([Theorem 1](theory/static-obstructions-and-homogenization-20261128.md)): For an interior equilibrium $0 < a < 1 < \min(M, V)$ and any integrand $J$ vanishing to order at least $2$ at $(1, 1)$, adding $\mathbb{E}[u(1-u)]=0$ and $\mathbb{E}[u-v]=0$ to static measure relaxations leaves the infimal dissipation ratio unchanged via near-$(1,1)$ dilution atoms.
+3. Bregman domination of Jensen resolvent bounds ([Theorem 2](theory/static-obstructions-and-homogenization-20261128.md)): For $V \le M$ and convex $C^1$ $\psi$ with $\psi(1) = \psi'(1) = 0$, the subtracted Jensen integrand satisfies $-[\psi(u)-\psi(v)] \le -\psi'(v)(u-v)$ pointwise (with nonnegative Bregman gap $D_\psi(u\|v)$), so adding integral Jensen gaps yields no improvement over the monotone multiplier $\psi'(v)(u-v)$ on periodic domains or $\mathbb{R}^d$ with vanishing boundary flux.
+4. Local boundary-layer obstruction for non-separable couplings ([Theorem 3](theory/static-obstructions-and-homogenization-20261128.md)): For $\Psi_{\rm ex}(u,v)=A(v)(u-1)+b(v)$, joint convexity of the added term itself forces $A \equiv 0$; under total convexity with $A' \le 0$ and $\partial_v \Psi_{\rm ex} \ge 0$ on $V = 1/K$, any nontrivial bounded $A$ produces a negative comparison-bound increment somewhere on the strip $u = a$, $r \in (r_0, 1/K)$.
+5. Real-profile constant-$v$ homogenization ceilings ([Theorem 4](theory/static-obstructions-and-homogenization-20261128.md)): Smooth growing-period periodic profiles whose limiting two-level mixtures satisfy exact conditional balance $\mathbb{E}[u-v \mid v=r]=0$ (with $v = Bu$ approaching a constant on each block) yield `Fraction`-certified duals excluding a uniform positive single-time margin as $\lambda \to \infty$ for fixed convex $C^{1,1}$ $h$ and $c \ge 0$ over smooth profiles in the stated comparison rectangles: at $\alpha = 23/25 = 0.920$ in dimension $1$ (floor-capacity comparison; `31` pairs, `64` one-sided continuum traces $\le 0$) and at $\alpha = 159/200 = 0.795$ in all dimensions (square-capacity comparison; `39` pairs, `82` one-sided continuum traces $\le 0$).
 
----
+In the fixed-weight ODE of [Proposition 5](theory/static-obstructions-and-homogenization-20261128.md), the common signal is the time-dependent weighted mean, and the log-ratio of the largest and smallest positive levels satisfies $\frac{d}{d\tau}\log(s_2/s_1) = -(1-\alpha)(s_2-s_1)$, decaying exponentially for all $0 < \alpha < 1$.
 
-## Open Challenges & Invitations to Collaborate
+## Open problems
 
-We welcome PDE analysts, computer-assisted proof specialists, and numerical experimentalists to tackle three concrete open problems:
+1. Time-window dissipation and entire-trajectory rigidity: Establish finite-window net dissipation or rigidity of bounded positive entire trajectories past $\alpha = 23/25$ in dimension $1$ and $\alpha = 159/200$ in all dimensions (building on [mismatch windows and entire-trajectory reduction](theory/mismatch-window-and-entire-reduction.md), [periodic and localized mass windows](theory/periodic-mass-window-entry.md), and [material-coordinate gradient damping](theory/material-coordinate-damping.md)).
+2. Exact 1D static threshold: Determine $\alpha_* \in (0.91301, 0.914]$ for the shifted-calibration continuous-entropy mechanism, and its limiting contact geometry when a nondegenerate limiting rectangle exists ([theory/positive-margin-parameter-openness.md](theory/positive-margin-parameter-openness.md)). Separately, formalize a PDE acceptance contract for the 1D `0.91301` witness.
+3. External PDE review: Independent human verification of the four shared analytic PDE obligations collected in [docs/reviews/external-pde-review-checklist-20261128.md](docs/reviews/external-pde-review-checklist-20261128.md).
 
-1. **Cross the static wall (`1D > 0.920` and `all-d > 0.795`) via genuine dynamics:** Construct a multi-time / finite-window net dissipation certificate or prove rigidity of bounded positive entire trajectories (building on [mismatch windows & entire-trajectory reduction](theory/mismatch-window-and-entire-reduction.md), [periodic/localized mass windows](theory/periodic-mass-window-entry.md), and [material-coordinate damping](theory/material-coordinate-damping.md)).
-2. **Determine the exact 1D static endpoint $\alpha_* \in (0.91301, 0.914]$ and close the PDE bridge:** Pin down the limiting contact geometry in [0.91301 < alpha_* <= 0.914](theory/positive-margin-parameter-openness.md) and formalize the PDE contract for the 7-stage shifted-floor witness.
-3. **External human PDE sign-off (`pde_reviewed: false` $\to$ `true`):** Review the four shared analytic PDE obligations consolidated in [docs/reviews/external-pde-review-checklist-20261128.md](docs/reviews/external-pde-review-checklist-20261128.md) (whole-space eventual comparison rectangle, radial Bessel origin terms & Jensen–Riccati bounds, weak chain rule at $C^{1,1}$ knots & weighted localization, and $L^\infty \times W^{1,\infty}$ bootstrap).
-
----
-
-## Quick Reproduction
+## Quick reproduction
 
 Run in a Python virtual environment on macOS or Linux:
 
@@ -122,7 +93,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 
-# 1. New 2026-11-28 multidimensional, even-radial, and Phase 3 obstruction verifiers
+# 2026-11-28 multidimensional, even-radial, and obstruction verifiers
 python -m checker_piecewise_multidim --output /tmp/ks-multidim.json
 python -I verification/multidim-20261128/independent_replay.py --output /tmp/ks-multidim-replay.json
 
@@ -131,7 +102,7 @@ python -I verification/even-radial-20261128/independent_replay.py --output /tmp/
 
 python -I verification/beyond-0914-20261128/verify_phase3_theorems.py --output /tmp/ks-phase3-replay.json
 
-# 2. All frozen legacy checkers, unit tests, and repository integrity checks
+# Frozen legacy checkers, unit tests, and provenance checks
 python -m checker --output /tmp/ks-fresh-report.json
 python -m checker_1d --output /tmp/ks-fresh-1d.json
 python -m checker_radial --output /tmp/ks-fresh-radial.json
@@ -144,7 +115,7 @@ python tools/check_import.py
 python tools/check_history.py
 ```
 
-To also replay the 1D `0.91301` continuum witness and `0.914` static ceiling packages:
+To replay the 1D `0.91301` continuum-feasibility witness (see [verification/continuum-20261016/static-ceiling-0914/README.md](verification/continuum-20261016/static-ceiling-0914/README.md) for the separate `0.914` static ceiling replay):
 
 ```sh
 entropy_pkg=verification/continuum-20261016/shifted-positive-091301
@@ -153,11 +124,9 @@ python verification/continuum-20261016/shifted-positive/replay_positive_entropy.
 python verification/continuum-20261016/shifted-positive/verify_primal_independent.py "$entropy_pkg/entropy.json" /tmp/ks-entropy-091301.json --descriptor "$entropy_pkg/descriptor.json" --output /tmp/ks-independent-091301.json
 ```
 
----
+## Frozen reference tracks and prior rounds
 
-## Frozen Reference Registry & Earlier Research Tracks
-
-The original frozen checker (`ks-joint-entropy-v1`) remains untouched and preserves its two reference tracks (verified by `tools/project_status.py --check`):
+The original frozen checker (`ks-joint-entropy-v1`) preserves its two baseline reference tracks (verified by `tools/project_status.py --check`):
 
 <!-- RESULTS:BEGIN -->
 | Track | Exact endpoint | Decimal | Arithmetic | PDE review |
@@ -166,41 +135,37 @@ The original frozen checker (`ks-joint-entropy-v1`) remains untouched and preser
 | Dimensions 1–4 | 403/500 | 0.806 | algebra-certified | pending |
 <!-- RESULTS:END -->
 
-### Earlier Dynamics & Continuum Research (PRs #1–#79)
-
-- **Time-window & trajectory dynamics ([PR #79 index](verification/dynamics-20261026-r11/README.md)):** [Mismatch windows & entire-trajectory reduction](theory/mismatch-window-and-entire-reduction.md), [periodic & localized mass windows](theory/periodic-mass-window-entry.md), [material-coordinate gradient damping](theory/material-coordinate-damping.md), [endpoint local basin through $\alpha=1$](theory/endpoint-local-basin.md), [stationary rigidity & curvature cost](theory/steady-rigidity-and-curvature.md), and [finite-time recovery near $\alpha=1$](theory/finite-time-recovery-near-one.md).
-- **1D continuum optimization & `0.914` ceiling ([PRs #57–#59](docs/pr-chain.md)):** [0.91301 positive entropy](theory/shifted-positive-continuum-091301.md), [0.914 closure obstruction](theory/static-comparison-entropy-ceiling-0914.md), [parameter openness](theory/positive-margin-parameter-openness.md), and [finite-piece completeness](theory/finite-piece-continuum-completeness.md).
-- **Historical reconstruction ([milestones 00–14](history/README.md)):** Preserved byte-for-byte from the classic $\alpha^2\lambda < 16$ small-growth theorem through scalar KL (`0.7199`), four-thirds entropy (`0.75`), joint entropy (`0.78`), Hessian trace (`0.80`), restricted-data criteria covering all $0 < \alpha < 1$ (short-period, slowly varying, small-signal, oscillatory), and the frozen verifier infrastructure ([v0.1.0](docs/releases/v0.1.0.md)).
+- Time-window and trajectory dynamics ([PR #79 index](verification/dynamics-20261026-r11/README.md)): [Mismatch windows and entire-trajectory reduction](theory/mismatch-window-and-entire-reduction.md), [periodic and localized mass windows](theory/periodic-mass-window-entry.md), [material-coordinate gradient damping](theory/material-coordinate-damping.md), [local basin through $\alpha=1$](theory/endpoint-local-basin.md), [stationary rigidity and curvature cost](theory/steady-rigidity-and-curvature.md), and [finite-time recovery near $\alpha=1$](theory/finite-time-recovery-near-one.md).
+- 1D continuum optimization ([PRs #57–#59](docs/pr-chain.md)): [0.91301 positive entropy](theory/shifted-positive-continuum-091301.md), [0.914 closure obstruction](theory/static-comparison-entropy-ceiling-0914.md), [parameter openness](theory/positive-margin-parameter-openness.md), and [finite-piece completeness](theory/finite-piece-continuum-completeness.md).
+- Historical reconstruction ([milestones 00–14](history/README.md)): Preserved source bytes and replay logs from the bounded Neumann-domain small-growth criterion $\alpha^2\lambda < 16$ through scalar KL (`0.7199`), four-thirds entropy (`0.75`), joint entropy (`0.78`), Hessian trace (`0.80`), restricted-data criteria covering $0 < \alpha < 1$, and the initial frozen verifier ([v0.1.0](docs/releases/v0.1.0.md)).
 
 <details>
-<summary><strong>Repository layout & milestone directory</strong></summary>
+<summary>Repository layout</summary>
 
 | Location | Contents |
 | --- | --- |
 | [theory/](theory/) | Analytic proofs, obstruction theorems, research notes, and original proof PDF |
-| [checker_piecewise_multidim/](checker_piecewise_multidim/) & [certificates-piecewise-multidim/](certificates-piecewise-multidim/) | Multidimensional piecewise $C^{1,1}$ entropy + `F=0` positive potential + generalized odd-kernel verifier and records (`all-d`, $d\le 3,5,7,9$) |
-| [checker_even_radial/](checker_even_radial/) & [certificates-even-radial/](certificates-even-radial/) | Even-dimensional Jensen–Bessel + Riccati verifier and records ($d\le 2, 4$) |
-| [verification/beyond-0914-20261128/](verification/beyond-0914-20261128/) | Exact `Fraction` verifier and rational duals for the 1D `23/25` and all-$d$ `159/200` real-profile homogenization ceilings |
-| [checker/](checker/), [checker_1d/](checker_1d/), [checker_radial/](checker_radial/), [checker_odd/](checker_odd/), [checker_potential_1d/](checker_potential_1d/), [checker_piecewise_1d/](checker_piecewise_1d/) | Frozen legacy verifiers and their retained `certificates*/` |
-| [verification/](verification/) | Arithmetic receipts, pure-stdlib `Fraction` independent replays, continuum packages, and dynamics bundles |
-| [docs/](docs/) | Model, contracts, independent review records, external PDE checklist, contribution guide, and roadmap |
-| [milestones/](milestones/) & [history/](history/) | Hash-verified milestones 00–14 and provenance index |
+| [checker_piecewise_multidim/](checker_piecewise_multidim/), [certificates-piecewise-multidim/](certificates-piecewise-multidim/) | Multidimensional piecewise $C^{1,1}$ entropy, `F=0` positive potential, and generalized odd-kernel verifier and certificates (`all-d`, $d\le 3,5,7,9$) |
+| [checker_even_radial/](checker_even_radial/), [certificates-even-radial/](certificates-even-radial/) | Even-dimensional Jensen–Bessel and Riccati verifier and certificates ($d\le 2, 4$) |
+| [verification/beyond-0914-20261128/](verification/beyond-0914-20261128/) | `Fraction` verifier and rational duals for the 1D `23/25` and all-$d$ `159/200` homogenization ceilings |
+| [checker/](checker/), [checker_1d/](checker_1d/), [checker_radial/](checker_radial/), [checker_odd/](checker_odd/), [checker_potential_1d/](checker_potential_1d/), [checker_piecewise_1d/](checker_piecewise_1d/) | Frozen legacy verifiers and retained `certificates*/` |
+| [verification/](verification/) | Arithmetic receipts, independent `Fraction` replays, continuum packages, and dynamics bundles |
+| [docs/](docs/) | Model, contracts, review records, external PDE checklist, contribution guide, and roadmap |
+| [milestones/](milestones/), [history/](history/) | Hash-verified milestones 00–14 and provenance index |
 | [counterexamples/](counterexamples/) | Exact finite-function ceiling witnesses and nonlocal-entropy counterexamples |
 
 </details>
 
----
+## Contributing, licensing, attribution, and citation
 
-## Contributing, Licensing, Attribution & Citation
+Contributions are welcome for parameter improvements, proof simplifications, counterexamples, dynamical closures, and independent review of the obligations in [docs/reviews/external-pde-review-checklist-20261128.md](docs/reviews/external-pde-review-checklist-20261128.md). See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/roadmap.md](docs/roadmap.md).
 
-- **Contribute:** Improve parameter bounds, simplify proofs, add counterexamples, or review an analytic obligation in [docs/reviews/external-pde-review-checklist-20261128.md](docs/reviews/external-pde-review-checklist-20261128.md). See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/roadmap.md](docs/roadmap.md).
-- **Dual License ([NOTICE.md](NOTICE.md)):** Source code and verification software are licensed under the **[MIT License](LICENSE)**; mathematical text, proofs, documentation, and certificate data are licensed under **[CC BY 4.0](LICENSE-CC-BY-4.0)**.
-- **Human–AI Collaboration ([CONTRIBUTORS.md](CONTRIBUTORS.md) · [ATTRIBUTION.md](ATTRIBUTION.md)):**
+Code and verification software are licensed under the [MIT License](LICENSE); mathematical text, proofs, documentation, and structured certificate data are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0) (see [NOTICE.md](NOTICE.md)).
 
 | Contributor | Role |
 | --- | --- |
-| **Ruiyi Zhang** ([@ZenithRains](https://github.com/ZenithRains)) | Project lead, maintainer, and manuscript author; research questions, direction, licensing, and publication decisions |
-| **ChatGPT / Codex (OpenAI)** | AI co-contributor; mathematical exploration, counterexamples, numerical search, exact verifiers, adversarial reviews, and PR history |
-| **Antigravity / Gemini (Google DeepMind)** | AI co-contributor; multidimensional piecewise & `F=0` potential unification, even-dimensional Jensen–Bessel/Riccati bounds, static obstruction & homogenization ceiling proofs, and dual-AI cross-verification |
+| Ruiyi Zhang ([@ZenithRains](https://github.com/ZenithRains)) | Project lead, maintainer, and manuscript author; research questions, direction, licensing, and publication decisions |
+| ChatGPT / Codex (OpenAI) | AI co-contributor; mathematical exploration, counterexamples, numerical search, exact verifiers, adversarial reviews, and PR history |
+| Antigravity / Gemini (Google DeepMind) | AI co-contributor; multidimensional piecewise and `F=0` potential unification, even-dimensional Jensen–Bessel/Riccati bounds, static obstruction and homogenization ceiling proofs, and cross-checks with Codex |
 
-- **Citation:** Use [CITATION.cff](CITATION.cff) (and cite the specific milestone or commit SHA for individual results).
+See [CONTRIBUTORS.md](CONTRIBUTORS.md) and [ATTRIBUTION.md](ATTRIBUTION.md) for detailed provenance, and [CITATION.cff](CITATION.cff) for citation metadata.
