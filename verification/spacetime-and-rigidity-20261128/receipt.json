@@ -1,0 +1,62 @@
+{
+  "auxiliary_sample_identities": {
+    "static_adjoint_U_at_0": "4/5",
+    "static_adjoint_V_at_0": "6/5",
+    "static_adjoint_product_at_min": "-1/25",
+    "velocity_sample_log_deriv": "1811/1300"
+  },
+  "exact_rational_verified": true,
+  "pde_reviewed": false,
+  "rejection_controls": {
+    "invalid_helper_args_rejected": true,
+    "nonpositive_R_rejected_by_validator": true,
+    "tampered_theorem2_rejected_by_validator": true
+  },
+  "schema_version": "spacetime-and-rigidity-20261128-v2",
+  "two_level_inverse_jacobian_counterexample": {
+    "L0_hi_display_float": 0.08430176373713406,
+    "Qfix_hi_display_float": 1.5119945414772338,
+    "Qfix_hi_lt_eight_fifths": true,
+    "alpha": "19/20",
+    "dL_certified_lower_bound": "71/300",
+    "dL_lo_exact_display_float": 0.2666619589977961,
+    "endpoint_gap_certified_lower_bound": "1/5",
+    "endpoint_gap_lo_display_float": 0.22255105570291966,
+    "h2_lo_display_float": 0.3068528194400537,
+    "integrating_factor_display_float": [
+      2.816014217660177,
+      2.900924198117126
+    ],
+    "n_intervals": 80,
+    "p1_0": "1/10",
+    "r_hi_display_float": 0.6571434242610934,
+    "r_hi_lt_two_thirds": true,
+    "rfix_lo_display_float": 2.0508051602812367,
+    "rfix_lo_gt_two": true,
+    "s1_0": "1/5",
+    "s2_0": "49/45",
+    "tau_star_certified_rational_bracket": [
+      "169/40",
+      "989/200"
+    ],
+    "tau_star_display_float": [
+      4.225084029429662,
+      4.944336476343899
+    ],
+    "z_target": "7"
+  },
+  "viscous_speed_and_gap_identities": {
+    "U_pointwise_lower_bound": "1305387/6676670",
+    "W2_plus_Wp2_avg": "3798019815664/11144480572225",
+    "W3_avg": "-2640531/116841725",
+    "W_Wp2_avg": "-4717851/116841725",
+    "diffusion_term_avg": "0",
+    "lemma1_gap_identity_exact_on_positive_fixture": true,
+    "theorem2_exact_on_positive_fixture": true
+  },
+  "zero_diffusion_flux_identities": {
+    "flux_identity_exact": true,
+    "rational_tuples_checked": 3,
+    "tangency_identity_exact": true
+  }
+}
