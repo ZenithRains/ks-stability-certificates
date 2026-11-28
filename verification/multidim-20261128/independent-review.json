@@ -1,0 +1,327 @@
+{
+  "contract_id": "ks-joint-entropy-piecewise-multidim-v1",
+  "pde_reviewed": false,
+  "arithmetic_sha256": "fc8910ec7a055b43fc0a82b932bdfe2c6a02e7705859485d684869ba790d45b0",
+  "contract_sha256": "c93f8dd492d883ab7d64e182ff961873afba39094dba2ebbbd4af1111ec8d75c",
+  "checker_sha256": "6de91fa35e1582aa9638e03c1501793bc22988c84f806e1c82101bda33bcc650",
+  "checker_sources_sha256": {
+    "checker_piecewise_multidim/__init__.py": "76616417f6472485685390b6b0c1527976939d38b7f1af15d9df03ef9483b257",
+    "checker_piecewise_multidim/__main__.py": "29e6d93e040cb305c927500640546b5546d3d0575c36ee27bda0fbf5a62df2c4",
+    "checker_piecewise_multidim/core.py": "be35f73cdefe08538640eb083e873743a9b830114bdcaa4fcb861b6388c0e8d2",
+    "checker_piecewise_multidim/inputs.py": "8b702f30349f831fe109519cb840590f0bd049956ed7d4e259a0eee934280936",
+    "checker_piecewise_multidim/recipe.py": "b7fe540b98f8aa018be85746aa87ab186740374ececa48941a3648541b91f0b8",
+    "checker_piecewise_multidim/signal.py": "5da58040c7125cf13eceb25284d0da70a3f2a8eb799dfc30e43a6e8af9b58c79"
+  },
+  "shared_checker_sha256": "31a82ab00340bf21b900d6cd96b82838fc9019a4a2b6827b9b1c548f8fd57c65",
+  "shared_sources_sha256": {
+    "checker/__init__.py": "f7fe8532eeff6360cf159d1464edbe3f84f104cc28617f831dd99d1ad682c95c",
+    "checker/bernstein.py": "0e7c0df8a95a73cf21525636de96eaba0226b48ceb3ee852b3598db7f104b75a",
+    "checker/inputs.py": "1b8ea472aafd872e05fa608e7d0624abdfc7abfa3a6bf1e70af15fde1f0928dd"
+  },
+  "discrepancies_against_arithmetic": 0,
+  "independent-stdlib-fraction-replayed": "passed",
+  "certificates": [
+    {
+      "certificate": "all-d-0783",
+      "alpha_max": "783/1000",
+      "dimension_bound": "all",
+      "coefficients_sha256": "2dc1a750b043a455b970663bfeeddc586fb90029cf16ad49954e0c7f68e4f68b",
+      "subdivision_sha256": "c277a7d9de87af9eb4de9f16cf3a5179a1b059813466e7d111850740929aeb3b",
+      "comparisons": {
+        "kind": "all-dimension-square",
+        "radicand": "386911/1000000",
+        "root_required": "311009/500000",
+        "radicand_minus_required_square": "1151919/250000000000",
+        "kappa": "811009/1000000",
+        "kappa_minus_alpha": "28009/1000000",
+        "signal_comparison_margin": "3086763/123307000000",
+        "lower_density_comparison_margin": "70472483/12068387000000",
+        "upper_density_margin": "401/10850000",
+        "intermediate_signal_upper_bound": "19575070472483/15875501175000"
+      },
+      "continuous_domain_checks": 201,
+      "joint_rectangle_cells": 170,
+      "subrectangles": 583,
+      "maximum_depth": 10,
+      "minimum_bernstein": "6877109329773/640000000000000000000",
+      "one_sided_equilibrium_curvatures": [
+        "3392141/20000000",
+        "36607859/20000000"
+      ],
+      "equilibrium_orders": {
+        "joint_10_4": 2,
+        "joint_10_5": 2,
+        "joint_11_4": 2,
+        "joint_11_5": 2
+      }
+    },
+    {
+      "certificate": "d-le-3-08555",
+      "alpha_max": "1711/2000",
+      "dimension_bound": "3",
+      "coefficients_sha256": "955fda86390204af1a29d02083c586e4460e90d96e57a73958b8ded2ad20b7be",
+      "subdivision_sha256": "c252a8292596abe505a8d3a2ae5a77cebad2f2633c4e37e33dede009b8032c0c",
+      "comparisons": {
+        "kind": "generalized-odd-polynomial",
+        "kernel_P": [
+          "1"
+        ],
+        "kernel_c": 1,
+        "kernel_mass": "1",
+        "kernel_normalization": "1",
+        "gradient_polynomial": [
+          "2289/1000",
+          "289/1000",
+          "6289/4000"
+        ],
+        "q_coefficients": [
+          "517050055562409/381500000000000",
+          "450093043008121/381500000000000",
+          "25515582904101237/763000000000000",
+          "-444936071669493/4000000000000",
+          "95079231225969/500000000000",
+          "90797666739089/1000000000000",
+          "-24384829217911/31250000000",
+          "1032057313753579/800000000000",
+          "-562448182265699/500000000000",
+          "1184519262362823/2000000000000",
+          "-193431420577979/1000000000000",
+          "153205196977211/4000000000000",
+          "-4207084992603/1000000000000",
+          "49387517/250000000"
+        ],
+        "dual_norm_squared": "10221647907301238520681037131268052022120702547741/3407720907294920889235113942125000000000000000000",
+        "certified_capacity_lower": "37028235688992218530779349761972571078634288131779149/40886591629204954082724148525072208088482810190964000",
+        "capacity_margin": "13014443790700359567659367416949738562139165958283/1022164790730123852068103713126805202212070254774100000",
+        "kappa": "45281/50000",
+        "kappa_minus_alpha": "1253/25000",
+        "signal_comparison_margin": "6177/220850000",
+        "lower_density_comparison_margin": "6317517/1180827850000",
+        "upper_density_margin": "1069/28900000",
+        "intermediate_signal_upper_bound": "2138756317517/1936894775000"
+      },
+      "continuous_domain_checks": 201,
+      "joint_rectangle_cells": 170,
+      "subrectangles": 429,
+      "maximum_depth": 8,
+      "minimum_bernstein": "53386757697607/1075200000000000000000000",
+      "one_sided_equilibrium_curvatures": [
+        "28140779/100000000",
+        "171859221/100000000"
+      ],
+      "equilibrium_orders": {
+        "joint_10_4": 2,
+        "joint_10_5": 2,
+        "joint_11_4": 2,
+        "joint_11_5": 2
+      }
+    },
+    {
+      "certificate": "d-le-5-0834",
+      "alpha_max": "417/500",
+      "dimension_bound": "5",
+      "coefficients_sha256": "cbe03e203129d38c7871c3bb392e4f938559b2dd1d14242e387891d08eacc38b",
+      "subdivision_sha256": "c35b4d65e0c5dec4a4ccf445ed159551624e6da52a23ff05a8145d35aeb62688",
+      "comparisons": {
+        "kind": "generalized-odd-polynomial",
+        "kernel_P": [
+          "1",
+          "1"
+        ],
+        "kernel_c": 3,
+        "kernel_mass": "1",
+        "kernel_normalization": "3",
+        "gradient_polynomial": [
+          "749/125",
+          "749/125",
+          "2247/1000",
+          "1583/1000"
+        ],
+        "q_coefficients": [
+          "6071692758133/10375000000000",
+          "-55088342778413/20750000000000",
+          "3276052130594356727/62167000000000000",
+          "-33528821214183821349/124334000000000000",
+          "53663327615159504001/62167000000000000",
+          "-1771520557114109/1000000000000",
+          "5147937249714357/2000000000000",
+          "-1072086575976039/400000000000",
+          "3892227830282769/2000000000000",
+          "-363816949502737/400000000000",
+          "3521410218733/16000000000",
+          "16411170029841/2000000000000",
+          "-22723102025047/1000000000000",
+          "13395696716657/2000000000000",
+          "-70369801321/80000000000",
+          "90973776843/2000000000000"
+        ],
+        "dual_norm_squared": "8583700028474099840469504939148703231902807971570888897/2536847192602625997683452769468416000000000000000000000",
+        "certified_capacity_lower": "7541144309203026204677174148992109984199337047425828226951/8583700028474099840469504939148703231902807971570888897000",
+        "capacity_margin": "10632318767527182949997480179973387576316016165520426959/858370002847409984046950493914870323190280797157088889700000",
+        "kappa": "87853/100000",
+        "kappa_minus_alpha": "4453/100000",
+        "signal_comparison_margin": "30699/1138300000",
+        "lower_density_comparison_margin": "24084731/4746592700000",
+        "upper_density_margin": "253/8300000",
+        "intermediate_signal_upper_bound": "8340024084731/7326940200000"
+      },
+      "continuous_domain_checks": 201,
+      "joint_rectangle_cells": 170,
+      "subrectangles": 397,
+      "maximum_depth": 8,
+      "minimum_bernstein": "120631829528219/3200000000000000000000",
+      "one_sided_equilibrium_curvatures": [
+        "632461/2500000",
+        "4367539/2500000"
+      ],
+      "equilibrium_orders": {
+        "joint_10_4": 2,
+        "joint_10_5": 2,
+        "joint_11_4": 2,
+        "joint_11_5": 2
+      }
+    },
+    {
+      "certificate": "d-le-7-0822",
+      "alpha_max": "411/500",
+      "dimension_bound": "7",
+      "coefficients_sha256": "0e914b577a19a6cc84da94cdd62b2d65af458aba5bb5d4b3a4aa171c99f2026c",
+      "subdivision_sha256": "7d8ccacefa06b10fda1bb9a27edc75fe92e2298cfe161dcaf89c29ab025ff0ce",
+      "comparisons": {
+        "kind": "generalized-odd-polynomial",
+        "kernel_P": [
+          "3",
+          "3",
+          "1"
+        ],
+        "kernel_c": 15,
+        "kernel_mass": "1",
+        "kernel_normalization": "5/3",
+        "gradient_polynomial": [
+          "1701/50",
+          "1701/50",
+          "687/40",
+          "1167/200",
+          "1589/1000"
+        ],
+        "q_coefficients": [
+          "541344657421/2225000000000",
+          "2707331897619983/841050000000000",
+          "-35323153762472923/1261575000000000",
+          "2552993908151568449/15138900000000000",
+          "-38489065836377033533/75694500000000000",
+          "55864637615633443/62300000000000",
+          "-15189604301069018837/16220250000000000",
+          "56839339498419/100000000000",
+          "-93077887016929/500000000000",
+          "49538029727057/1000000000000",
+          "-51733580115607/1000000000000",
+          "48254779627817/1000000000000",
+          "-12419544416609/500000000000",
+          "29996309643/3906250000",
+          "-740896560203/500000000000",
+          "10969727269/62500000000",
+          "-731636369/62500000000",
+          "42199073/125000000000"
+        ],
+        "dual_norm_squared": "35844289188160653698626022850161878899566928058475240867/9829194108462375860448289059646135871250000000000000000",
+        "certified_capacity_lower": "30941480440289000888939016518391482543094920626441916870663/35844289188160653698626022850161878899566928058475240867000",
+        "capacity_margin": "3450065343623081425167970658743384943741631830444771343/179221445940803268493130114250809394497834640292376204335000",
+        "kappa": "1079/1250",
+        "kappa_minus_alpha": "103/2500",
+        "signal_comparison_margin": "1077/36203750",
+        "lower_density_comparison_margin": "312859/59517276250",
+        "upper_density_margin": "171/4450000",
+        "intermediate_signal_upper_bound": "102750312859/88693800000"
+      },
+      "continuous_domain_checks": 201,
+      "joint_rectangle_cells": 170,
+      "subrectangles": 388,
+      "maximum_depth": 8,
+      "minimum_bernstein": "1261899387214811/204800000000000000000000",
+      "one_sided_equilibrium_curvatures": [
+        "11822711/50000000",
+        "88177289/50000000"
+      ],
+      "equilibrium_orders": {
+        "joint_10_4": 2,
+        "joint_10_5": 2,
+        "joint_11_4": 2,
+        "joint_11_5": 2
+      }
+    },
+    {
+      "certificate": "d-le-9-08145",
+      "alpha_max": "1629/2000",
+      "dimension_bound": "9",
+      "coefficients_sha256": "9ca7772e984ea3688866cf576ee1f83570ad94897e6b7a01a1b96436622ed816",
+      "subdivision_sha256": "febd8bd6ba94fa5b9fb89c6444f3e75aef8c51ad87f06aa9ebad1c7d561ec146",
+      "comparisons": {
+        "kind": "generalized-odd-polynomial",
+        "kernel_P": [
+          "15",
+          "15",
+          "6",
+          "1"
+        ],
+        "kernel_c": 105,
+        "kernel_mass": "1",
+        "kernel_normalization": "7/15",
+        "gradient_polynomial": [
+          "13791/50",
+          "13791/50",
+          "110937/800",
+          "7477/160",
+          "22081/2000",
+          "6371/4000"
+        ],
+        "q_coefficients": [
+          "1660578673111/5565000000000",
+          "-38412372613801787/20465844000000000",
+          "11042792096300233257/341097400000000000",
+          "-3932881422144327721433/24559012800000000000",
+          "260127435028635576707/584738400000000000",
+          "-16991345845650161252527/24559012800000000000",
+          "15628037916919938508151/24559012800000000000",
+          "-2326029405967610537277/6821948000000000000",
+          "1397578351061829617379/13643896000000000000",
+          "-58810959637683/4000000000000",
+          "-56950606293/50000000000",
+          "16754816219301/8000000000000",
+          "-4621582737397/4000000000000",
+          "6600274934379/8000000000000",
+          "-5596860619403/8000000000000",
+          "371330298293/1000000000000",
+          "-447773841807/4000000000000",
+          "76445209509/4000000000000",
+          "-13857941383/8000000000000",
+          "520810137/8000000000000"
+        ],
+        "dual_norm_squared": "2058102129722431760352782312617914867790359935906047444566612091/536289698518207744756699906201465041432084480000000000000000000",
+        "certified_capacity_lower": "7024918943644716682823246488022936317259281328033238491067437267761/8232408518889727041411129250471659471161439743624189778266448364000",
+        "capacity_margin": "382594971636565989736835321764293507853688754003473046544419613/25726276621530397004409778907723935847379499198825593057082651137500",
+        "kappa": "85331/100000",
+        "kappa_minus_alpha": "3881/100000",
+        "signal_comparison_margin": "140607/5859700000",
+        "lower_density_comparison_margin": "21801697/3818098700000",
+        "upper_density_margin": "1401/37100000",
+        "intermediate_signal_upper_bound": "6516021801697/5560167960000"
+      },
+      "continuous_domain_checks": 223,
+      "joint_rectangle_cells": 190,
+      "subrectangles": 492,
+      "maximum_depth": 9,
+      "minimum_bernstein": "22461130189187/12800000000000000000000",
+      "one_sided_equilibrium_curvatures": [
+        "5493341/25000000",
+        "44506659/25000000"
+      ],
+      "equilibrium_orders": {
+        "joint_10_4": 2,
+        "joint_10_5": 2,
+        "joint_11_4": 2,
+        "joint_11_5": 2
+      }
+    }
+  ]
+}
