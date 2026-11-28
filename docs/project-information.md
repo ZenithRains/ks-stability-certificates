@@ -2,13 +2,14 @@
 
 The project studies uniform exponential stabilization in the logistic
 parabolic–elliptic Keller–Segel system. Its research record combines proofs,
-exact arithmetic certificates, counterexamples and a sequence of PRs.
+exact arithmetic certificates, real-profile obstruction theorems,
+counterexamples, and a sequence of PRs.
 
 ## GitHub About metadata
 
 Prepared description:
 
-> Human–AI research on logistic Keller–Segel stability: proofs, exact certificates, method limits and a PR-by-PR research history.
+> Human–AI research on logistic Keller–Segel stability: exact rational certificates across dimensions, real-profile static ceilings, dynamical obstructions, and reproducible proofs.
 
 Prepared topics:
 
@@ -23,32 +24,32 @@ reproducible-research
 ai-assisted-research
 ```
 
-| Field | Publication status on 2026-10-16 |
+| Field | Publication status on 2026-11-28 |
 | --- | --- |
 | English README | Published as the default entry point in [README.md](../README.md) |
 | Simplified Chinese README | Published in [README.zh-CN.md](../README.zh-CN.md) |
-| Contributors | Ruiyi Zhang and ChatGPT / Codex (OpenAI), with bilingual roles in [CONTRIBUTORS.md](../CONTRIBUTORS.md) |
-| About description and topics | Prepared for repository settings |
+| Contributors | Ruiyi Zhang, ChatGPT / Codex (OpenAI), and Antigravity / Gemini (Google DeepMind), with bilingual roles in [CONTRIBUTORS.md](../CONTRIBUTORS.md) |
+| About description and topics | Configured in repository settings |
 
 ## Authorship and citation
 
 [CONTRIBUTORS.md](../CONTRIBUTORS.md) credits Ruiyi Zhang as project lead and
-maintainer and ChatGPT / Codex (OpenAI) as AI research and engineering
-co-contributor. [ATTRIBUTION.md](../ATTRIBUTION.md) records the manuscripts'
-author metadata, AI contributions and reconstruction history. Review records
-identify the reviewer, scope, shared tools and evidence.
+maintainer and both ChatGPT / Codex (OpenAI) and Antigravity / Gemini
+(Google DeepMind) as AI research and engineering co-contributors.
+[ATTRIBUTION.md](../ATTRIBUTION.md) records manuscript authorship, AI
+contributions, and reconstruction history. Review records identify the
+reviewer, scope, shared tools, and evidence.
 
-[CITATION.cff](../CITATION.cff) provides the citation for version `0.1.0`,
-released on 2026-10-15 at commit
-`c6682bc437e8813558d99f66b755888eb36c5853`. Cite the relevant milestone or
-commit with each mathematical result and cite original papers for literature
-results. Future releases update the citation's version, date and commit.
+[CITATION.cff](../CITATION.cff) provides the citation metadata (`0.2.0`,
+2026-11-28). Cite the relevant milestone or commit with each mathematical
+result and cite original papers for literature results.
 
 ## Licensing and access
 
-Code license: owner selection pending. Mathematical text license: owner
-selection pending. [NOTICE.md](../NOTICE.md) records both statuses.
-Repository visibility: private.
+- **Code license:** MIT License ([LICENSE](../LICENSE)).
+- **Mathematical text, proofs, and documentation license:** Creative Commons Attribution 4.0 International ([LICENSE-CC-BY-4.0](../LICENSE-CC-BY-4.0)).
+- **[NOTICE.md](../NOTICE.md)** records the full dual-license scope.
+- **Repository visibility:** Public (authorized by repository owner on 2026-11-28).
 
 ## Continuing maintenance
 
@@ -56,11 +57,8 @@ Repository visibility: private.
 | --- | --- |
 | English and Chinese project introductions | [README.md](../README.md) and [README.zh-CN.md](../README.zh-CN.md); update both versions together |
 | Contributor roles and provenance | [CONTRIBUTORS.md](../CONTRIBUTORS.md) and [ATTRIBUTION.md](../ATTRIBUTION.md) |
-| Current endpoints, scope and arithmetic bindings | [Result registry](../results/registry.json); regenerate the English README table with `python tools/project_status.py` and update the Chinese table from the same registry |
-| Analytic reviews and proof supplements | Dated records in [docs/reviews/](reviews/), linked from the README |
+| Legacy `ks-joint-entropy-v1` endpoints and arithmetic bindings | [Result registry](../results/registry.json); verify the English README table with `python tools/project_status.py --check` |
+| Analytic reviews and external PDE review checklist | Dated records in [docs/reviews/](reviews/), anchored by [external-pde-review-checklist-20261128.md](reviews/external-pde-review-checklist-20261128.md) |
 | Original chronology and source bytes | [History index](../history/index.json) and preserved milestones |
-| Published versions | Release notes and [CITATION.cff](../CITATION.cff), anchored to a commit |
+| Published versions | Release notes and [CITATION.cff](../CITATION.cff) |
 | Research priorities | [Roadmap](roadmap.md) and focused issues or PRs |
-
-The README introduces the project and its entry points. Linked documents
-provide the proofs, evidence and acceptance rules.

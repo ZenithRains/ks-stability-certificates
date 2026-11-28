@@ -2,157 +2,114 @@
 
 [English](README.md) | **简体中文**
 
-本项目记录 logistic Keller–Segel 方程渐近稳定性的 AI 辅助研究过程：从已有的小增长率结果出发，逐步改进充分稳定条件，并保留证明、精确算术证书、反例和每一步对应的 PR。读者可以追踪一个结论如何得到、依赖哪些假设，以及怎样复核它。
+[![代码许可: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
+[![数学文本与文档: CC BY 4.0](https://img.shields.io/badge/Math%20%26%20Docs-CC%20BY%204.0-lightgrey.svg)](LICENSE-CC-BY-4.0)
+[![算术核验: 精确有理数 / Fraction](https://img.shields.io/badge/Arithmetic-Exact%20Rational%20%2F%20Fraction-success.svg)](docs/verification.md)
+[![外部 PDE 独立审查: 待审](https://img.shields.io/badge/External%20PDE%20Review-Pending-orange.svg)](docs/reviews/external-pde-review-checklist-20261128.md)
 
-**研究目标：对具有正空间下确界的有界一致连续初值，在全空间、任意维数和正增长率下，建立全局有界经典解在阻尼大于趋化强度 $\mu>\chi$ 时的一致指数稳定性。** 项目沿两条主线推进：一般初值的系数改进，以及针对受限初值、覆盖完整 $\mu>\chi$ 范围的入域与空间尺度判据。
+---
 
-[一般初值证明](theory/alpha-search-20261015.md) · [最新熵构造](theory/shifted-positive-continuum-091301.md) · [方法上界](theory/static-comparison-entropy-ceiling-0914.md) · [逐 PR 数学复核](docs/reviews/pde-20261015.md) · [研究历史](docs/pr-chain.md) · [参与研究](CONTRIBUTING.md) · [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)
+> **这个仓库最迷人的数学悬念：**
+> 对全空间 $\mathbb{R}^d$ 上带趋化强度 $\chi$ 与 Logistic 阻尼 $\mu$ 的抛物–椭圆 Keller–Segel 方程，经典一般初值稳定阈值止步于 $\mu > 2\chi$（$\alpha = \chi/\mu < 0.5$），而线性稳定性一直延伸到 $\mu > \chi$（$\alpha < 1$）。
+>
+> 借助精确有理数计算机辅助证明，本项目将**任意正增长率 $\lambda > 0$** 下的一般初值认证上界一路推进至：**一维 `0.9128`**（连续体见证 `0.91301`）、**二维 `0.874`**、**三维 `0.8555`**、**四维 `0.843`**、**五维 `0.834`**、**七维 `0.822`**、**九维 `0.8145`** 与**全维 `0.783`**——随后又严格证出一堵**真实剖面均匀化高墙**：无论利用 $v = (I - \Delta)^{-1} u$ 的任何单时刻非局部空间恒等式，一切单时刻 $(h, c)$ Lyapunov 放松都会在 **1D `23/25 = 0.920`** 与 **全维 `159/200 = 0.795`（`< 0.80`）** 被光滑高频常信号振荡剖面彻底锁死。
+>
+> **然而令人着迷的反差在于**：恰恰是这些击败一切单时刻熵泛函的常信号两能级振荡，在反应主导动力学下满足精确对数比定律 $\frac{d}{d\tau}\log(s_2/s_1) = -(1-\alpha)(s_2 - s_1) < 0$，对**全部 $0 < \alpha < 1$** 都会指数坍缩！跨越静态天花板，如今已纯粹聚焦为一场**跨时间动力学之战**。
 
-## 最新进展 — 2026 年 10 月 16 日
+[外部 PDE 专家统一审校清单](docs/reviews/external-pde-review-checklist-20261128.md) · [偶维 `d=2,4` 突破证明](theory/even-radial-d2-d4-20261128.md) · [高维分段与广义奇维核证明](theory/generalized-odd-all-d-20261128.md) · [静态障碍与真实剖面均匀化高墙](theory/static-obstructions-and-homogenization-20261128.md) · [时间窗口动力学轨道](verification/dynamics-20261026-r11/README.md) · [完整 PR 演进史](docs/pr-chain.md)
 
-记 $\alpha=\chi/\mu$。当前一维研究结果如下：
+---
 
-| 研究轨道 | 当前结果 | 证明与验证 |
-| --- | --- | --- |
-| 既有接受规则下的 PDE 系数记录 | $\alpha\le0.9128$ | [证明](theory/piecewise-floor-09128.md) · [接受规则](docs/contract-piecewise-1d.md) |
-| 已认证比较矩形上的全局连续熵 | $\alpha=0.91301$，归一化裕量 $611/250000000=2.444\times10^{-6}$ | [构造](theory/shifted-positive-continuum-091301.md) · [精确重放](verification/continuum-20261016/shifted-positive-091301/README.md) |
-| 静态比较与完整凸熵方法 | 排除每个 $0.914\le\alpha<1$ | [上界定理](theory/static-comparison-entropy-ceiling-0914.md) · [精确重放](verification/continuum-20261016/static-ceiling-0914/README.md) |
+## 核心研究问题
 
-对于有限严格平移校准链与完整连续熵判据组成的方法，记可行系数的上确界为 $\alpha_*$。[参数开性定理](theory/positive-margin-parameter-openness.md)、正裕量构造与方法上界共同给出
-
-$$
-\boxed{0.91301<\alpha_*\le0.914.}
-$$
-
-静态方法的最新研究增量分别是[参数开性 PR #57](https://github.com/ZenithRains/ks-stability-certificates/pull/57)、[0.914 上界 PR #58](https://github.com/ZenithRains/ks-stability-certificates/pull/58)和 [0.91301 构造 PR #59](https://github.com/ZenithRains/ks-stability-certificates/pull/59)，均具备独立 AI 数学审查与可复现的精确核验。静态方法的理论目标是确定精确临界值及其极限接触形状。下面的轨道研究考察越过这一方法上界后的真实演化。
-
-[当前时间窗口研究](verification/dynamics-20261026-r11/README.md)建立定量进入判据、非收敛所需的持续代价，以及物质坐标中的梯度恒等式。[上一轮动力学成果](verification/dynamics-20261026/README.md)提供局部吸引球与信号增长构造；[首轮动力学成果](verification/dynamics-20261016/README.md)保留有限时间恢复与持续时间定理：
-
-| 结果 | 已建立的范围 |
-| --- | --- |
-| [密度—信号差的窗口判据与完整时间轨道](theory/mismatch-window-and-entire-reduction.md) | 在任意维数、固定增长率与轨道正上下界下，$\|u-v\|_\infty$ 的时间积分足够小就能进入局部吸引球。保留精确 Logistic 恢复后，等待时间独立于密度上界，随正下界 $a$ 的倒数仅按 $\log(1/a)$ 增长。非收敛轨道必须在每个窗口保持明确的正占用时间，并可抽出带空间非恒定见证的完整时间轨道。 |
-| [周期总质量窗口](theory/periodic-mass-window-entry.md)与[全空间局部质量窗口](theory/localized-mass-window.md) | 固定周期域上，两次总质量观测精确给出加权平方偏差平均值。一维全空间的趋化通量恒等式给出 $R^{-2}$ 局部化误差，进而由两次局部质量观测检验终点信号是否进入稳定区域。两类判据均在各自假设下覆盖 $\alpha\in[0,1]$。 |
-| [联合密度—信号梯度权的限制](theory/joint-gradient-weight-obstruction.md)与[物质坐标梯度阻尼](theory/material-coordinate-damping.md) | 对每个固定 $\alpha\in[0.9,1)$，每个固定正 $C^2$ 联合梯度权都有增长反例。流映射的 Jacobian 则给出依赖演化历史的权重，精确留下 $(1-\alpha)u$ 梯度阻尼；证明同时列出信号交叉项与有限扩散的完整余项。 |
-| [覆盖到 1 的局部吸引球](theory/endpoint-local-basin.md)与[平方根信号进入估计](theory/square-root-signal-entry.md) | 固定增长率和维数后，同一个一致范数局部吸引球覆盖全部 $0\le\alpha\le1$，适用于全空间和任意平坦环面。在密度上界下，信号误差 $\eta$ 在等待 $\sqrt\eta$ 后给出至多 $D\sqrt\eta$ 的密度误差。 |
-| [信号峰增长且加速](theory/accelerating-signal-peak.md)与[从下降转回增长](theory/outward-signal-boundary.md) | 全空间光滑正初值使信号峰在 $0.914\le\alpha\le1$、$\lambda\ge3000$ 下同时增长和加速；固定 $\alpha=0.914$ 时，附近初值产生一次真实的信号最大值先降后升。 |
-| [稳态刚性与曲率代价](theory/steady-rigidity-and-curvature.md) | 密度零扩散稳态方程在平坦环面上只有正常数态；一维全空间的正上下界状态也成立。有限增长率下，非平凡周期稳态必须满足 $\|\Delta u/u\|_\infty\ge\lambda(1-\alpha)^2/\alpha$。 |
-| [三次规范修正的限制](theory/cubic-normal-form-obstruction.md)与[对数梯度补偿](theory/log-gradient-compensation.md) | 完全消去三次项后，四次余项仍可使能量增长。Jensen 与对数梯度的精确抵消也存在固定密度范围内的增长反例，并覆盖每个独立于增长率固定的正密度梯度权。 |
-| [逼近 1 的有限时间恢复](theory/finite-time-recovery-near-one.md) | 对明确的正周期初值邻域、$\lambda=100$，以及 $\alpha=0.99,0.999$ 或任意 $\alpha\in[1-10^{-16},1]$，平方偏差先增长，在 $0.02\le t\le0.03$ 全程下降，并在 $t=0.05$ 时降至各自初始值的一半以下。完整 PDE 残差估计控制所有 Fourier 模。 |
-| [容量坏态的动力学](theory/capacity-state-dynamics.md) | 明确的静态障碍剖面在 $0.914\le\alpha\le1$、大增长率下具有严格负的初始反应缺口导数。局部定理证明零缺口边界附近的有限退出；另列的周期数值实验给出固定平滑剖面的事件时间。 |
-| [Jensen 增长的持续时间](theory/jensen-bad-state-lifetime.md) | 对每个 $0<\alpha<1$ 和任意指定的反应时间长度，都可选择正光滑周期初值，使该 Jensen 泛函持续增长；初始正下界和增长率按指定长度选择。 |
-| [矩修正的限制](theory/mean-variance-generator-obstruction.md) | 真实光滑状态可以在均值、方差的初始导数均为零时使反向 KL 熵增长。$\alpha=0.914$ 的构造保有固定正密度范围。 |
-
-[时间尺度约束](theory/dynamic-lifetime-constraints.md)给出时间窗对密度界的必要依赖，并区分一次退出与后来重新进入增长。各项结果均附精确重放与独立 AI 审查。窗口判据定量描述了非收敛轨道必须持续支付的代价。一般初值研究的目标是给这一持续代价建立足够小的上界，或证明有界正完整时间轨道的刚性。上方系数记录保留各自的一般初值范围。
-
-## 研究问题
-
-在 $\mathbb R^d$ 上考虑抛物–椭圆系统
+考虑 $\mathbb{R}^d$ 上的抛物–椭圆 Logistic Keller–Segel 系统：
 
 $$
 \begin{cases}
-n_t=\Delta n-\chi\nabla\cdot(n\nabla c)+\lambda n-\mu n^2,\\
--\Delta c+c=n,
+n_t = \Delta n - \chi\nabla\cdot(n\nabla c) + \lambda n - \mu n^2, \\
+-\Delta c + c = n,
 \end{cases}
-\qquad \lambda,\mu,\chi>0.
+\qquad \lambda,\mu,\chi > 0.
 $$
 
-正平衡态为 $n=c=\lambda/\mu$。令 $\alpha=\chi/\mu$、$u=\mu n/\lambda$、$v=\mu c/\lambda$，目标是控制 $u-1$ 的一致范数与 $v-1$ 的 $W^{1,\infty}$ 范数，并得到指数衰减。完整模型及归一化见 [model.md](docs/model.md)。
+令 $\alpha = \chi/\mu$、$u = \mu n / \lambda$、$v = \mu c / \lambda = (I - \Delta)^{-1} u = Bu$，将正平衡态归一化为 $(u, v) = (1, 1)$：
 
-核心困难是将解的正上下界转化为适用于任意振幅的净耗散。已有反例显示，若干 KL 熵与固定正对角 Fourier 二次能量可以瞬时增长；信号比较、联合熵和有限时间入域分别提供了进一步闭合的机制。
+$$
+u_t = \Delta u - \alpha\lambda\nabla\cdot(u\nabla v) + \lambda u(1 - u), \qquad v = Bu.
+$$
 
-本项目把每次研究增量作为一个可检查的记录：新的参数范围、证明修补、失败机制或新方法都可以构成 PR。数值搜索提出候选，固定有理数证书负责有限不等式的接受，解析证明负责将这些不等式连接到 PDE 结论。
+**终极研究目标：** 对任意维数 $d \ge 1$、任意正增长率 $\lambda > 0$，以及任意具有正空间下确界的有界一致连续初值 $u_0 \in BUC(\mathbb{R}^d)$（$\inf_{\mathbb{R}^d} u_0 > 0$），在全局有界经典解前提下，证明只要 $\alpha < 1$（$\mu > \chi$），解就以一致指数速率收敛至平衡态（$\|u(t)-1\|_\infty + \|v(t)-1\|_{W^{1,\infty}} \le Ce^{-\omega t}$）。完整模型与假设固定于 [docs/model.md](docs/model.md)。
 
-## 当前结果与审查状态
+> **学术核验纪律：** 仓库中每一个新端点都经过**零浮点精确有理数验证**与独立纯标准库 `fractions.Fraction` 完整覆盖重放。全仓库严格区分 `algebra-certified`（有限算术合同通过）与 `pde_reviewed: false`（外部人类 PDE 学者独立审查待完成），绝不自动升级为已审定理。
 
-以下一般初值记录适用于任意 $\lambda>0$。假设解是全局有界经典解，$u_0\in BUC(\mathbb R^d)$，且 $\inf u_0>0$。初始偏差使用一致范数描述。表中端点为 $\alpha=\chi/\mu$ 的上界，详细假设固定在 [数学合同](docs/contract.md) 中。
+---
 
-按既有 PDE 接受规则保留的系数记录为：
+## 全维度一般初值进展全景
 
-| 维数 | $\alpha$ 端点 | 证明机制 |
-| --- | --- | --- |
-| 一维 | 1141/1250 = 0.9128 | [密度下界反馈与分段凸熵](theory/piecewise-floor-09128.md) |
-| 二至三维 | 169/200 = 0.845 | [径向 Bessel 校准](theory/radial-refinement-0845.md) |
-| 四至五维 | 33/40 = 0.825 | [奇数维 Bessel 校准](theory/odd-calibrations-20261015.md) |
-| 六至七维 | 81/100 = 0.81 | [奇数维 Bessel 校准](theory/odd-calibrations-20261015.md) |
-| 八至九维 | 403/500 = 0.806 | [奇数维 Bessel 校准](theory/odd-calibrations-20261015.md) |
-| 任意维数 | 1563/2000 = 0.7815 | [维数一致联合熵](theory/alpha-search-20261015.md) |
+下表全部一般初值记录均覆盖**任意 $\lambda > 0$**、$u_0 \in BUC(\mathbb{R}^d)$（$\inf u_0 > 0$）以及对应端点以下的全部 $0 < \alpha \le \alpha_{\max}$。
 
-各行覆盖端点及以下的全部正 $\alpha$。精确算术和分别推导的 AI 解析审查均已完成；外部 PDE 独立审查待完成。原验证器保留以下两条参考轨道：
+| 维数范围 | 经典基准 | 此前 `v0.1.0` / 2026-10 纪录 | **当前精确有理纪录** | 相对旧纪录提升 | 已证精确静态天花板 | 对应合同与证明入口 |
+| --- | :---: | :---: | :---: | :---: | :---: | --- |
+| **$d = 1$** | `0.500` | `1141/1250` (`0.9128`)<br>*连续体见证 `0.91301`* | **`1141/1250`** (`0.9128`)<br>*见证 **`91301/100000`** (`0.91301`)* | — | `0.914`（自由测度）<br>**`23/25 = 0.920`**（真实剖面） | [一维分段合同](docs/contract-piecewise-1d.md) · [0.91301 构造](theory/shifted-positive-continuum-091301.md) |
+| **$1 \le d \le 2$** | `0.500` | `169/200` (`0.8450`, 借用 $d\le 3$) | **`437/500`** (`0.8740`) | **`+0.0290`** | — | [偶维径向合同](docs/contract-even-radial.md) · [证明](theory/even-radial-d2-d4-20261128.md) |
+| **$1 \le d \le 3$** | `0.500` | `169/200` (`0.8450`) | **`1711/2000`** (`0.8555`) | **`+0.0105`** | — | [高维分段合同](docs/contract-piecewise-multidim.md) · [证明](theory/generalized-odd-all-d-20261128.md) |
+| **$1 \le d \le 4$** | `0.500` | `33/40` (`0.8250`, 借用 $d\le 5$)<br>`409/500` (`0.8180`, 旧 $d\le 4$) | **`843/1000`** (`0.8430`) | **`+0.0180`**<br>*（较旧 $d\le 4$ **`+0.0250`**）* | — | [偶维径向合同](docs/contract-even-radial.md) · [证明](theory/even-radial-d2-d4-20261128.md) |
+| **$1 \le d \le 5$** | `0.500` | `33/40` (`0.8250`) | **`417/500`** (`0.8340`) | **`+0.0090`** | — | [高维分段合同](docs/contract-piecewise-multidim.md) · [证明](theory/generalized-odd-all-d-20261128.md) |
+| **$1 \le d \le 7$** | `0.500` | `81/100` (`0.8100`) | **`411/500`** (`0.8220`) | **`+0.0120`** | — | [高维分段合同](docs/contract-piecewise-multidim.md) · [证明](theory/generalized-odd-all-d-20261128.md) |
+| **$1 \le d \le 9$** | `0.500` | `403/500` (`0.8060`) | **`1629/2000`** (`0.8145`) | **`+0.0085`** | — | [高维分段合同](docs/contract-piecewise-multidim.md) · [证明](theory/generalized-odd-all-d-20261128.md) |
+| **全部 $d \ge 1$** | `0.500` | `1563/2000` (`0.7815`) | **`783/1000`** (`0.7830`) | **`+0.0015`** | `79/100`（局部 $c=0$）<br>**`159/200 = 0.795`**（真实剖面） | [高维分段合同](docs/contract-piecewise-multidim.md) · [天花板证明](theory/static-obstructions-and-homogenization-20261128.md) |
 
-<!-- RESULTS:BEGIN -->
-| 维数范围 | 精确端点 | 小数值 | 算术状态 | PDE 审查 |
-| --- | --- | --- | --- | --- |
-| 任意维数 | 1563/2000 | 0.7815 | algebra-certified | pending |
-| 维数 1–4 | 403/500 | 0.806 | algebra-certified | pending |
-<!-- RESULTS:END -->
+*说明：表中每一项均已通过精确有理算术认证（`algebra-certified`）、纯标准库 `Fraction` 独立重放（`0` 偏差）及双 AI 对抗审查；外部人类 PDE 独立审查状态均为 `pde_reviewed: false`。*
 
-它们分别对应 $\mu\ge2000\chi/1563$ 和 $\mu\ge500\chi/403$。短周期、缓变、小信号入域及调制振荡初值在其附加条件下覆盖 $0<\alpha<1$，具体范围见历史 11–13。
+### 研究全景：从经典阈值到静态高墙与动力学前沿
 
-### 一维密度下界与分段凸熵轨道
+```mermaid
+flowchart LR
+    A["经典基准<br/>alpha < 0.5 (mu > 2 chi)"] --> B["标量与联合熵<br/>全维 0.7815 · 1D 0.9128"]
+    B --> C["分段 C^{1,1} 熵 + F=0 正势能<br/>+ 广义奇偶维 Bessel 核"]
+    C --> D["全线新一般初值纪录<br/>2D 0.874 · 3D 0.8555 · 4D 0.843<br/>5D 0.834 · 7D 0.822 · 9D 0.8145 · 全维 0.783"]
+    B --> E["一维连续体见证<br/>0.91301 < alpha_* <= 0.914"]
+    D --> F["五项精确静态阻塞定理<br/>B^2 吸收 · 线性稀释 · Bregman 支配<br/>真实剖面高墙: 1D 0.920 与 全维 0.795"]
+    E --> F
+    F --> G["未解动力学终极战场 (0.92 -> 1)<br/>有限时间窗净耗散<br/>整轨 Liouville 刚性 · 大 lambda PDE 演化"]
+```
 
-[密度下界改进](theory/piecewise-floor-09128.md)达到 $\alpha\le1141/1250=0.9128$，即 $\mu\ge1250\chi/1141$。正半直线测试利用已建立的密度下界加强信号平方估计，七层严格反馈给出更紧的最终比较矩形。$C^{1,1}$ 分段凸熵与连续信号乘子在每个区间乘积上闭合正势能耗散。[分段合同](docs/contract-piecewise-1d.md)固定精确公式。全部 303 项条件由 905 个 Bernstein 叶矩形完整覆盖；独立 Fraction 程序重建下界反馈链、熵原函数与全部覆盖。此前的 [9127/10000 证书](theory/piecewise-floor-09127.md)继续保留并可独立复现。
+---
 
-### 连续凸熵优化
+## 核心新突破与精确障碍（2026-11-28）
 
-这条研究轨道在完整可行函数类中优化密度熵与信号乘子。比较链先给出密度的正下界、上界和信号上界，再由全局凸熵在整个比较矩形上建立正的联合耗散。[连续优化框架](theory/continuum-entropy-optimization.md)定义归一化问题；[研究验证接口](docs/contract-continuum-research.md)规定原始正证书与对偶上界的精确接受条件。
+### 1. 高维分段 $C^{1,1}$ 熵 + 通用 `F = 0` 正势能 + 广义奇维阶乘矩对偶
+在局部化能量 $\mathcal{E}_y(t) = \int_{\mathbb{R}^d}\phi_y\big[h(u) + \frac{c}{2}(u-1)(v-1)\big]\,dx$ 中直接取 `F = 0`（利用 $u \le M$ 将高维趋化梯度吸收进 $G'(r) \ge c\alpha M + m_0$），无需承受 Bochner 迹惩罚即可在任意维数 $d \ge 1$ 上释放正势能与分段三次 $C^{1,1}$ 凸熵的红利；同时对奇数维 $D \in \{3, 5, 7, 9\}$ 解锁自由多项式径向对偶权重 $g_0(r)$（以 $W_D \mid N$ 整除性消除原点奇性、全程精确有理阶乘矩），一举刷新全维与全部奇数维纪录（`5` 份新证书，`1,027` 项条件，`2,289` 个完整覆盖叶块，`0` 重放偏差）。详见 [theory/generalized-odd-all-d-20261128.md](theory/generalized-odd-all-d-20261128.md)。
 
-当前 $\alpha=0.91301$ 的构造使用 21 个密度区间和 15 个信号区间，各段曲率由十二次 Bernstein 多项式表示。从平衡点积分，将所有分段拼成一个 $C^{1,1}$ 全局凸熵和连续信号乘子。其势能系数严格为正，裕量 $611/250000000$ 通过全部 319 个图和 1,241 个完整覆盖叶块验证。七层严格的[平移密度下界校准](theory/shifted-floor-calibration.md)建立与之匹配的比较矩形。[独立审查](docs/reviews/shifted-positive-091301-20261016.md)重建完整联合多项式并核验全部覆盖。
+### 2. 偶维统一 96 区间 Jensen–Bessel + Riccati 有理认证（$d = 2, 4$）
+针对二维对数奇异核 $w_2(r) = r\mathrm{K}_0(r)$ 不存在全局代数 ODE 子解的本质障碍，我们为 $e^r\mathrm{K}_0(r)$ 与 $e^r\mathrm{K}_1(r)$ 建立共享的 **96 等分区间 Jensen 初等积分有理下界**，并配合向后 Riccati 比较认证的有理对数导数下界：
+- **$d = 2$**：$\ell_2(r) = 1 + \frac{r+1/2}{2r^2+3r/2+1/32}$（严格正残差 $\frac{320(r-1/5)^2+21/5}{r(64r^2+48r+1)^2}$），将 $d \le 2$ 一举跃升 **`+0.0290`** 至 **`437/500 = 0.874`**；
+- **$d = 4$**：$\ell_4(r) = 1 + \frac{3}{2r} + \frac{3}{8r(r+1)}$（四阶渐近精确匹配，残差 $\frac{15}{64r^2(r+1)^2}$），将 $d \le 4$ 拉升至 **`843/1000 = 0.843`**。
 
-理论结果回答了四个结构问题：
+详见 [theory/even-radial-d2-d4-20261128.md](theory/even-radial-d2-d4-20261128.md) 与 [docs/reviews/even-radial-d2-d4-20261128.md](docs/reviews/even-radial-d2-d4-20261128.md)。
 
-| 研究主题 | 已建立的结论 |
-| --- | --- |
-| 有限分段的极限 | [有限分段完备性](theory/finite-piece-continuum-completeness.md)与[正则化定理](theory/continuum-regularization-gap.md)证明：有限分段、正则、绝对连续和完成的 BV 类具有相同的最优值。每个正裕量都能以任意小的损失作有限分段逼近。 |
-| 参数稳定性 | [参数开性](theory/positive-margin-parameter-openness.md)给出系数与矩形扰动的显式估计。有限严格平移校准链的可行系数形成区间 $(0,\alpha_*)$。 |
-| 全局接触拼接 | [0.914 闭包障碍](theory/static-comparison-entropy-ceiling-0914.md)证明：当 $0.914\le\alpha<1$ 时，这套机制生成的矩形上，每个弱全局可行的 $C^1$ 熵都具有零势能系数。 |
-| 端点处的两种情形 | 如果有限严格比较链在 $\alpha_*$ 仍然有效，其矩形上的连续熵最优值就等于零。[端点定理](theory/positive-margin-parameter-openness.md)明确区分这一情形与比较链本身的退化。 |
+### 3. 五项精确静态阻塞定理与真实剖面均匀化天花板
+为什么不能再靠更精巧的单时刻空间不等式把 $(h, c)$ 泛函推过 1D `0.920` 或全维 `0.80`？五项精确负结果完整刻画了静态方法的边界：
 
-$0.914$ 上界覆盖核平方初始化、任意仅依赖密度下界的普适静态信号反应估计、标量密度反馈，以及完整凸熵判据。显式的[两段容量试函数](theory/two-segment-capacity-obstruction-0914.md)阻止比较链跨过固定屏障；一份 269 点精确零对偶落在每个生成矩形内，排除正裕量。这给出了上述整套机制的上界。
+1. **静态 $B^2$ 两行吸收定理**（[theory/b2-potential-absorption.md](theory/b2-potential-absorption.md)）：在梯度矩阵对角线取 $w = r$、在代数耗散取 $w = 1$，两行即证静态三变量 $(u, v, B^2 u)$ 准则无法提供超越 $(u, v)$ 的任何裕量。
+2. **线性矩稀释阻塞定理**（[Theorem 1](theory/static-obstructions-and-homogenization-20261128.md)）：在静态测度松弛中加入 $\mathbb{E}[u(1-u)]=0$ 与 $\mathbb{E}[u-v]=0$ 会被近 $(1,1)$ 稀释原子彻底抵消，下确界零提升。
+3. **Jensen 预解式不等式的 Bregman 支配定理**（[Theorem 2](theory/static-obstructions-and-homogenization-20261128.md)）：一切凸预解式积分不等式 $\int(\psi(u)-\psi(v))\,dx \ge 0$ 均被已有单调信号乘子 $\int\psi'(v)(u-v)\,dx$ 逐点弱支配。
+4. **非分离信号耦合熵的局部边界层阻塞**（[Theorem 3](theory/static-obstructions-and-homogenization-20261128.md)）：$A(v)(u-1)+b(v)$ 型耦合要么在独立联合凸下退化为 $A\equiv 0$，要么在总密度联合凸下于 $V = 1/K$ 地板边界带产生负比较增量。
+5. **真实剖面常 $v$ 均匀化天花板**（[Theorem 4](theory/static-obstructions-and-homogenization-20261128.md)）：通过增长周期环面上的宏观平台与完整细胞元构造满足精确条件平衡 $\mathbb{E}[u - v \mid v = r] = 0$ 的**真实光滑周期剖面序列**，由纯标准库 `Fraction` 认证了两份有限有理对偶，严格排除固定 $(h, c)$ 泛函在 **1D `23/25 = 0.920`**（31 对、64 项单侧连续体迹 $\le 0$）与 **全维 `159/200 = 0.795 < 0.80`**（39 对、82 项单侧连续体迹 $\le 0$）上获得一致正单时刻裕量。
 
-[两条包络与局部接触方程](theory/continuum-contact-equations.md)、[全局障碍](theory/continuum-global-obstacles.md)、[增强信号包络](theory/continuum-upper-signal-envelope.md)及[接触脱离构造](theory/continuum-contact-detachment.md)描述了区间 $0.91301<\alpha_*\le0.914$ 内需要确定的几何结构。[混合相关修正吸收定理](theory/elliptic-mixed-correlation-absorption.md)刻画了已经包含在信号乘子中的修正。后续方向包括精确临界值、极限接触集，以及额外的时间演化或空间约束。
+与之形成鲜明对比的是，在固定权重常 $v$ 反应–趋化模型中（[Proposition 5](theory/static-obstructions-and-homogenization-20261128.md)），任意两能级的对数比对**全部 $0 < \alpha < 1$** 指数坍缩至平衡态——直接指明跨过静态高墙的出路在真正的**多时刻 / 有限时间窗 / 整轨动力学**。
 
-此前 [0.9129 与 0.91295](theory/shifted-positive-continuum-091295.md)、[0.913](theory/shifted-positive-continuum-0913.md) 的正裕量构造，以及 [0.915 障碍](theory/shifted-global-contact-obstruction.md)均保留完整复现材料。[PR 历史](docs/pr-chain.md)按顺序记录每一步改进。
+---
 
-### 一维正势能轨道
+## 开放挑战与待解悬念（欢迎加入）
 
-[正势能证明](theory/positive-potential-091.md)达到 $\alpha\le91/100$，即 $\mu\ge100\chi/91$。它在密度熵中加入 $\gamma\int(u-1)B(u-1)/2$，并使用一维恒等式 $\int u(v')^2=\int v(v')^2$。新的三次反应项在[正势能合同](docs/contract-potential-1d.md)下闭合联合熵证书；[AI 解析审查](docs/reviews/positive-potential-20261015.md)证明全空间局部化及较小参数延拓。
+1. **击穿静态高墙（`1D > 0.920` 与 `全维 > 0.795`）：** 构造真正跨时间的有限时间窗净耗散泛函，或证明有界正整轨（entire trajectory）的 Liouville 刚性（衔接口见 [失配窗口与整轨归约](theory/mismatch-window-and-entire-reduction.md)、[周期与局部质量窗口](theory/periodic-mass-window-entry.md)、[物质坐标梯度阻尼](theory/material-coordinate-damping.md)）。
+2. **锁定一维静态精确临界点 $\alpha_* \in (0.91301, 0.914]$ 并闭合 PDE 合同：** 刻画极限接触几何（[参数开性定理](theory/positive-margin-parameter-openness.md)）并将七层平移下界见证正式升级为独立 PDE 验收合同。
+3. **外部人类 PDE 独立审校（`pde_reviewed: false` $\to$ `true`）：** 我们已将全部四项共享 PDE 解析审校义务整理为清晰清单：[docs/reviews/external-pde-review-checklist-20261128.md](docs/reviews/external-pde-review-checklist-20261128.md)。
 
-### 一维核平方轨道
+---
 
-[一维证明](theory/one-dimensional-090.md)利用精确 Bessel 核得到更强的信号平方分解与比较矩形。它适用于相同的全局有界经典解、正下确界 BUC 初值类，以及任意 $\lambda>0$。
-
-| 维数范围 | 精确端点 | 小数值 | 算术状态 | PDE 审查 |
-| --- | --- | --- | --- | --- |
-| 一维核平方 | 901/1000 | 0.901 | algebra-certified | pending |
-
-这给出一维条件 $\mu\ge1000\chi/901$。[0.901 精化记录](theory/one-dimensional-0901.md)保留原有 0.9 与 0.9002 证书，并沿用相同的接受规则。接受规则固定在[一维合同](docs/contract-1d.md)中。
-
-### 径向 Bessel 校准轨道
-
-[0.845 改进](theory/radial-refinement-0845.md)、[0.84 精化记录](theory/radial-refinement-084.md)与[径向证明](theory/radial-calibration-20261015.md)通过匹配核权重点值泛函的校准增强信号比较，适用于相同的一般初值类和任意正增长率。
-
-| 轨道 | 精确端点 | 小数 | 算术状态 | PDE 审查 |
-| --- | --- | --- | --- | --- |
-| 一至三维，径向校准 | 169/200 | 0.845 | algebra-certified | pending |
-| 一至四维，径向校准 | 409/500 | 0.818 | algebra-certified | pending |
-
-[径向合同](docs/contract-radial.md)固定新规则；[AI 审查](docs/reviews/radial-calibration-20261015.md)核验径向分解、中心边界与精确积分界。
-
-### 验证进度
-
-最新研究增量 PR #57–#59 的全部 18 项仓库工作流通过；八个连续熵审查包核对了 129 条源文件哈希绑定。独立 AI 审查分别覆盖[参数开性](docs/reviews/positive-margin-parameter-openness-20261016.md)、[0.914 上界](docs/reviews/static-ceiling-0914-20261016.md)和 [0.91301 正裕量熵](docs/reviews/shifted-positive-091301-20261016.md)。
-
-[奇数维扩展](theory/odd-calibrations-20261015.md)使用五、七、九维的精确多项式 Bessel 测度。三组记录通过 33 项连续域条件和 514 个完整覆盖矩形。独立 Fraction 实现重建全部核矩、比较余量与覆盖；[奇数维合同](docs/contract-odd.md)固定接受规则。
-
-全部保留证书分别由各自已建立的合同重放。全部 73 项测试通过，其中包括八项奇数维、十项分段验证器及九项连续 primal 的接受与拒绝控制；16 项历史核验已重放。[AI 数学复核](docs/reviews/pde-20261015.md)完成 PR #1–#15 的解析重推、范围核对与 13 项符号恒等式检查。审查进度：AI 解析复核已完成；外部独立数学审查待审。
-
-`algebra-certified` 表示通过对应合同中的有限算术条件。PDE 推导、解的正则性、局部化和大时间极限的审查另有记录，见 [验证范围](docs/verification.md) 与 [审查标准](docs/review-rubric.md)。
-
-[2026-10-15 系数搜索](docs/reviews/alpha-search-20261015.md)与[一维审查](docs/reviews/one-dimensional-090-20261015.md)记录新的精确见证，以及采用独立 Fraction 实现对完整覆盖的重建。
-
-对于原比较矩形与点态联合熵机制，[精确有限函数证书](counterexamples/joint-entropy-ceilings/README.md)排除了任意维数下 $\alpha\ge79/100$、四维及以下 $\alpha\ge81/100$ 的端点，结论覆盖任意凸密度熵与信号乘子。[一维局部熵方法边界](counterexamples/one-dimensional-joint-entropy-ceiling/README.md)进一步排除了核平方比较矩形下任意凸密度熵与任意信号乘子在 `0.91` 及以上的端点。正势能判据通过新增非局部耗散项达到 `0.91`。[维数一致最优性证明](theory/dimension-uniform-signal-sharpness.md)确定精确信号常数及其标量比较边界 `4/5`。
-
-## 快速复现
+## 一键精确复现
 
 在 macOS 或 Linux 的 Python 虚拟环境中运行：
 
@@ -163,21 +120,29 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 
-python -m checker --output verification/fresh-report.json
-python -m checker_1d --output verification/fresh-1d-report.json
-python -m checker_radial --output verification/fresh-radial-report.json
-python -m checker_odd --output verification/fresh-odd-report.json
-python -m checker_potential_1d --output verification/fresh-potential-report.json
-python -m checker_piecewise_1d --output verification/fresh-piecewise-1d-report.json
+# 1. 复现 2026-11-28 全维/奇维、偶维 d=2,4 与静态均匀化天花板验证器
+python -m checker_piecewise_multidim --output /tmp/ks-multidim.json
+python -I verification/multidim-20261128/independent_replay.py --output /tmp/ks-multidim-replay.json
+
+python -m checker_even_radial --output /tmp/ks-even.json
+python -I verification/even-radial-20261128/independent_replay.py --output /tmp/ks-even-replay.json
+
+python -I verification/beyond-0914-20261128/verify_phase3_theorems.py --output /tmp/ks-phase3-replay.json
+
+# 2. 复现全部既有冻结验证器、单元测试与仓库完整性校验
+python -m checker --output /tmp/ks-fresh-report.json
+python -m checker_1d --output /tmp/ks-fresh-1d.json
+python -m checker_radial --output /tmp/ks-fresh-radial.json
+python -m checker_odd --output /tmp/ks-fresh-odd.json
+python -m checker_potential_1d --output /tmp/ks-fresh-potential.json
+python -m checker_piecewise_1d --output /tmp/ks-fresh-piecewise-1d.json
 python -m unittest discover -s tests -v
-python tools/project_status.py --check --fresh-report verification/fresh-report.json
+python tools/project_status.py --check --fresh-report /tmp/ks-fresh-report.json
 python tools/check_import.py
 python tools/check_history.py
 ```
 
-默认 checker 重建原两条维数轨道保留的全部四个证书；独立的 `checker_1d` 重建保留的一维核平方见证，`checker_radial` 重建保留的径向见证，`checker_odd` 重建三组奇数维见证，`checker_potential_1d` 重建正势能见证，`checker_piecewise_1d` 重建密度下界与分段凸熵见证。各验证器均输出 `ALGEBRA CERTIFIED` 及检查范围。依赖版本固定在 [requirements.txt](requirements.txt)。[历史核验记录](verification/history/summary.json) 列出较早各阶段自己的程序；最终 checker 覆盖历史 10 的联合熵证书。搜索过程与接受条件的接口见 [search/README.md](search/README.md)。
-
-安装依赖后，运行以下命令复现最新正裕量熵：
+如需同时重放一维 `0.91301` 连续体正熵见证与 `0.914` 静态天花板包：
 
 ```sh
 entropy_pkg=verification/continuum-20261016/shifted-positive-091301
@@ -186,88 +151,52 @@ python verification/continuum-20261016/shifted-positive/replay_positive_entropy.
 python verification/continuum-20261016/shifted-positive/verify_primal_independent.py "$entropy_pkg/entropy.json" /tmp/ks-entropy-091301.json --descriptor "$entropy_pkg/descriptor.json" --output /tmp/ks-independent-091301.json
 ```
 
-[0.914 上界验证包](verification/continuum-20261016/static-ceiling-0914/README.md)提供两套对偶重放与两套容量积分的命令；[参数开性验证包](verification/continuum-20261016/parameter-openness/README.md)提供精确输运恒等式和延拓实例。
+---
 
-## 如何阅读
+## 既有冻结参考轨道与历史演进
 
-| 读者目标 | 入口 |
-| --- | --- |
-| 阅读最新连续熵结果与方法边界 | [0.91301 构造](theory/shifted-positive-continuum-091301.md)、[0.914 上界](theory/static-comparison-entropy-ceiling-0914.md)、[参数开性](theory/positive-margin-parameter-openness.md) |
-| 理解 PDE 系数记录及证明机制 | [一般初值证明补充](theory/alpha-search-20261015.md)、[一维证明](theory/one-dimensional-090.md)、[主证明 TeX](theory/refined_stabilization.tex)、[PDF](theory/refined_stabilization.pdf)、[解析复核](docs/reviews/pde-20261015.md) |
-| 确认适用的参数、维数与初值 | [模型](docs/model.md)、[数学合同](docs/contract.md)、各历史阶段的声明 |
-| 从头追踪发现过程与失败机制 | 下方历史表、[完整 PR 顺序](docs/pr-chain.md) |
-| 检查一个固定候选是否通过 | [验证说明](docs/verification.md)、[证书目录](certificates/) |
-| 提出改进、修补证明或提交反例 | [贡献指南](CONTRIBUTING.md)、[下一步研究](docs/roadmap.md) |
+原 `ks-joint-entropy-v1` 冻结验证器保持原字节不动，保留其两条基线参考轨道：
 
-[文献与方法审查](docs/literature-and-methods.md)逐一定义既有结果的模型与定理范围；[正势能文献审查](docs/positive-potential-literature.md)保留逆椭圆能量方法的既有归属，并说明本项目发展的模型专属组合。
+<!-- RESULTS:BEGIN -->
+| 维数范围 | 精确端点 | 小数值 | 算术状态 | PDE 审查 |
+| --- | --- | --- | --- | --- |
+| 任意维数 | 1563/2000 | 0.7815 | algebra-certified | pending |
+| 维数 1–4 | 403/500 | 0.806 | algebra-certified | pending |
+<!-- RESULTS:END -->
 
-[密度下界与分段熵文献评估](docs/floor-piecewise-literature.md)明确障碍对偶、Hilbert 空间及多项式熵工具的原始来源。[静态密度下界反馈边界](theory/density-floor-capacity-barrier.md)证明该机制约为 0.95315084229844 的精确阈值。
+- **时间窗口与整轨动力学研究（[PR #79 索引](verification/dynamics-20261026-r11/README.md)）：** [失配窗口与整轨归约](theory/mismatch-window-and-entire-reduction.md)、[周期与局部质量窗口](theory/periodic-mass-window-entry.md)、[物质坐标梯度阻尼](theory/material-coordinate-damping.md)、[覆盖至 $\alpha=1$ 的局部吸引球](theory/endpoint-local-basin.md)、[稳态刚性与曲率代价](theory/steady-rigidity-and-curvature.md)及[近 1 有限时间恢复](theory/finite-time-recovery-near-one.md)。
+- **一维连续凸熵优化与 `0.914` 上界（[PR #57–#59](docs/pr-chain.md)）：** [0.91301 正熵构造](theory/shifted-positive-continuum-091301.md)、[0.914 闭包障碍](theory/static-comparison-entropy-ceiling-0914.md)、[参数开性](theory/positive-margin-parameter-openness.md)与[有限分段完备性](theory/finite-piece-continuum-completeness.md)。
+- **历史阶段重构（[里程碑 00–14](history/README.md)）：** 按原始字节哈希完整保存了从经典小增长率判据 $\alpha^2\lambda < 16$ 到标量 KL（`0.7199`）、$4/3$ 幂熵（`0.75`）、联合熵（`0.78`）、Hessian 迹（`0.80`）、覆盖全范围 $0<\alpha<1$ 的受限初值定理及冻结验证器基建的全过程（[v0.1.0](docs/releases/v0.1.0.md)）。
 
-[维数相关正势能判据](theory/dimension-dependent-potential-criterion.md)给出带显式 Bochner 迹损失的进一步充分条件。其全空间证明允许熵曲率非负，并形成明确的系数搜索问题。当前已接受端点列于上表。
-
-## 历史来源与研究顺序
-
-研究起点是文献中的 $\alpha^2\lambda<16$ 小增长率稳定性判据。在该判据的定义域与假设下，$0<\lambda\le16$ 时 $\mu>\chi$ 满足参数条件。第一阶段[明确标注文献来源和定义域](milestones/00-literature-small-growth/proof.md)：引用的有界 Neumann 域定理与另行记录的全空间条件推导各有自己的假设。
-
-后续材料来自 2026-10-14–15 围绕熵方法、信号比较、Fourier 相互作用和有限时间入域的 AI 辅助研究。原始研究包包含 TeX、PDF、系数、反例、程序和审计说明。2026-10-15 将这些材料重构为逐步 PR；历史日期取自保留的原始材料或恢复的时间戳。Git 提交日期对应实际重构时间，两个并行研究分支的次序依据见 [历史来源说明](history/README.md)。
-
-PR #1–#15 构成初始重构；后续至 PR #59 的研究推进系数改进、连续优化、接触几何与方法上界，[完整 PR 顺序](docs/pr-chain.md)记录每一步增量。最新连续熵结果完成于 2026-10-16。每个阶段保留当时的结论与假设，较早的方法与结果可以继续独立阅读。
-
-| 阶段 | PR | 研究增量 |
-| --- | --- | --- |
-| [00](milestones/00-literature-small-growth/README.md) | [#1](https://github.com/ZenithRains/ks-stability-certificates/pull/1) | 已知的小增长率稳定性及其文献来源 |
-| [01](milestones/01-kl-obstructions/README.md) | [#2](https://github.com/ZenithRains/ks-stability-certificates/pull/2) | 六个 KL 熵的瞬时单调性障碍 |
-| [02](milestones/02-signal-square/README.md) | [#3](https://github.com/ZenithRains/ks-stability-certificates/pull/3) | 信号平方恒等式与维数敏感的比较 |
-| [03](milestones/03-negative-pairing/README.md) | [#4](https://github.com/ZenithRains/ks-stability-certificates/pull/4) | 负幂熵配对及比值单调性反例 |
-| [04](milestones/04-scalar-kl/README.md) | [#5](https://github.com/ZenithRains/ks-stability-certificates/pull/5) | 任意增长率、任意维数下 $\alpha<\alpha_*\approx0.7199969$ |
-| [05](milestones/05-four-thirds/README.md) | [#6](https://github.com/ZenithRains/ks-stability-certificates/pull/6) | 优化标量熵至 $\alpha\le0.75$ |
-| [06](milestones/06-feedback/README.md) | [#7](https://github.com/ZenithRains/ks-stability-certificates/pull/7) | 密度下界反馈，将范围提高至 $\alpha\le0.753$ |
-| [07](milestones/07-joint-078/README.md) | [#8](https://github.com/ZenithRains/ks-stability-certificates/pull/8) | 非线性椭圆乘子与联合熵，达到 $\alpha\le0.78$ |
-| [08](milestones/08-fourier/README.md) | [#9](https://github.com/ZenithRains/ks-stability-certificates/pull/9) | Fourier 二次能量障碍与二次谐波反馈 |
-| [09](milestones/09-trace-080/README.md) | [#10](https://github.com/ZenithRains/ks-stability-certificates/pull/10) | 保留 Hessian 迹，在 $d\le4$ 达到 $\alpha\le0.80$ |
-| [10](milestones/10-refinement/README.md) | [#11](https://github.com/ZenithRains/ks-stability-certificates/pull/11) | 任意维数 $0.781$、$d\le4$ 时 $0.805$；非局部熵反例 |
-| [11](milestones/11-frequency-step2/README.md) | [#12](https://github.com/ZenithRains/ks-stability-certificates/pull/12) | 短周期收缩与密度–信号锥反例 |
-| [12](milestones/12-finite-time-entry/README.md) | [#13](https://github.com/ZenithRains/ks-stability-certificates/pull/13) | 任意振幅缓变初值的有限时间入域 |
-| [13](milestones/13-oscillatory/README.md) | [#14](https://github.com/ZenithRains/ks-stability-certificates/pull/14) | 小信号、有界原函数与调制振荡初值 |
-| [14](milestones/14-verifier-infrastructure/README.md) | [#15](https://github.com/ZenithRains/ks-stability-certificates/pull/15) | 固定 checker、合同、拒绝控制与来源记录 |
-
-[v0.1.0](docs/releases/v0.1.0.md) 固定了初始重构快照；之后的 [PR #17](https://github.com/ZenithRains/ks-stability-certificates/pull/17) 记录逐项 AI 数学复核。[修订记录](docs/errata.md) 与[联合耗散的二次熵比较证明](docs/reviews/pde-20261015.md#6-对-e001-的精确澄清)提供当前证明的补充说明。
-
-## 仓库结构
+<details>
+<summary><strong>仓库目录速览</strong></summary>
 
 | 位置 | 内容 |
 | --- | --- |
-| [theory/](theory/) | 解析证明、研究笔记与原始证明 PDF |
-| [certificates/](certificates/) | 固定有理数见证与细分回执 |
-| [checker/](checker/) | 原两条维数轨道的精确算术接受程序 |
-| [checker_potential_1d/](checker_potential_1d/) | 一维正势能熵验证器 |
-| [checker_piecewise_1d/](checker_piecewise_1d/) | 正密度下界与分段凸熵验证器 |
-| [certificates-piecewise-1d/](certificates-piecewise-1d/) | 一维分段凸熵固定见证与完整覆盖 |
-| [certificates-potential-1d/](certificates-potential-1d/) | 固定正势能见证与精确覆盖 |
-| [checker_radial/](checker_radial/) | 径向 Bessel 校准与联合熵验证器 |
-| [checker_odd/](checker_odd/) | 奇数维精确核校准验证器 |
-| [certificates-odd/](certificates-odd/) | 覆盖九维及以下的固定证书 |
-| [certificates-radial/](certificates-radial/) | 三维与四维固定径向见证 |
-| [checker_1d/](checker_1d/) | 一维核平方验证器 |
-| [certificates-1d/](certificates-1d/) | 固定的一维核平方见证与覆盖 |
-| [milestones/](milestones/) | 各研究阶段的声明、原始材料与校验哈希 |
-| [history/](history/) | 重构顺序与来源索引 |
-| [counterexamples/](counterexamples/) | 单独整理的非局部熵反例；其他反例保留在相应历史阶段 |
-| [verification/continuum-20261016/](verification/continuum-20261016/) | 连续熵见证、精确对偶、比较证书与独立审查 |
-| [verification/](verification/) | 核验回执、历史重放与审查证据 |
-| [docs/](docs/) | 模型、合同、审查、贡献与后续研究说明 |
+| [theory/](theory/) | 解析证明、障碍定理、研究笔记与原始证明 PDF |
+| [checker_piecewise_multidim/](checker_piecewise_multidim/) 与 [certificates-piecewise-multidim/](certificates-piecewise-multidim/) | 高维分段 $C^{1,1}$ 熵 + `F=0` 正势能 + 广义奇维核验证器与证书（全维、$d\le 3,5,7,9$） |
+| [checker_even_radial/](checker_even_radial/) 与 [certificates-even-radial/](certificates-even-radial/) | 偶维 Jensen–Bessel + Riccati 验证器与证书（$d\le 2, 4$） |
+| [verification/beyond-0914-20261128/](verification/beyond-0914-20261128/) | 1D `23/25` 与全维 `159/200` 真实剖面均匀化天花板的纯 `Fraction` 验证器与有理对偶 |
+| [checker/](checker/)、[checker_1d/](checker_1d/)、[checker_radial/](checker_radial/)、[checker_odd/](checker_odd/)、[checker_potential_1d/](checker_potential_1d/)、[checker_piecewise_1d/](checker_piecewise_1d/) | 既有冻结验证器及各自保留的 `certificates*/` |
+| [verification/](verification/) | 算术回执、纯标准库 `Fraction` 独立重放、连续体审查包与动力学数据包 |
+| [docs/](docs/) | 模型、合同、独立审查记录、外部 PDE 审校清单、贡献指南与路线图 |
+| [milestones/](milestones/) 与 [history/](history/) | 字节哈希锁定的里程碑 00–14 与来源索引 |
+| [counterexamples/](counterexamples/) | 精确有限函数上界见证与非局部熵反例 |
 
-## 参与、署名与引用
+</details>
 
-可以从改进参数、简化证明、提交反例、扩大初值范围或审查现有论证开始。请在 PR 中给出明确结论、适用假设、相对已有结果的变化及复现命令；格式与接受规则见 [贡献指南](docs/contributing.md) 和 [PR 模板](.github/PULL_REQUEST_TEMPLATE.md)。[路线图](docs/roadmap.md) 列出当前优先问题。
+---
 
-本项目通过人类与 AI 协作推进：
+## 参与、双许可、署名与引用
+
+- **参与研究：** 欢迎推进参数端点、简化证明、补充反例，或对照 [外部 PDE 审校清单](docs/reviews/external-pde-review-checklist-20261128.md) 参与独立数学审查。详见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [docs/roadmap.md](docs/roadmap.md)。
+- **双许可协议（[NOTICE.md](NOTICE.md)）：** 全部代码与验证软件采用 **[MIT License](LICENSE)**；全部数学文本、证明、文档与证书数据采用 **[CC BY 4.0](LICENSE-CC-BY-4.0)**。
+- **人机协作署名（[CONTRIBUTORS.md](CONTRIBUTORS.md) · [ATTRIBUTION.md](ATTRIBUTION.md)）：**
 
 | 贡献者 | 角色 |
 | --- | --- |
-| **Ruiyi Zhang** | 项目发起人与维护者；提出研究问题、确定方向及决定发布 |
-| **ChatGPT / Codex (OpenAI)** | AI 联合贡献者；数学探索、反例构造、数值搜索、精确验证、代理审查、文档与仓库工程 |
+| **Ruiyi Zhang**（[@ZenithRains](https://github.com/ZenithRains)） | 项目发起人、维护者与原始手稿作者；提出研究问题、确定方向、选定许可与发布决策 |
+| **ChatGPT / Codex (OpenAI)** | AI 联合贡献者；数学探索、反例构造、数值搜索、精确验证程序、独立对抗审查与 PR 历史维护 |
+| **Antigravity / Gemini (Google DeepMind)** | AI 联合贡献者；高维分段熵与 `F=0` 正势能统一框架、偶维 Jensen–Bessel/Riccati 下界、静态阻塞与均匀化高墙证明及双 AI 交叉核验 |
 
-[CONTRIBUTORS.md](CONTRIBUTORS.md) 以中英文记录具体贡献。原始手稿署名为 Ruiyi Zhang。[ATTRIBUTION.md](ATTRIBUTION.md) 记录署名、AI 协作与重构来源；[NOTICE.md](NOTICE.md) 记录代码和数学文本的许可状态。
-
-使用 [CITATION.cff](CITATION.cff) 引用本项目，当前引用版本为 [v0.1.0](https://github.com/ZenithRains/ks-stability-certificates/releases/tag/v0.1.0)。引用具体结果时附上对应研究阶段或提交 SHA；文献结果引用原始论文。[项目信息](docs/project-information.md) 汇总简介、主题标签、署名与版本信息。
+- **引用方式：** 请使用 [CITATION.cff](CITATION.cff)（引用具体数学结论时附上对应里程碑或提交 SHA）。
