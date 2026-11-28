@@ -1,0 +1,65 @@
+{
+  "status": "algebra-certified-obstructions",
+  "pde_reviewed": false,
+  "duals_sha256": "18ec8d3e9f05f046d19781c1bea0c9f278c781b7a82891a755a739a76b1b4b6e",
+  "b2_absorption_smoke_tests": {
+    "u_vp_wp_divergence_smoke_test": "passed",
+    "b2_two_line_absorption_smoke_test": "passed"
+  },
+  "structural_smoke_tests": {
+    "homogenized_log_ratio_smoke_test": "passed",
+    "bregman_domination_smoke_test": "passed"
+  },
+  "homogenization_ceilings": {
+    "1d_0920": {
+      "label": "1D-0920-conservative-V0914",
+      "alpha": "23/25",
+      "a": "9759177113/20000000000",
+      "V": "10445253169/10000000000",
+      "M": "275538926401/40000000000",
+      "pair_count": 31,
+      "support_s": [
+        "61/125",
+        "1171/1000"
+      ],
+      "support_r": [
+        "963/1000",
+        "10445253169/10000000000"
+      ],
+      "exact_W_mass": "1",
+      "exact_conditional_mean_balance": "passed",
+      "continuum_density_traces_checked": 64,
+      "strictly_negative_traces": 60,
+      "max_density_trace": "0",
+      "potential_trace": "-8192500923711941411048930017/9999999992403168464398389026000",
+      "all_traces_nonpositive": true
+    },
+    "all_d_0795": {
+      "label": "all-d-0795-conservative",
+      "alpha": "159/200",
+      "a": "332200/6587101",
+      "V": "200000/160661",
+      "M": "1264600400/270071141",
+      "pair_count": 39,
+      "support_s": [
+        "332200/6587101",
+        "1381/1000"
+      ],
+      "support_r": [
+        "343/500",
+        "200000/160661"
+      ],
+      "exact_W_mass": "1",
+      "exact_conditional_mean_balance": "passed",
+      "continuum_density_traces_checked": 82,
+      "strictly_negative_traces": 79,
+      "max_density_trace": "0",
+      "potential_trace": "-72932639222916633381491089/283367855376396138229249009000",
+      "all_traces_nonpositive": true
+    }
+  },
+  "controls": {
+    "rejection_controls_passed": 6,
+    "total_controls": 6
+  }
+}
