@@ -1,0 +1,41 @@
+{
+  "status": "exact-algebraic-smoke-checks",
+  "pde_reviewed": false,
+  "a1_rigidity_smoke_checks": {
+    "traveling_wave_log_density_smoke_test": "passed",
+    "periodic_signal_gap_partition_smoke_test": "passed",
+    "holder_1d_sample_algebra": "passed",
+    "explicit_barrier_budget_sum": "passed",
+    "formal_log_modulus_cancellation": "passed"
+  },
+  "a2_rare_trough_smoke_checks": {
+    "phase_volume_conservation": "passed",
+    "exact_pr74_mean_balance": "passed",
+    "moving_volume_log_ratio_contraction": "passed",
+    "rare_trough_r1_invariant": "passed",
+    "quadratic_peak_formula": "passed",
+    "reverse_kl_quad_dominance": "passed"
+  },
+  "track_c_vetoes": {
+    "alpha_0925_lam_100": {
+      "alpha": "37/40",
+      "lambda": "100",
+      "g_1": "219/400",
+      "cone_outward_velocity_coeff": "181/800",
+      "wasserstein_second_var_coeff": "-181/1600",
+      "wasserstein_initial_growth_coeff": "39639/320000"
+    },
+    "alpha_095_lam_100": {
+      "alpha": "19/20",
+      "lambda": "100",
+      "g_1": "107/200",
+      "cone_outward_velocity_coeff": "93/400",
+      "wasserstein_second_var_coeff": "-93/800",
+      "wasserstein_initial_growth_coeff": "9951/80000"
+    }
+  },
+  "controls": {
+    "rejection_controls_passed": 2,
+    "total_controls": 2
+  }
+}
