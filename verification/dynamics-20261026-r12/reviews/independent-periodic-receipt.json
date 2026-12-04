@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "scope": "exact kernel algebra and sufficient rational example bounds; PDE implications reviewed separately",
+  "checks": [
+    "positive-arc integral equals the hyperbolic overlap formula",
+    "half-period overlap numerator",
+    "three positive rational contraction margins",
+    "new example outside both the older simple and exact spectral conditions"
+  ],
+  "examples": [
+    {
+      "alpha": "99/100",
+      "period": "1/2",
+      "sech_lower": "127/128",
+      "contraction_lower": "29/12800"
+    },
+    {
+      "alpha": "999/1000",
+      "period": "1/6",
+      "sech_lower": "1151/1152",
+      "contraction_lower": "17/128000"
+    },
+    {
+      "alpha": "9999/10000",
+      "period": "1/32",
+      "sech_lower": "32767/32768",
+      "contraction_lower": "22769/327680000"
+    }
+  ],
+  "source_sha256": "289cbe150b5c6e8bc64f4b9478ade38cce025959bed9c5e8fc8ecc4553b85dc1"
+}
